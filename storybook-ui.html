@@ -24,6 +24,15 @@
 /* 比例尺统一：每个演示固定 375 画布，宽屏并排、窄屏折行，绝不压缩 */
 /* pill tab 也按 375 画布，不吃满 span-12 的宽卡 */
 .pill-row{max-width:calc(var(--size-stage-width) + var(--size-32))}
+.badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
+.corner-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-16)}
+.corner-box{width:56px;background:var(--color-surface-sunken)}
+.corner-box--sm{clip-path:var(--cut-corner-sm)}
+.corner-box--md{clip-path:var(--cut-corner)}
+.corner-box--flat{width:var(--space-8);height:var(--space-8)}
+.corner-box--capsule{border-radius:999px}
+.corner-box--circle{width:48px;height:48px;border-radius:50%}
+.corner-box--radius{border-radius:8px}
 .notice-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);align-items:start}
 .notice-demo>.notice{align-self:start;height:auto}
 .alert-dialog-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);align-items:start}
@@ -202,7 +211,7 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .ramp-name b{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:var(--type-ui);font-weight:400;line-height:18px;color:var(--color-text-primary);font-synthesis:none;-webkit-font-smoothing:none}
 .ramp-count{color:var(--color-text-secondary);margin-left:auto;font-size:var(--type-micro);line-height:16px}
 .ramp-name em{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding-left:16px;margin-top:2px;font-style:normal;min-width:0}
-.ramp-tag{display:inline-flex;align-items:center;height:20px;padding:0 5px;background:color-mix(in srgb,var(--color-text-secondary) 12%,transparent);border:0;border-radius:1px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);white-space:nowrap;font-synthesis:none;-webkit-font-smoothing:none}
+.ramp-tag{display:inline-flex;align-items:center;height:20px;padding:0 5px;background:color-mix(in srgb,var(--color-text-secondary) 12%,transparent);border:0;border-radius:0;clip-path:var(--cut-corner-sm);font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);white-space:nowrap;font-synthesis:none;-webkit-font-smoothing:none}
 .ramp-family{display:block;width:100%;height:calc(var(--space-8) * 5);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit}
 .ramp-family i{display:block;width:100%;height:100%;background:var(--ramp-color);translate:0 0;transition:translate var(--motion-feedback),box-shadow var(--motion-feedback)}
 .ramp-family:hover i,.ramp-family:focus-visible i{translate:0 -2px;box-shadow:2px 2px 0 var(--color-border-subtle)}
@@ -336,7 +345,7 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .field-stack{display:flex;flex-direction:column}
 .on-wall{background:var(--color-surface-default);padding:16px}
 .kicker{margin-top:22px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;color:var(--color-action-primary);font-synthesis:none;-webkit-font-smoothing:none}
-.meta-label,.rule-label,.tag-pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:2px 8px;background:var(--color-surface-sunken);color:var(--color-action-primary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;text-transform:uppercase;font-synthesis:none;-webkit-font-smoothing:none;border-radius:999px}
+.meta-label,.rule-label,.tag-pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:2px 8px;background:var(--color-surface-sunken);color:var(--color-action-primary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;text-transform:uppercase;font-synthesis:none;-webkit-font-smoothing:none;border-radius:0;clip-path:var(--cut-corner-sm)}
 .meta-label::before,.rule-label::before,.tag-pill::before{content:"";display:block;flex:0 0 4px;width:4px;height:4px;background:var(--color-action-primary)}
 .motion-tiers{display:grid;gap:4px;margin-top:4px}
 .motion-tier{display:grid;grid-template-columns:24px minmax(92px,.7fr) minmax(160px,1fr) minmax(90px,1.2fr) auto;align-items:center;gap:10px;padding:8px 10px;background:var(--color-surface-sunken)}
@@ -971,6 +980,22 @@ body.preview-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .workpreview__scrim,.workbench .workpreview,.workbench .workpreview.is-open,.workpreview__scrim.is-open{transition:none}
 }
+
+/* ── Motion polish: state changes are continuous, never a hard cut ───── */
+.worktoc__item{transition:color var(--motion-feedback),background-color var(--motion-feedback),border-color var(--motion-feedback)}
+.bento > .card.is-active .card-seq{transition:color var(--motion-state)}
+.workpreview__live{animation:previewIn var(--motion-enter) both}
+@keyframes previewIn{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+#workpreview-context.is-changing{animation:contextIn var(--motion-feedback) both}
+@keyframes contextIn{from{opacity:0;translate:0 -2px}to{opacity:1;translate:0 0}}
+.card-copy button{transition:background-color var(--motion-feedback),color var(--motion-feedback),border-color var(--motion-feedback),translate var(--motion-feedback)}
+.card-copy button:active{translate:0 1px}
+.card-copy button.is-copied{border-color:var(--color-action-primary);color:var(--color-action-primary)}
+.card-copy button.is-blocked{border-color:var(--color-danger,#c95b5b);color:var(--color-danger,#c95b5b)}
+@media (prefers-reduced-motion:reduce){
+  .worktoc__item,.bento > .card.is-active .card-seq,.card-copy button{transition:none}
+  .workpreview__live,#workpreview-context.is-changing{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1222,6 +1247,29 @@ body.preview-open{overflow:hidden}
             <div class="edge-cell"><div class="edge-btn">Open room</div><p class="spec-caption">face · sheen top / shade bottom</p></div>
           </div>
           <div class="edge-tags"><span>--line-1 28%</span><span>--line-2 62%</span><span>--line-3 3.59:1</span><span>--line-4</span><span>--line-5 seat</span><span>--line-w1/2/4</span><span>--rim-*</span><span>--bevel-*</span><span>--sheen-*</span></div>
+        </article>
+        <article class="card span-6" id="corner">
+          <p class="meta-label">L1 · Corner</p>
+          <h3 class="type-title">Corner</h3>
+          <p class="say"><b>Use</b><span class="say-text">Every corner is a step, not a radius. One step of 2px for marks up to 24 high, two steps for controls 32 to 56.</span></p>
+          <p class="say say--zh"><b>用于</b><span class="say-text">所有转角都是台阶，不是半径。≤24 的小标记走一步，32–56 的控件走两步。</span></p>
+          <p class="lead">Step 2px. Marks 16–24 → one step (--cut-corner-sm). Controls 32–56 → two steps (--cut-corner). Hairlines and 8px blocks → none. A 1px contour on a stepped box must be drawn as an inset face, never as inset shadow.</p>
+          <p class="say say--hard"><b>Never</b><span class="say-text">A radius on anything you can press: no 8px, no capsule, no circle. Round corners read as a different system.</span></p>
+          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">凡是能按的都不许给半径：8px、胶囊、圆形都不行。圆角会被读成另一套系统。</span></p>
+          <div class="corner-row corner-row--steps">
+            <div class="corner-box corner-box--flat" style="height:8px"></div>
+            <div class="corner-box corner-box--sm" style="height:16px"></div>
+            <div class="corner-box corner-box--sm" style="height:24px"></div>
+            <div class="corner-box corner-box--md" style="height:32px"></div>
+            <div class="corner-box corner-box--md" style="height:48px"></div>
+            <p class="spec-caption">0 · 8px mark ｜ 1 step · 16 / 24 ｜ 2 steps · 32 / 48</p>
+          </div>
+          <div class="corner-row corner-row--never">
+            <div class="corner-box corner-box--radius" style="height:32px"></div>
+            <div class="corner-box corner-box--capsule" style="height:24px"></div>
+            <div class="corner-box corner-box--circle"></div>
+            <p class="spec-caption">never · 8px radius · capsule · circle</p>
+          </div>
         </article>
         <article class="card span-12" id="light" data-layer="7 roles">
           <div class="card-eyebrow"><p class="meta-label">L1 · Light</p><span class="card-layer">7 roles</span></div>
@@ -1581,6 +1629,28 @@ body.preview-open{overflow:hidden}
           <p class="say say--hard"><b>Never</b><span class="say-text">A fourth tab, a second pill row, or a second primary.</span></p>
           <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第四个 tab，或第二排 pill。</span></p>
           <div id="tab-states"></div>
+        </article>
+        <article class="card span-6" id="badge">
+          <p class="meta-label">Component · Badge</p>
+          <h3 class="type-title">Badge</h3>
+          <p class="say"><b>Use</b><span class="say-text">A short flag: one status, or how many. Never a sentence.</span></p>
+          <p class="say say--zh"><b>用于</b><span class="say-text">短标记：一个状态，或一个数字。不写句子。</span></p>
+          <p class="lead">24 high, one size, 1px contour that runs through the 2-step notch, text 12. Four statuses ride feedback-*; solid is for counts and "new".</p>
+          <p class="say say--hard"><b>Never</b><span class="say-text">A capsule, a radius, or more than three words. In a tab, counts stay as .pillbar__count text.</span></p>
+          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">胶囊、圆角，或超过三个词。tab 上的计数仍用 .pillbar__count 文字，不塞角标。</span></p>
+          <div class="badge-row badge-row--tones">
+            <span class="badge">beta</span>
+            <span class="badge badge--solid">new</span>
+            <span class="badge badge--solid">12</span>
+            <p class="spec-caption">line · solid new · solid count</p>
+          </div>
+          <div class="badge-row badge-row--status">
+            <span class="badge" data-status="success"><span class="badge__dot" aria-hidden="true"></span>ready</span>
+            <span class="badge" data-status="warning"><span class="badge__dot" aria-hidden="true"></span>slow</span>
+            <span class="badge" data-status="danger"><span class="badge__dot" aria-hidden="true"></span>failed</span>
+            <span class="badge" data-status="info"><span class="badge__dot" aria-hidden="true"></span>syncing</span>
+            <p class="spec-caption">success · warning · danger · info · 8×8 dot</p>
+          </div>
         </article>
         <article class="card span-6" id="menu-dropdown">
           <p class="meta-label">Molecule · Menu</p>
@@ -4124,6 +4194,7 @@ addEventListener('hashchange',restoreHash);
     case:['.case-demo'],
     space:['#space-rows'],
     line:['#line-states','.edge-demo'],
+    corner:['.corner-row'],
     light:['#light-states'],
     material:['#material-states'],
     motion:['.motion-tiers'],
@@ -4138,6 +4209,7 @@ addEventListener('hashchange',restoreHash);
     container:['#container-states'],
     'pill-tab':['.pill-row'],
     tab2:['.t2-row'],
+    badge:['.badge-row'],
     tab:['#tab-states'],
     'menu-dropdown':['#menu-dropdown-demo'],
     'menu-context':['#menu-context-demo'],
@@ -4155,6 +4227,10 @@ addEventListener('hashchange',restoreHash);
       {label:'Specimen',selectors:['#type-row']},
       {label:'Spec',selectors:['.type-primitives']}
     ],
+    corner:[
+      {label:'Steps',pick:{selector:'.corner-row',index:0}},
+      {label:'Never',pick:{selector:'.corner-row',index:1}}
+    ],
     motion:[
       {label:'Tiers',selectors:['.motion-tiers']},
       {label:'Easing',selectors:['.motion-easing']},
@@ -4167,6 +4243,10 @@ addEventListener('hashchange',restoreHash);
     selection:[
       {label:'Check',selectors:['#select-check']},
       {label:'Radio',selectors:['#select-radio']}
+    ],
+    badge:[
+      {label:'Tones',pick:{selector:'.badge-row',index:0}},
+      {label:'Status',pick:{selector:'.badge-row',index:1}}
     ],
     tab2:[
       {label:'Default',pick:{selector:'.t2-row',index:0}},
@@ -4268,6 +4348,8 @@ addEventListener('hashchange',restoreHash);
   }
   function buildPreview(card,story){
     if(!previewStage)return;
+    const previewBody=document.getElementById('workpreview-body');
+    if(previewBody)previewBody.scrollTop=0;
     restoreMoved();
     if(inspector&&inspector.parentElement===previewStage)paletteShell.append(inspector);
     previewStage.replaceChildren();
@@ -4383,7 +4465,10 @@ addEventListener('hashchange',restoreHash);
     let delta=0;
     if(itemRect.top<tocRect.top+guard)delta=itemRect.top-(tocRect.top+guard);
     else if(itemRect.bottom>tocRect.bottom-guard)delta=itemRect.bottom-(tocRect.bottom-guard);
-    if(delta)toc.scrollTop+=delta;
+    if(delta){
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      toc.scrollTo({top:toc.scrollTop+delta,behavior:reduce?'auto':'smooth'});
+    }
   }
 
   function setActive(card,force=false){
@@ -4402,7 +4487,15 @@ addEventListener('hashchange',restoreHash);
       });
       ensureTocItem(currentButton);
     }
-    if(previewContext)previewContext.textContent=`${titleOf(card)}${metaOf(card)?' · '+metaOf(card):''}`;
+    if(previewContext){
+      const nextContext=`${titleOf(card)}${metaOf(card)?' · '+metaOf(card):''}`;
+      if(previewContext.textContent!==nextContext){
+        previewContext.textContent=nextContext;
+        previewContext.classList.remove('is-changing');
+        void previewContext.offsetWidth;
+        previewContext.classList.add('is-changing');
+      }
+    }
     if(!(desktopMQ.matches||previewOpen)||!previewStage)return;
     if(card.id==='palette'){
       restoreMoved();

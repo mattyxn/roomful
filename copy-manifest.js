@@ -491,7 +491,10 @@
     style.id = 'copy-ui-style';
     style.textContent = `
 .card-copy{display:flex;justify-content:flex-end;gap:4px;margin-top:auto;padding-top:4px;z-index:6}
-.card-copy button{height:24px;padding:0 8px;border:var(--line-w1) solid var(--line-2);background:var(--color-surface-sunken);color:var(--color-text-secondary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.card-copy button{height:24px;padding:0 8px;border:var(--line-w1) solid var(--line-2);background:var(--color-surface-sunken);color:var(--color-text-secondary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background-color var(--motion-feedback),color var(--motion-feedback),border-color var(--motion-feedback),translate var(--motion-feedback)}
+.card-copy button:active{translate:0 1px}
+.card-copy button.is-copied{border-color:var(--color-action-primary);color:var(--color-action-primary)}
+.card-copy button.is-blocked{border-color:var(--color-feedback-danger,#c95b5b);color:var(--color-feedback-danger,#c95b5b)}
 .card-copy button:hover{background:var(--color-surface-overlay);color:var(--color-text-primary);border-color:var(--line-3)}
 .card-copy button:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
 #copy-toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,8px);padding:8px 12px;background:var(--color-surface-overlay);color:var(--color-text-primary);border:var(--line-w1) solid var(--line-3);font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;opacity:0;pointer-events:none;transition:opacity var(--motion-state),transform var(--motion-state)}
@@ -519,6 +522,16 @@
           : buildTokenPayload(card, target);
         if (!text) { toast('Copy unavailable'); return; }
         const ok = await writeClipboard(text);
+        const label = button.dataset.label || button.textContent;
+        button.dataset.label = label;
+        button.textContent = ok ? 'Copied' : 'Blocked';
+        button.classList.toggle('is-copied', ok);
+        button.classList.toggle('is-blocked', !ok);
+        clearTimeout(button._copyTimer);
+        button._copyTimer = setTimeout(() => {
+          button.textContent = label;
+          button.classList.remove('is-copied', 'is-blocked');
+        }, ok ? 1200 : 1600);
         toast(ok ? (button.dataset.copyMode === 'code' ? 'Code copied' : 'Tokens copied') : 'Copy blocked');
       });
     });
