@@ -160,6 +160,39 @@
     calc(var(--cut-button) + var(--cut-inset)) calc(var(--cut-step) + var(--cut-inset))
   );
 
+  /* Small mark notch: ONE step of 2px, for labels and badges up to 24 high.
+     Same axis-aligned language as --cut-corner, fewer steps so a 16px chip
+     keeps a readable flat edge. Never use it on controls 32+ tall. */
+  --cut-mark: var(--cut-step);
+  --cut-corner-sm: polygon(
+    var(--cut-mark) 0,
+    calc(100% - var(--cut-mark)) 0,
+    calc(100% - var(--cut-mark)) var(--cut-mark),
+    100% var(--cut-mark),
+    100% calc(100% - var(--cut-mark)),
+    calc(100% - var(--cut-mark)) calc(100% - var(--cut-mark)),
+    calc(100% - var(--cut-mark)) 100%,
+    var(--cut-mark) 100%,
+    var(--cut-mark) calc(100% - var(--cut-mark)),
+    0 calc(100% - var(--cut-mark)),
+    0 var(--cut-mark),
+    var(--cut-mark) var(--cut-mark)
+  );
+  --cut-corner-sm-inset: polygon(
+    calc(var(--cut-mark) + var(--cut-inset)) var(--cut-inset),
+    calc(100% - var(--cut-mark) - var(--cut-inset)) var(--cut-inset),
+    calc(100% - var(--cut-mark) - var(--cut-inset)) var(--cut-mark),
+    calc(100% - var(--cut-inset)) var(--cut-mark),
+    calc(100% - var(--cut-inset)) calc(100% - var(--cut-mark)),
+    calc(100% - var(--cut-mark) - var(--cut-inset)) calc(100% - var(--cut-mark)),
+    calc(100% - var(--cut-mark) - var(--cut-inset)) calc(100% - var(--cut-inset)),
+    calc(var(--cut-mark) + var(--cut-inset)) calc(100% - var(--cut-inset)),
+    calc(var(--cut-mark) + var(--cut-inset)) calc(100% - var(--cut-mark)),
+    var(--cut-inset) calc(100% - var(--cut-mark)),
+    var(--cut-inset) var(--cut-mark),
+    calc(var(--cut-mark) + var(--cut-inset)) var(--cut-mark)
+  );
+
   /* Atoms. Screen-pixel sizes for the smallest parts. */
   --size-field: var(--size-target);
   --space-field-pad: var(--space-icon-pad);

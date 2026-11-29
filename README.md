@@ -1,6 +1,12 @@
-# Roomful Storybook
+# Roomful / Memory House — static build
 
-Storybook-first static package. No build step, no CDN, no external JS.
+Three surfaces, one deploy root. No build step, no CDN, no external JS.
+
+`index.html` is only the launcher. The three sites are:
+
+1. `storybook-ui.html` — the catalog: tokens, foundations, components, live previews, copy.
+2. `house-ui.html` — the room shell at 375 × 812, with its right-side palette rail.
+3. `tweaks.html` — the workbench: House palette, theme preview, and two read-only legacy canvases.
 
 ## Local
 
@@ -21,17 +27,32 @@ git remote add origin https://github.com/<account>/<repo>.git
 git push -u origin main
 ```
 
-Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site opens on `index.html`, which redirects to `storybook-ui.html`.
+Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. `index.html` opens the launcher; the three surfaces are one click away.
 
-## What is included
+## Folder map
 
-- `storybook-ui.html` — the main catalog.
-- `house-ui.html` — secondary room shell; keeps Open room / drawer iframe links alive.
-- `tokens.css`, `tokens-ui.css`, `components.css`, `components-ui.css` — design system.
-- `icons-ui.js`, `pill-tab.js`, `portrait.js`, `copy-manifest.js`, `archive/v1/objects-legacy.js`.
-- Three preview images, one logo, five fonts, one Figma variables zip.
+```
+site/
+├── index.html                 launcher, not a fourth site
+├── storybook-ui.html          catalog
+├── house-ui.html              room shell
+├── tweaks.html                workbench
+├── archive/
+│   ├── v1/objects-legacy.js   room fallback used by Storybook
+│   ├── origin_tweaks.html     legacy tweak canvas v1
+│   └── origin_tweaks_v2.html  legacy tweak canvas v2
+├── assets/
+│   ├── logo/roomful-mark-48.png
+│   └── illustration/illustration_definition.png
+├── fonts/                     5 woff2 + OFL licenses
+├── preview/                   three images used by Storybook
+├── exports/roomful-figma-variables.zip
+├── tokens.css / tokens-ui.css
+├── components.css / components-ui.css
+└── icons-ui.js / pill-tab.js / portrait.js / copy-manifest.js
+```
 
-The full `preview/` folder is intentionally excluded; it is about 90 MB and Storybook only uses three images.
+The full root `preview/` folder is intentionally excluded; it is about 90 MB and Storybook only uses three images.
 
 ## Copy contract
 

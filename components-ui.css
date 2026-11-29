@@ -294,6 +294,21 @@ em{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;fon
 .meter__cell{flex:1 1 0;background:var(--color-surface-sunken)}
 .meter__cell[data-on="1"]{background:var(--color-action-primary)}
 
+/* Component · Stat row（R98 R5）：一行读数（左标题 / 右数值）+ 一条内嵌 meter。
+   Me 页 trial 与 AI credits 两处同形，故提到组件层；low 态只换读数描色与亮格降压。
+   用法：<div class="stat" data-days="6"><div class="stat__head"><span>trial</span><span>6 days left</span></div><div class="meter" ...></div></div> */
+.stat{display:flex;flex-direction:column;gap:var(--space-8);padding:calc(var(--space-1) * 2) var(--space-icon-pad)}
+/* 两组指标之间留 16，组内 head→meter 8：否则两条 meter 读成一张表 */
+.stat + .stat{gap:var(--space-8);margin-top:var(--space-8)}
+.stat__head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-8);
+  font-family:var(--font-mono);font-size:var(--type-ui);line-height:1;
+}
+.stat__head span:first-child{color:var(--color-text-primary)}
+.stat__head span:last-child{color:var(--color-action-primary)}
+.stat[data-state="low"] .stat__head span:last-child{font-weight:700}
+.stat[data-state="low"] .meter__cell[data-on="1"]{background:color-mix(in srgb,var(--color-action-primary) 30%,var(--color-surface-overlay))}
+
 /* Badge · 角标/状态标签。24 高、单档、2 级台阶切角与全站同一套（--cut-corner）。
    轮廓沿用「本色铺轮廓色 + ::before 内缩面」：inset 阴影在台阶处会被切断，
    只有两层裁剪才能让 1px 线沿着台阶走完。 */

@@ -152,7 +152,9 @@
 }
 /* The wrapper is the size; the svg must follow it, or the 24px default
    overflows a 16px box and reads as "icon bigger than the label". */
-.btn>.glyph{width:calc(var(--size-icon-sm) * 1.125);height:calc(var(--size-icon-sm) * 1.125)}
+/* Glyphs sit on the 16 / 20 / 24 integer ladder: 1.125× gave 18px and softened
+   the pixel edges on a 2× screen. */
+.btn>.glyph{width:20px;height:20px}
 .btn .glyph svg{width:100%;height:100%}
 
 /* Hit area. Never below --size-target, and it stays outside the clipped face. */
@@ -178,7 +180,10 @@
     inset 0 calc(var(--space-edge) * -1) 0 color-mix(in srgb, var(--color-surface-default) 55%, var(--color-surface-sunken));
 }
 /* Day: violet-400 reads washed on white, so the selected face drops to brand-deep. */
-:root[data-mode='day'] .btn[aria-pressed='true']::before{--btn-face:var(--color-brand-deep)}
+/* Day: violet-400 reads washed on white, so the primary-level selected face drops to brand-deep.
+   secondary 必须排除：它自己那条 [aria-pressed] 面只有 0,2,1 特异性，会被这里的 0,3,1 吃掉，
+   变成深底 + text-primary 深字（昼 1.4:1 不可读）。 */
+:root[data-mode='day'] .btn:not(.btn--secondary)[aria-pressed='true']::before{--btn-face:var(--color-brand-deep)}
 
 /* Hard 2px drop, no blur: the block sits on the page instead of underlining. */
 .btn{--b-drop:var(--space-edge)}
@@ -199,7 +204,9 @@
 .btn--primary{--b-drop:calc(var(--line-w2) * 1.5)}
 .btn--secondary{color:var(--color-text-primary)}
 .btn--secondary::before{
-  --btn-face:color-mix(in srgb, var(--color-surface-overlay) 88%, var(--color-surface-default));
+  /* 凹面：昼版 overlay(0)+default(50) 混出 ≈#FCFBFE，与页面底 neutral-50 只差 1–2 阶，
+     面等于消失、只剩一条底描边，读成「小方块」。改用 sunken（昼 200 / 夜 975），凹进去才可见。 */
+  --btn-face:var(--color-surface-sunken);
   --b-top:var(--line-w1);--b-left:var(--line-w1);
   --b-bottom:var(--line-w2);--b-right:var(--line-w2);
 }
@@ -226,8 +233,6 @@
    action-secondary. The face is the signal, so no second ring on top. */
 .btn--icon.btn--secondary[aria-pressed="true"]{color:var(--color-text-primary)}
 .btn--icon.btn--secondary[aria-pressed="true"]::before{--btn-face:var(--color-action-secondary)}
-.btn--icon .loader i{background:currentColor}
-.btn--icon .loader{position:relative}
 
 /* Button sizes. A smaller visual height keeps a 48 hit area. */
 .btn--sm,
@@ -242,10 +247,10 @@
    so the 8px-outside probe lands inside on both sides. */
 .demo-tool.btn--sm::after{width:calc(var(--size-target) + 2px);height:calc(var(--size-target) + 2px)}
 .btn--sm::after{height:calc(var(--size-target) + 2px)}
-.btn--sm .glyph{width:calc(var(--size-icon-sm) * .75);height:calc(var(--size-icon-sm) * .75)}
+.btn--sm .glyph{width:var(--size-icon-sm);height:var(--size-icon-sm)}
 .btn .label{font-size:var(--type-ui)}
 .btn--sm .label{font-size:var(--type-micro)}
-.btn--lg .label{font-size:calc(var(--size-icon-sm) + var(--space-edge))}
+.btn--lg .label{font-size:var(--type-body-size)}
 .btn--lg,
 .demo-tool.btn--lg{
   height:var(--size-button-lg);
@@ -253,17 +258,24 @@
   gap:calc(var(--space-icon-pad) - var(--space-edge));
 }
 .demo-tool.btn--lg{width:var(--size-button-lg)}
-.btn--lg .glyph{width:calc(var(--size-icon-sm) * 1.25);height:calc(var(--size-icon-sm) * 1.25)}
+.btn--lg .glyph{width:24px;height:24px}
 
 .hint{
   position:absolute;z-index:4;left:50%;top:var(--hint-top);transform:translateX(-50%);
-  padding:var(--space-8) var(--space-icon-pad);color:var(--color-text-primary);white-space:nowrap;
+  box-sizing:border-box;max-width:min(320px,calc(100% - var(--space-32)));
+  padding:var(--space-8) var(--space-16);color:var(--color-text-primary);text-align:center;white-space:normal;
   background:color-mix(in srgb, var(--color-surface-overlay) calc(var(--alpha-hint) * 100% / 255), transparent);
   border:var(--space-edge) solid var(--color-action-primary);
   filter:drop-shadow(2px 2px 0 var(--color-action-primary-pressed));
   font-family:var(--font-pixel);font-size:var(--type-hint-size);font-weight:var(--type-hint-weight);
-  font-synthesis:none;line-height:1;letter-spacing:0;
+  font-synthesis:none;line-height:1.5;letter-spacing:0;
   -webkit-font-smoothing:none;font-smooth:never;
+  pointer-events:none;
+}
+.hint::after{
+  content:"";position:absolute;left:50%;top:100%;width:12px;height:6px;transform:translateX(-50%);
+  background:var(--color-action-primary);
+  clip-path:polygon(0 0,100% 0,100% 2px,75% 2px,75% 4px,50% 4px,50% 6px,25% 4px,25% 2px,0 2px);
 }
 .hint[hidden]{display:none}
 
@@ -292,7 +304,7 @@
 }
 .tabbar .pillbar__item[aria-selected="true"]{color:var(--color-text-primary)}
 .tabbar .pillbar__item .glyph{display:block;line-height:0}
-.tabbar .pillbar__item .glyph svg{width:16px;height:16px;display:block}
+.tabbar .pillbar__item .glyph svg{width:var(--size-icon-sm);height:var(--size-icon-sm);display:block}
 .tabbar .pillbar__item .pillbar__label{line-height:1}
 /* 加号是动作不是状态：48 方块、4px 切角、无 2px 底沿；用硬投影而不是 inset */
 .tabbar .tab-add{
@@ -309,7 +321,7 @@
   filter:drop-shadow(calc(var(--line-w2) * 1.5) calc(var(--line-w2) * 1.5) 0 var(--color-action-primary-pressed));
   transition:filter var(--motion-feedback),transform var(--motion-feedback);
 }
-.tabbar .tab-add .glyph svg{width:16px;height:16px}
+.tabbar .tab-add .glyph svg{width:var(--size-icon-sm);height:var(--size-icon-sm)}
 .tabbar .tab-add:hover{background:color-mix(in srgb, var(--color-action-primary) 82%, var(--color-surface-inverse))}
 .tabbar .tab-add:active{background:var(--color-action-primary-pressed);filter:none;transform:translate(2px,2px)}
 .tabbar .tab-add.is-pressed{background:var(--color-action-primary-pressed);filter:none;transform:translate(2px,2px)}
@@ -357,6 +369,41 @@
 .item-card .card-foot{color:var(--color-text-secondary)}
 .item-card .card-foot span:last-child{color:var(--color-action-primary)}
 
+/* Row variant（R98 R3）：图左 / 文右的行卡。页面只写 `data-layout="row"`，
+   不再反向重写 art / body / tags / badge / foot 这些内部件。
+   角标 24（--size-mark）压在图左上，标签 20 高纯文字，图标不进 tag。 */
+.item-card[data-layout="row"]{
+  width:100%;flex-direction:row;align-items:stretch;gap:var(--space-16);
+  padding:var(--space-page);position:relative;
+}
+.item-card[data-layout="row"] .card-art{
+  width:var(--size-card-art);height:var(--size-card-art);flex:0 0 auto;align-self:center;margin:0;display:block;
+}
+.item-card[data-layout="row"] .card-body{
+  display:flex;flex-direction:column;justify-content:center;gap:var(--space-8);flex:1 1 auto;min-width:0;
+}
+.item-card[data-layout="row"] .card-tags{display:flex;flex-wrap:wrap;gap:calc(var(--space-1) * 2)}
+.item-card[data-layout="row"] .tag{
+  display:inline-flex;align-items:center;height:var(--size-tag);padding:0 calc(var(--space-1) * 2);
+  background:var(--color-surface-sunken);color:var(--color-text-secondary);
+  font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;
+  text-transform:lowercase;white-space:nowrap;
+}
+.item-card[data-layout="row"] .card-badge{
+  position:absolute;left:var(--space-8);top:var(--space-8);z-index:1;
+  display:grid;place-items:center;width:var(--size-mark);height:var(--size-mark);
+  background:var(--color-surface-sunken);box-shadow:inset 0 0 0 var(--line-w1) var(--line-3);
+  color:var(--color-text-secondary);
+}
+.item-card[data-layout="row"] .card-badge .glyph{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.item-card[data-layout="row"] .card-badge .glyph svg{width:100%;height:100%}
+.item-card[data-layout="row"] .card-head h3{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item-card[data-layout="row"] .card-foot{
+  flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-8);margin:0;
+}
+.item-card[data-layout="row"] .card-foot span:first-child{color:var(--color-action-primary)}
+.item-card[data-layout="row"] .card-foot span:last-child{color:var(--color-text-secondary)}
+
 
 
 /* ---------- Atoms ----------
@@ -385,8 +432,19 @@
   background:color-mix(in srgb, var(--color-surface-overlay) 18%, var(--color-surface-default));
   box-shadow:inset 0 calc(var(--space-edge) * -1) 0 color-mix(in srgb, var(--color-chrome-island) 70%, var(--color-border-subtle));
 }
-.loader{display:inline-flex;align-items:center;gap:var(--space-1)}
-.loader i{display:block;width:4px;height:4px;background:var(--color-action-primary)}
+/* Loading: a seven-block pixel ring on the 24 grid, one slot left open.
+   It is drawn as a component, not pushed into the icon registry: pixelarticons
+   ships no loader, and the registry only accepts that one source. Blocks are
+   3x3 on the 24 grid and the ring turns in 90 deg steps, so every frame lands
+   back on the grid and stays crisp. */
+.loader{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 auto}
+.loader svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+/* The notch is cut into the ring geometry itself (8 pre-cut frames, 45deg
+   each, swapped by the loader ticker). Nothing is transformed, so blocks stay
+   on the pixel grid; the ring reads as a spinner even frozen. */
+.btn--sm .loader{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.btn--lg .loader{width:24px;height:24px}
+
 
 /* Input. 48 tall, Ink glass, a 2px Edge stroke, Silkscreen 16. */
 .field{

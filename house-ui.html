@@ -27,7 +27,9 @@ html,body{height:100%;background:var(--color-chrome-surround);display:flex;align
 }
 canvas{position:absolute;left:0;top:0;width:var(--size-stage-width);height:calc(var(--size-scene-height) * var(--unit) * 1px);image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 /* 临时：用参考插画替换画面内容（?scene=ref），只覆盖画面层，不碰 ART 与外壳 */
-.scene-ref{position:absolute;left:0;top:0;z-index:1;width:var(--size-stage-width);height:var(--size-stage-height);display:none;overflow:hidden;background:var(--color-surface-sunken) url(assets/illustration/illustration_definition.png) left top/507px 812px no-repeat;image-rendering:pixelated}
+/* 底图 1:1 对齐用（原图 507×812 源像素），非布局尺寸：不写 background-size，
+   left top + no-repeat 下等于原始尺寸，容器由 --size-stage-* 定。 */
+.scene-ref{position:absolute;left:0;top:0;z-index:1;width:var(--size-stage-width);height:var(--size-stage-height);display:none;overflow:hidden;background:var(--color-surface-sunken) url(assets/illustration/illustration_definition.png) left top no-repeat;image-rendering:pixelated}
 body.is-scene-ref #scene,body.is-scene-ref #air{visibility:hidden}
 body.is-scene-ref .scene-ref{display:block}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -40,7 +42,7 @@ body[data-walk="1"] .stage{cursor:pointer}
 .obj-hit{position:absolute;z-index:4}
 .bubble{
   /* 104 = --space-8 × 13：气泡压在 hint 槽下方 13 格，留出 8 格给槽自身的高度回弹 */
-  position:absolute;z-index:4;left:50%;top:calc(var(--hint-top) + 104px);transform:translateX(-50%);
+  position:absolute;z-index:4;left:50%;top:calc(var(--hint-top) + var(--space-32) * 3 + var(--space-8));transform:translateX(-50%);
   padding:var(--space-8) var(--space-icon-pad);color:var(--color-text-primary);text-align:center;white-space:nowrap;
   background:color-mix(in srgb, var(--color-surface-overlay) calc(var(--alpha-hint) * 100% / 255), transparent);
   border:var(--space-edge) solid var(--color-action-primary);
@@ -137,33 +139,50 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
 /* Tweaks 调试台：色板分组浏览。底色/线/字体全走外壳 token，面板内不写裸 hex（色值只出现在 JS 配置）。 */
 #palette-popup{overflow:hidden}
 #palette-popup .sheet__body{height:100%;justify-content:flex-start;overflow:hidden}
-#palette-popup .sheet__panel{height:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.pal-popup-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--space-16)}
-/* 预设方案：两栏 .pal-preset 色卡，一行 4×16 色块 + 12px 名；选中 inset 2px --line-accent。 */
-.pal-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-8);padding:0 var(--space-16);margin-top:var(--space-8)}
-.pal-preset{position:relative;display:flex;flex-direction:column;gap:4px;align-items:stretch;min-height:40px;padding:6px 8px;border:0;background:transparent;cursor:pointer;font:inherit;text-align:left}
-.pal-preset__swatches{display:flex;gap:4px}
+#palette-popup .sheet__panel{height:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.pal-popup-body{flex:0 0 auto;min-height:0;padding-bottom:var(--space-16)}
+/* 预设方案：两栏 .pal-preset 色卡，一行 4×16 色块 + 12px 名；选中 inset --line-w2 --line-accent。
+   容器限高内部滚动，底部渐隐 + 下滑按钮提示还有内容；滚到底后隐藏提示。 */
+.pal-presets-wrap{position:relative;margin-top:var(--space-8);display:flex;flex-direction:column;align-items:stretch;gap:var(--space-8)}
+.pal-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-8);padding:0 var(--space-16);min-height:0}
+/* 底部不再铺渐隐色带：容器底是半透明 + 模糊，铺纯 overlay 色会压出一条更白的带；改用「整行限高 + 下方独立 more 行」，
+   卡片不被遮挡色和按钮叠字，滚到底由 JS 收起提示行。 */
+/* 下滑提示钮：透明底纯文字小按钮，无 plate 面 / 切角 / 投影；一行次级灰小字 + 小箭头，仅作“还有内容”提示。 */
+.pal-more{position:static;align-self:center;height:var(--space-24);display:inline-flex;align-items:center;gap:var(--space-8);background:none;border:0;padding:0;cursor:pointer;color:var(--color-text-secondary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em}
+.pal-more .glyph{width:12px;height:12px}
+.pal-more .glyph svg{width:100%;height:100%}
+.pal-more .label{font-size:var(--type-micro)}
+.pal-more:hover{color:var(--color-text-primary)}
+.pal-more[hidden]{display:none}
+.pal-preset{position:relative;display:flex;flex-direction:column;gap:calc(var(--space-1) * 2);align-items:stretch;padding:var(--space-8);border:0;background:transparent;cursor:pointer;font:inherit;text-align:left}
+.pal-preset__swatches{display:flex;gap:calc(var(--space-1) * 2)}
 .pal-preset__swatches i{display:block;width:var(--size-icon-sm);height:var(--size-icon-sm)}
-.pal-preset__name{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-primary)}
-.pal-preset[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--line-accent)}
-/* 大 CTA 行：randomize / reset 两个 lg 按钮等分等宽、内容居中。 */
+.pal-preset__name{font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-primary)}
+.pal-preset[aria-pressed="true"]{box-shadow:inset 0 0 0 var(--line-w2) var(--line-accent)}
+/* 动作钮行：randomize / export 等分伸长，同名 `.btn--secondary.btn--sm`；reset 是纯图标钮 32×32 置第三位，主操作靠位置不靠 primary。 */
 .pal-ctas{display:flex;gap:var(--space-8);padding:var(--space-8) var(--space-16) 0}
-.pal-ctas .btn{flex:1 1 0;min-width:0;justify-content:center;padding:0}
+.pal-ctas .btn{min-width:0;justify-content:center;padding:0;height:var(--size-button-sm)}
+/* 按下态面由共享件负责：secondary 在昼只有 violet-300 浅紫，字色 text-primary 可读。 */
+.pal-ctas .btn--grow{flex:1 1 0}
+/* reset 是纯图标钮：尺寸交给 .btn--icon.btn--sm（32×32），命中区由 ::after 撑到 48 */
+.pal-ctas .btn--reset{flex:0 0 auto}
 /* 分组小标题走标准 menu__group；网格与色卡为页面私有展示，色块靠底色+间距分组、不画框。 */
 .pal-group{padding:0 var(--space-16)}
 .pal-group .menu__group{margin-top:var(--space-16)}
 .pal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8)}
-.pal-swatch i{display:block;height:32px;box-sizing:border-box;border:var(--space-edge) solid var(--line-3)}
-.pal-swatch b,.pal-swatch span{display:block;margin-top:4px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;font-weight:500;font-synthesis:none;-webkit-font-smoothing:none}
+.pal-swatch i{display:block;height:var(--space-32);box-sizing:border-box}
+.pal-swatch b,.pal-swatch span{display:block;margin-top:calc(var(--space-1) * 2);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.33;font-weight:500;font-synthesis:none;-webkit-font-smoothing:none}
 .pal-swatch span{color:var(--color-text-secondary)}
-.pal-use{margin:4px 0 0;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary)}
-.pal-swatch.is-sel i{outline:2px solid var(--color-action-primary);outline-offset:1px}
+.pal-use{margin:calc(var(--space-1) * 2) 0 0;font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.33;color:var(--color-text-secondary)}
+.pal-swatch.is-sel i{box-shadow:inset 0 0 0 var(--line-w2) var(--color-action-primary)}
 /* editor：常驻面板底部（不随色组滚动）；hex 输入套标准 .field，容器只留 flex 与缩进。 */
-.pal-editor{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-16);border-top:var(--space-edge) solid var(--line-row);margin-top:var(--space-8)}
-.pal-editor-key{flex:0 0 20px;font-family:var(--font-mono);font-size:var(--type-micro);color:var(--color-text-primary)}
+.pal-editor{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-16);border-top:var(--line-w1) solid var(--line-1);margin-top:var(--space-8);position:sticky;bottom:0;z-index:2;background:var(--color-surface-overlay)}
+.pal-editor-key{flex:0 0 var(--space-24);font-family:var(--font-mono);font-size:var(--type-micro);color:var(--color-text-primary)}
 .pal-editor .field{flex:1 1 auto;width:100%}
-.pal-editor input[type="color"]{width:40px;height:48px;padding:0;border:var(--space-edge) solid var(--line-2);background:none;cursor:default}
+.pal-editor input[type="color"]{width:var(--size-target);height:var(--size-target);padding:0;border:var(--space-edge) solid var(--line-2);background:none;cursor:default}
 .pal-readout{padding:0 var(--space-16) var(--space-8)}
+.pal-export-hint{margin:var(--space-8) var(--space-16) 0;padding:var(--space-8);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.33;color:var(--color-text-secondary);white-space:pre-wrap;word-break:break-all;border:var(--line-w1) solid var(--line-2)}
+.pal-export-hint[hidden]{display:none}
 
 /* Tweaks 外屏侧栏：宽视口常驻在舞台右边（调试态，不进产品界面）；窄视口隐藏，回退底部抽屉 #palette-popup。
    §CHROME 浮起件：一层底 + 一层模糊；R85 口径——UI chrome 不做像素化，2px 网格会把模糊输出量化成网点，
@@ -173,7 +192,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
   html,body{gap:var(--space-16)}
   #palette-side{
     display:flex;flex-direction:column;flex:none;
-    width:var(--size-aside);height:var(--size-stage-height);overflow:hidden;
+    width:var(--size-aside);height:var(--size-stage-height);overflow-y:auto;overscroll-behavior:contain;
     background-color:color-mix(in srgb, var(--color-surface-overlay) calc(var(--alpha-chrome-raised) * 100% / 255), transparent);
     color:var(--color-text-primary);
   }
@@ -188,8 +207,8 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
   }
   .pal-side-head{padding:var(--space-16) var(--space-16) 0}
   .pal-side-title{margin:0;font-family:var(--font-display);font-size:var(--type-heading);line-height:1;font-weight:700;color:var(--color-text-primary)}
-  .pal-side-sub{margin-top:4px}
-  .pal-side-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--space-8)}
+  .pal-side-sub{margin-top:calc(var(--space-1) * 2)}
+  .pal-side-body{flex:0 0 auto;min-height:0;padding-bottom:var(--space-8)}
   #palette-side .pal-grid{grid-template-columns:repeat(3,1fr)}
 }
 
@@ -207,48 +226,16 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
   padding:0;background:var(--color-surface-overlay);
 }
 .memory__grid{display:grid;grid-template-columns:1fr;gap:var(--space-16)}
-.memory__grid .item-card{width:100%;flex-direction:row;align-items:stretch;gap:var(--space-16);padding:var(--space-page)}
-/* 图 128：卡内宽 140，左右各 6，图占卡宽 91%（原来 96 只占 60%）；
-   画布内部按整数倍缩放，像素块大小一致，不糊。 */
-.memory__grid .item-card .card-art{width:var(--size-card-art);height:var(--size-card-art);flex:0 0 auto;align-self:center;margin:0;display:block}
-.memory__grid .item-card .card-body{display:flex;flex-direction:column;justify-content:center;gap:var(--space-8);flex:1 1 auto;min-width:0}
-.memory__grid .item-card .card-tags{display:flex;flex-wrap:wrap;gap:calc(var(--space-1) * 2)}
-.memory__grid .item-card .card-tags .tag{
-  display:inline-flex;align-items:center;height:var(--size-tag);padding:0 calc(var(--space-1) * 2);
-  background:var(--color-surface-sunken);color:var(--color-text-secondary);
-  font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;
-  text-transform:lowercase;white-space:nowrap;
-}
-.memory__grid .item-card{position:relative}
-.memory__grid .item-card .card-badge{
-  position:absolute;left:var(--space-8);top:var(--space-8);z-index:1;
-  display:grid;place-items:center;width:var(--size-mark);height:var(--size-mark);
-  background:var(--color-surface-sunken);box-shadow:inset 0 0 0 var(--line-w1) var(--line-3);
-  color:var(--color-text-secondary);
-}
-.memory__grid .item-card .card-badge .glyph{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+/* 卡片只选组件 variant（components.css `.item-card[data-layout="row"]`），
+   页面不再重写 art / body / tags / badge / foot（R98 R3）。 */
 /* 过滤 pillbar：图标落到 16（与底栏 pill 同档），字号 12，比例 1.33 不再压字 */
 .memory__filters .pillbar__item .glyph{width:var(--size-icon-sm);height:var(--size-icon-sm)}
 .memory__filters .pillbar__item .glyph svg{width:var(--size-icon-sm);height:var(--size-icon-sm)}
-.memory__grid .item-card .card-badge .glyph svg{width:100%;height:100%}
-.memory__grid .item-card .card-head{display:block;margin:0;padding:0;background:none}
-.memory__grid .item-card .card-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-8);margin:0}
-.memory__grid .item-card .card-foot span:first-child{color:var(--color-action-primary)}
-.memory__grid .item-card .card-foot span:last-child{color:var(--color-text-secondary)}
-/* 收藏册底部入口：补 4 张卡之后的空档，同时给「继续收集」一个落点 */
-.memory__add{
-  display:flex;align-items:center;gap:var(--space-8);width:100%;height:var(--size-row);
-  margin-top:var(--space-8);padding:0 var(--space-icon-pad);
-  border:var(--space-edge) solid var(--line-2);
-  color:var(--color-text-secondary);font-family:var(--font-mono);font-size:var(--type-micro);
-  text-align:left;
-}
-.memory__add:hover{color:var(--color-text-primary);border-color:var(--color-action-primary)}
-.memory__add:active{background:var(--color-surface-sunken)}
-.memory__add .glyph{flex:0 0 auto}
-.memory__add .glyph svg{width:var(--size-icon);height:var(--size-icon)}
-.memory__add:active,.memory__add:hover{background:none}
-.memory__grid .item-card .card-head h3{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* 添加入口：标题栏右侧 secondary sm 按钮，图标 16 与 12 号字同档 */
+.memory__nav .nav__meta{margin-left:auto}
+.memory__nav .memory__add{flex:none;gap:var(--space-8)}
+.memory__nav .memory__add .glyph{line-height:0}
+.memory__nav .memory__add .glyph svg{width:var(--size-icon-sm);height:var(--size-icon-sm)}
 
 /* 底栏衬底：内容在底栏上方渐隐，与 home 的 .tabscrim 同高（--size-scrim）、同一套叠加语汇。
    独立一层而不是复用 .tabscrim：sections 在 DOM 里排在它之后，同 z 会被页面盖掉。 */
@@ -293,14 +280,9 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
 .me__body > .list + .list{margin-top:var(--space-8)}
 /* List 组件（R71 / R76）在 Me 页的落位：行 48、图标 24、值 12、chevron 16；
    统计块与行共用同一 12 缩进，读数与组标题对齐 */
+/* 统计块（trial / AI credits）已提为组件 Stat row：components-ui.css `.stat` + `.stat__head`（R98 R5） */
 .me .list__label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me__stat{display:flex;flex-direction:column;gap:var(--space-8);padding:calc(var(--space-1) * 2) var(--space-icon-pad)}
-/* 两组指标之间留 16，组内 head→meter 8：否则两条 meter 读成一张表 */
-.me__stat + .me__stat{gap:var(--space-8);margin-top:var(--space-8)}
-.me__stat-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-8);
-  font-family:var(--font-mono);font-size:var(--type-ui);line-height:1}
-.me__stat-head span:first-child{color:var(--color-text-primary)}
-.me__stat-head span:last-child{color:var(--color-action-primary)}
+/* 身份块 .me__id / __avatar / __who / __name / __join：单处使用，未达登记条件（两处同形才提组件），第二次复用再提到组件层（R98 R6）。 */
 .me__id{display:flex;align-items:center;gap:var(--space-icon-pad);padding:var(--space-8) 0}
 .me__avatar{display:block;width:var(--size-avatar);height:var(--size-avatar);flex:none;box-shadow:0 0 0 var(--size-hairline) var(--line-1)}
 .me__who{display:flex;flex-direction:column;gap:var(--space-edge);min-width:0}
@@ -308,8 +290,6 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
 :root[data-mode='day'] .me__tod--night{display:none}
 :root:not([data-mode='day']) .me__tod--day{display:none}
 .me__join{font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;color:var(--color-text-secondary)}
-.me__stat[data-state="low"] .me__stat-head span:last-child{font-weight:700}
-.me__stat[data-state="low"] .meter__cell[data-on="1"]{background:color-mix(in srgb,var(--color-action-primary) 30%,var(--color-surface-overlay))}
 .me__foot{
   margin:var(--space-8) 0 0;padding:0;text-align:center;
   font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.5;color:var(--color-text-secondary);
@@ -375,7 +355,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
     <div class="sheet__body">
     <div class="sheet__panel">
       <div class="menu--sheet">
-        <p class="menu__group" id="tools-title">Tools</p>
+        <p class="menu__group" id="tools-title">tools</p>
         <button type="button" class="menu__item" data-act="place" data-icon="flag" aria-checked="false" aria-label="Place an object"><span class="menu__label">Place</span></button>
         <label class="menu__row">
           <span class="glyph" data-icon="moon" aria-hidden="true"></span>
@@ -387,7 +367,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
           <span class="menu__label">Keep tools on screen</span>
           <span class="toggle"><input type="checkbox" role="switch" id="sw-dock" data-act="dock" aria-label="Keep the tool rail on screen"><span class="toggle__track"><span class="toggle__thumb"></span></span></span>
         </label>
-        <p class="menu__group" id="memory-title">Add a memory</p>
+        <p class="menu__group" id="memory-title">add a memory</p>
         <button type="button" class="menu__item" data-act="camera" data-icon="plus" aria-label="Take a photo"><span class="menu__label">Take a photo</span></button>
         <button type="button" class="menu__item" data-act="library" data-icon="images-sharp" aria-label="Choose from library"><span class="menu__label">Choose from library</span></button>
       </div>
@@ -404,10 +384,14 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
     <div class="sheet__body">
     <div class="sheet__panel">
       <p class="menu__group" id="palette-title">tweaks</p>
-      <div class="pal-presets" role="group" aria-label="Palette preset" id="pal-presets-pop"></div>
+      <div class="pal-presets-wrap">
+        <div class="pal-presets" role="group" aria-label="Palette preset" id="pal-presets-pop"></div>
+        <button type="button" class="pal-more" data-act="preset-more" data-icon="arrow-down" aria-label="Scroll presets down" hidden><span class="label">more</span></button>
+      </div>
       <div class="pal-ctas">
-        <button type="button" class="btn btn--primary btn--sm" data-act="palette-random" data-icon="gallery-thumbnails"><span class="label">randomize</span></button>
-        <button type="button" class="btn btn--secondary btn--sm" data-act="palette-reset" data-icon="arrow-down"><span class="label">reset</span></button>
+        <button type="button" class="btn btn--secondary btn--sm btn--grow" data-act="palette-random" data-icon="gallery-thumbnails"><span class="label">randomize</span></button>
+        <button type="button" class="btn btn--secondary btn--sm btn--grow" data-act="palette-export" data-icon="arrow-up" aria-label="Export current palette as JSON"><span class="label">export</span></button>
+        <button type="button" class="btn btn--icon btn--sm btn--secondary btn--reset" data-act="palette-reset" data-icon="undo-sharp" aria-label="Reset palette"></button>
       </div>
       <div class="pal-popup-body">
       <div id="palette-groups"></div>
@@ -418,6 +402,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
         <input type="text" class="field" id="pal-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="hex color">
       </div>
       <p class="note pal-readout" id="pal-readout"></p>
+      <pre class="pal-export-hint" hidden></pre>
     </div>
     <button type="button" class="menu__cancel" id="palette-close">Cancel</button>
     </div>
@@ -471,12 +456,12 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
       </div>
       <div class="list list--boxed">
         <p class="list__group" id="me-account">account</p>
-        <div class="me__stat" data-days="6">
-          <div class="me__stat-head"><span>trial</span><span>6 days left</span></div>
+        <div class="stat" data-days="6">
+          <div class="stat__head"><span>trial</span><span>6 days left</span></div>
           <div class="meter" data-n="20" data-on="6" role="img" aria-label="6 of 20 trial days left"></div>
         </div>
-        <div class="me__stat">
-          <div class="me__stat-head"><span>AI credits</span><span>130 / 200</span></div>
+        <div class="stat">
+          <div class="stat__head"><span>AI credits</span><span>130 / 200</span></div>
           <div class="meter" data-n="20" data-on="13" role="img" aria-label="130 of 200 credits"></div>
         </div>
         <button type="button" class="list__row"><span class="glyph" data-icon="plus"></span><span class="list__label">Recharge</span><span class="list__value">top up</span><span class="list__chevron" data-icon="chevron-right"></span></button>
@@ -489,6 +474,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
     <header class="nav memory__nav">
       <h1 class="nav__title">memories</h1>
       <span class="nav__meta">4 kept</span>
+      <button type="button" class="btn btn--secondary btn--sm memory__add" data-act="add"><span class="glyph" data-icon="plus" aria-hidden="true"></span><span class="label">add</span></button>
     </header>
     <div class="memory__filters">
       <div class="pillbar" data-variant="line" role="tablist" aria-label="Filter memories">
@@ -500,7 +486,6 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
       </div>
     </div>
     <div class="memory__grid" id="memory-grid"></div>
-    <button type="button" class="memory__add"><span class="glyph" data-icon="plus" aria-hidden="true"></span>add a memory</button>
   </section>
   <div class="page-scrim" aria-hidden="true"></div>
 </main>
@@ -511,10 +496,14 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
     <p class="pal-side-title">tweaks</p>
     <p class="note pal-side-sub">palette · illustration color board</p>
   </div>
-  <div class="pal-presets" role="group" aria-label="Palette preset" id="pal-presets-side"></div>
+  <div class="pal-presets-wrap">
+    <div class="pal-presets" role="group" aria-label="Palette preset" id="pal-presets-side"></div>
+    <button type="button" class="pal-more" data-act="preset-more" data-icon="arrow-down" aria-label="Scroll presets down" hidden><span class="label">more</span></button>
+  </div>
   <div class="pal-ctas">
-    <button type="button" class="btn btn--primary btn--sm" data-act="palette-random" data-icon="gallery-thumbnails"><span class="label">randomize</span></button>
-    <button type="button" class="btn btn--secondary btn--sm" data-act="palette-reset" data-icon="arrow-down"><span class="label">reset</span></button>
+    <button type="button" class="btn btn--secondary btn--sm btn--grow" data-act="palette-random" data-icon="gallery-thumbnails"><span class="label">randomize</span></button>
+    <button type="button" class="btn btn--secondary btn--sm btn--grow" data-act="palette-export" data-icon="arrow-up" aria-label="Export current palette as JSON"><span class="label">export</span></button>
+    <button type="button" class="btn btn--icon btn--sm btn--secondary btn--reset" data-act="palette-reset" data-icon="undo-sharp" aria-label="Reset palette"></button>
   </div>
   <div class="pal-side-body">
     <div id="palette-groups-side"></div>
@@ -525,6 +514,7 @@ html:not([data-dock="on"]) .tools.toolbox{display:none}
     <input type="text" class="field" id="pal-hex-side" maxlength="7" spellcheck="false" autocomplete="off" aria-label="hex color">
   </div>
   <p class="note pal-readout" id="pal-readout-side"></p>
+  <pre class="pal-export-hint" hidden></pre>
 </aside>
 <script src="icons-ui.js"></script>
 <script src="portrait.js"></script>
@@ -552,56 +542,68 @@ const ART_OVERRIDE={night:{},day:{}};
 const PALETTE_PRESETS={
   baseline:{night:null,day:null},  /* 空 = 回退 ART 基线 */
   morandi:{
-    night:{k:'#26222B',s:'#453F4A',n:'#686072',N:'#928A98',m:'#B5AFB6',W:'#E6E1DF',S:'#C4BECB',q:'#B3A6B4',c:'#745849',a:'#96765E',C:'#A67C68',A:'#C49A7E',p:'#7C5864',P:'#B78A96',r:'#A46E7C',b:'#4A5058',B:'#86909C',g:'#68806A',M:'#9CAE96',Y:'#E6D6AC'},
-    day:{k:'#3A3440',s:'#5C5460',n:'#82788A',N:'#ACA4B2',m:'#CDC8CE',W:'#F0EDE9',S:'#D8D4DE',q:'#C8BCCB',c:'#8E6E5C',a:'#AC886E',C:'#BC8E7A',A:'#D6AC92',p:'#946E7C',P:'#CB9FAA',r:'#BC8894',b:'#5C646C',B:'#9CA8B2',g:'#7E9A7E',M:'#B2C6AC',Y:'#F2E6BE'}
+    night:{k:'#26222B',s:'#453F4A',n:'#686072',N:'#928A98',m:'#B5AFB6',W:'#E6E1DF',S:'#C4BECB',q:'#B3A6B4',c:'#745849',a:'#96765E',C:'#A67C68',A:'#C49A7E',p:'#7C5864',P:'#B78A96',r:'#AA6879',b:'#4A5058',B:'#86909C',g:'#68806A',M:'#97B88C',Y:'#E6D6AC'},
+    day:{k:'#3A3440',s:'#5C5460',n:'#82788A',N:'#ACA4B2',m:'#CDC8CE',W:'#F0EDE9',S:'#D8D4DE',q:'#C8BCCB',c:'#8E6E5C',a:'#AC886E',C:'#BC8E7A',A:'#D6AC92',p:'#946E7C',P:'#CB9FAA',r:'#BC8894',b:'#5C646C',B:'#9CA8B2',g:'#7E9A7E',M:'#B0CAA8',Y:'#F2E6BE'}
   },
   monet:{
-    night:{k:'#1C2830',s:'#364850',n:'#55707A',N:'#7C9AA2',m:'#A4BEC0',W:'#DCE8E4',S:'#C2D2CC',q:'#98A6C6',c:'#6C584E',a:'#8C7260',C:'#9C8272',A:'#BC9A82',p:'#6C5C78',P:'#A898BC',r:'#C07E96',b:'#3C5058',B:'#7A98A8',g:'#5A8070',M:'#8CAE9A',Y:'#E2DCAE'},
-    day:{k:'#2E3E48',s:'#4E626C',n:'#728C96',N:'#9CB6BC',m:'#C2D2D2',W:'#EEF4F0',S:'#D6E2DE',q:'#B4BED8',c:'#866E60',a:'#A48872',C:'#B49886',A:'#CCAE96',p:'#867690',P:'#BCAECB',r:'#CD98B4',b:'#526870',B:'#94AEBC',g:'#729A88',M:'#A6C8B2',Y:'#F0EAC0'}
+    night:{k:'#1C2830',s:'#364850',n:'#55707A',N:'#7C9AA2',m:'#A4BEC0',W:'#DCE8E4',S:'#C2D2CC',q:'#98A6C6',c:'#6C584E',a:'#8C7260',C:'#9C8272',A:'#BC9A82',p:'#6C5C78',P:'#BC98B3',r:'#C6396C',b:'#3C5058',B:'#7A98A8',g:'#5A8070',M:'#60BE86',Y:'#E2DCAE'},
+    day:{k:'#2E3E48',s:'#4E626C',n:'#728C96',N:'#9CB6BC',m:'#C2D2D2',W:'#EEF4F0',S:'#D6E2DE',q:'#B4BED8',c:'#866E60',a:'#A48872',C:'#B49886',A:'#CCAE96',p:'#867690',P:'#CBAEC2',r:'#CF5997',b:'#526870',B:'#94AEBC',g:'#729A88',M:'#7DCA98',Y:'#F0EAC0'}
   },
   dusk:{
-    night:{k:'#241E26',n:'#635054',N:'#8D7678',m:'#B79E9C',W:'#EBDFD6',r:'#A85E5E',S:'#C4AFAE',s:'#3E3438',A:'#D69A6E',a:'#8E5F46',C:'#B07658',c:'#6E4A3A',M:'#96A47E',g:'#5C6A4E',B:'#8C8278',b:'#46403C',P:'#B97888',p:'#7A4658',Y:'#EBCB96',q:'#A893A6'},
-    day:{k:'#322D34',n:'#776569',N:'#9C898B',m:'#C8B0AE',W:'#F3EBE5',r:'#BE7171',S:'#D1BFBF',s:'#4D4146',A:'#E3AA80',a:'#A86D4D',C:'#C28F74',c:'#794F3D',M:'#A7B491',g:'#6C7B5D',B:'#9C938A',b:'#59514B',P:'#CB909F',p:'#8F566A',Y:'#F8DBAB',q:'#C0B5BF'}
+    night:{k:'#241E26',n:'#635054',N:'#8D7678',m:'#B79E9C',W:'#EBDFD6',r:'#C63939',S:'#C4AFAE',s:'#3E3438',A:'#D69A6E',a:'#8E5F46',C:'#B07658',c:'#6E4A3A',M:'#9BBE60',g:'#5C6A4E',B:'#8C8278',b:'#46403C',P:'#B97888',p:'#7A4658',Y:'#EBCB96',q:'#A893A6'},
+    day:{k:'#322D34',n:'#776569',N:'#9C898B',m:'#C8B0AE',W:'#F3EBE5',r:'#CF5959',S:'#D1BFBF',s:'#4D4146',A:'#E3AA80',a:'#A86D4D',C:'#C28F74',c:'#794F3D',M:'#ADCA7D',g:'#6C7B5D',B:'#9C938A',b:'#59514B',P:'#CB909F',p:'#8F566A',Y:'#F8DBAB',q:'#C0B5BF'}
   },
   forest:{
-    night:{k:'#16241F',n:'#486456',N:'#6E8C7C',m:'#A4BCB0',W:'#E4EEE8',r:'#965A66',S:'#B4CBC0',s:'#2C423A',A:'#C2A284',a:'#7E6048',C:'#A08062',c:'#5E4636',M:'#7CB88C',g:'#3E7054',B:'#7E9C92',b:'#33443C',P:'#A88CA8',p:'#664856',Y:'#E6DCAE',q:'#9EB4BE'},
-    day:{k:'#26312D',n:'#5F766B',N:'#819B8D',m:'#B6CDC2',W:'#F2F7F4',r:'#B26776',S:'#C5D8CF',s:'#3D4D47',A:'#D2B193',a:'#977050',C:'#B5977B',c:'#694C39',M:'#91C69F',g:'#4B8364',B:'#92AAA2',b:'#45544D',P:'#BEA0BE',p:'#7A5968',Y:'#F5ECC1',q:'#C4CED2'}
+    night:{k:'#16241F',n:'#486456',N:'#6E8C7C',m:'#A4BCB0',W:'#E4EEE8',r:'#C63955',S:'#B4CBC0',s:'#2C423A',A:'#C2A284',a:'#7E6048',C:'#A08062',c:'#5E4636',M:'#60BE79',g:'#3E7054',B:'#7E9C92',b:'#33443C',P:'#A88CA8',p:'#664856',Y:'#E6DCAE',q:'#9EB4BE'},
+    day:{k:'#26312D',n:'#5F766B',N:'#819B8D',m:'#B6CDC2',W:'#F2F7F4',r:'#CF5971',S:'#C5D8CF',s:'#3D4D47',A:'#D2B193',a:'#977050',C:'#B5977B',c:'#694C39',M:'#7DCA91',g:'#4B8364',B:'#92AAA2',b:'#45544D',P:'#BEA0BE',p:'#7A5968',Y:'#F5ECC1',q:'#C4CED2'}
   },
   rose:{
-    night:{k:'#261E2A',n:'#685872',N:'#948298',m:'#BCA6B4',W:'#F0E4E8',r:'#A85670',S:'#CDBCCB',s:'#423648',A:'#CCA082',a:'#8A6854',C:'#A87E68',c:'#664A3E',M:'#94AC8C',g:'#58705C',B:'#8E7E96',b:'#443C48',P:'#BC7E98',p:'#744458',Y:'#F0D2A0',q:'#B8A6C4'},
-    day:{k:'#342E37',n:'#7C7083',N:'#A495A7',m:'#CDB8C5',W:'#F8F2F4',r:'#BE6984',S:'#DACDD9',s:'#4F4753',A:'#DBB092',a:'#A3765C',C:'#BC9682',c:'#714F41',M:'#A6BC9F',g:'#67816C',B:'#9E91A5',b:'#554C5A',P:'#CE96AE',p:'#89546A',Y:'#F9E1B9',q:'#D3CBD9'}
+    night:{k:'#261E2A',n:'#685872',N:'#948298',m:'#BCA6B4',W:'#F0E4E8',r:'#C63966',S:'#CDBCCB',s:'#423648',A:'#CCA082',a:'#8A6854',C:'#A87E68',c:'#664A3E',M:'#77BE60',g:'#58705C',B:'#8E7E96',b:'#443C48',P:'#BC7E98',p:'#744458',Y:'#F0D2A0',q:'#B8A6C4'},
+    day:{k:'#342E37',n:'#7C7083',N:'#A495A7',m:'#CDB8C5',W:'#F8F2F4',r:'#CF597E',S:'#DACDD9',s:'#4F4753',A:'#DBB092',a:'#A3765C',C:'#BC9682',c:'#714F41',M:'#8FCA7D',g:'#67816C',B:'#9E91A5',b:'#554C5A',P:'#CE96AE',p:'#89546A',Y:'#F9E1B9',q:'#D3CBD9'}
   },
   ocean:{
-    night:{k:'#14263A',s:'#2E4A5E',n:'#4A7288',N:'#729EB0',m:'#A2C6CC',W:'#DCEBEA',r:'#B4656F',S:'#B8CBD4',A:'#BC9A7E',a:'#826650',C:'#9E7E66',c:'#5E4A3E',M:'#6FAE8C',g:'#3E6E5E',B:'#6E8CA0',b:'#2E3E4E',P:'#8E94BC',p:'#545070',Y:'#E4DCAE',q:'#9CB4D6'},
-    day:{k:'#24384A',s:'#425E70',n:'#66889C',N:'#8FB4C2',m:'#BCD6D8',W:'#EEF5F3',r:'#C97E86',S:'#D0DEE2',A:'#C8A68A',a:'#94745C',C:'#AC8A72',c:'#745A48',M:'#8CC9A8',g:'#528372',B:'#86A4B4',b:'#425464',P:'#A6AECB',p:'#6C6888',Y:'#F2ECC0',q:'#B8C8DE'}
+    night:{k:'#14263A',s:'#2E4A5E',n:'#4A7288',N:'#729EB0',m:'#A2C6CC',W:'#DCEBEA',r:'#C6394B',S:'#B8CBD4',A:'#BC9A7E',a:'#826650',C:'#9E7E66',c:'#5E4A3E',M:'#60BE8B',g:'#3E6E5E',B:'#6E8CA0',b:'#2E3E4E',P:'#BC8EB1',p:'#545070',Y:'#E4DCAE',q:'#9CB4D6'},
+    day:{k:'#24384A',s:'#425E70',n:'#66889C',N:'#8FB4C2',m:'#BCD6D8',W:'#EEF5F3',r:'#CF5966',S:'#D0DEE2',A:'#C8A68A',a:'#94745C',C:'#AC8A72',c:'#745A48',M:'#7DCAA0',g:'#528372',B:'#86A4B4',b:'#425464',P:'#CBA6C0',p:'#6C6888',Y:'#F2ECC0',q:'#B8C8DE'}
   },
   peach:{
-    night:{k:'#2E2126',s:'#543A38',n:'#7E5650',N:'#AC7A70',m:'#D6A896',W:'#F2E4DA',r:'#B46464',S:'#D2B8BC',A:'#CCA07E',a:'#926650',C:'#AC7E66',c:'#6E4A3A',M:'#9CA87E',g:'#68704E',B:'#8C7670',b:'#463638',P:'#BC7E8E',p:'#744658',Y:'#F0D296',q:'#C8A6B4'},
-    day:{k:'#3C2C30',s:'#664846',n:'#8E625C',N:'#B88A80',m:'#DEB6A6',W:'#F8EEE8',r:'#C87A7A',S:'#E2C8CC',A:'#D8AE8E',a:'#A2745C',C:'#BC8E76',c:'#825A48',M:'#B2BE96',g:'#7E885E',B:'#A08882',b:'#564446',P:'#CE96A6',p:'#8E5E70',Y:'#FBE3B0',q:'#D8BCC8'}
+    night:{k:'#2E2126',s:'#543A38',n:'#7E5650',N:'#AC7A70',m:'#D6A896',W:'#F2E4DA',r:'#C63939',S:'#D2B8BC',A:'#CCA07E',a:'#926650',C:'#AC7E66',c:'#6E4A3A',M:'#A3BE60',g:'#68704E',B:'#8C7670',b:'#463638',P:'#BC7E8E',p:'#744658',Y:'#F0D296',q:'#C8A6B4'},
+    day:{k:'#3C2C30',s:'#664846',n:'#8E625C',N:'#B88A80',m:'#DEB6A6',W:'#F8EEE8',r:'#CF5959',S:'#E2C8CC',A:'#D8AE8E',a:'#A2745C',C:'#BC8E76',c:'#825A48',M:'#B3CA7D',g:'#7E885E',B:'#A08882',b:'#564446',P:'#CE96A6',p:'#8E5E70',Y:'#FBE3B0',q:'#D8BCC8'}
   },
   slate:{
-    night:{k:'#22282F',s:'#3E4850',n:'#5E6C76',N:'#88969E',m:'#B4BEC2',W:'#E6EBEA',r:'#86707A',S:'#C2C8CC',A:'#B8A694',a:'#7E6E60',C:'#9A8878',c:'#5C5048',M:'#98AAA0',g:'#5E7066',B:'#76848C',b:'#363E44',P:'#8E8CA4',p:'#585468',Y:'#DCD6B8',q:'#A6A6BC'},
-    day:{k:'#323A42',s:'#525E66',n:'#74828C',N:'#9CAAB2',m:'#C4CED2',W:'#F0F4F3',r:'#9E8690',S:'#D4DADB',A:'#C4B2A0',a:'#8E7C6E',C:'#A89686',c:'#726258',M:'#AEC2B6',g:'#72867A',B:'#8C9AA2',b:'#485258',P:'#A6A4BA',p:'#6E6A80',Y:'#EEE8CC',q:'#BCBCCE'}
+    night:{k:'#22282F',s:'#3E4850',n:'#5E6C76',N:'#88969E',m:'#B4BEC2',W:'#E6EBEA',r:'#9D5978',S:'#C2C8CC',A:'#B8A694',a:'#7E6E60',C:'#9A8878',c:'#5C5048',M:'#8AB89E',g:'#5E7066',B:'#76848C',b:'#363E44',P:'#A48C9E',p:'#585468',Y:'#DCD6B8',q:'#A6A6BC'},
+    day:{k:'#323A42',s:'#525E66',n:'#74828C',N:'#9CAAB2',m:'#C4CED2',W:'#F0F4F3',r:'#B1738D',S:'#D4DADB',A:'#C4B2A0',a:'#8E7C6E',C:'#A89686',c:'#726258',M:'#A7C9B5',g:'#72867A',B:'#8C9AA2',b:'#485258',P:'#BAA4B3',p:'#6E6A80',Y:'#EEE8CC',q:'#BCBCCE'}
   },
   lavender:{
-    night:{k:'#241F33',s:'#382E4E',n:'#4A3F66',N:'#7D6E9E',m:'#B0A4CC',W:'#E7E1F2',r:'#9B6B96',S:'#C2B8D6',A:'#C99E86',a:'#966E58',C:'#A87C68',c:'#6E4A3E',M:'#8FA89C',g:'#567064',B:'#8C84BC',b:'#443E66',P:'#C28BBE',p:'#7C5284',Y:'#EBD9AE',q:'#B6A6E0'},
-    day:{k:'#332C44',s:'#463C5C',n:'#5E5280',N:'#8E80AC',m:'#C0B6D6',W:'#F0ECF6',r:'#B67FAE',S:'#D2C9DE',A:'#DAB09A',a:'#AC8068',C:'#BC927E',c:'#805648',M:'#A2B8AC',g:'#688478',B:'#A49CC8',b:'#564C74',P:'#D29CCE',p:'#8E6298',Y:'#F6E6BC',q:'#C8BCEC'}
+    night:{k:'#241F33',s:'#382E4E',n:'#4A3F66',N:'#7D6E9E',m:'#B0A4CC',W:'#E7E1F2',r:'#A6609E',S:'#C2B8D6',A:'#C99E86',a:'#966E58',C:'#A87C68',c:'#6E4A3E',M:'#84B39C',g:'#567064',B:'#8C84BC',b:'#443E66',P:'#C28BBE',p:'#7C5284',Y:'#EBD9AE',q:'#B6A6E0'},
+    day:{k:'#332C44',s:'#463C5C',n:'#5E5280',N:'#8E80AC',m:'#C0B6D6',W:'#F0ECF6',r:'#B77EAE',S:'#D2C9DE',A:'#DAB09A',a:'#AC8068',C:'#BC927E',c:'#805648',M:'#99C1AB',g:'#688478',B:'#A49CC8',b:'#564C74',P:'#D29CCE',p:'#8E6298',Y:'#F6E6BC',q:'#C8BCEC'}
   },
   sand:{
-    night:{k:'#2A211C',s:'#3E3028',n:'#5E4A3A',N:'#967860',m:'#C8AC92',W:'#EEE2D2',r:'#A86A5E',S:'#C8AC9C',A:'#D8A878',a:'#A07650',C:'#B88864',c:'#74503C',M:'#9CAE8A',g:'#5E7458',B:'#9C8878',b:'#4E4038',P:'#C48E96',p:'#84565C',Y:'#F2DCA4',q:'#B8A696'},
-    day:{k:'#382C24',s:'#503E32',n:'#705846',N:'#A88A70',m:'#D6BCA4',W:'#F6ECE0',r:'#BC7E70',S:'#D8BCA8',A:'#E6B88C',a:'#B08460',C:'#C89874',c:'#845A46',M:'#B0C29A',g:'#708866',B:'#AC9888',b:'#5E4C42',P:'#D2A0A4',p:'#96646C',Y:'#FBE8B8',q:'#C8B8A8'}
+    night:{k:'#2A211C',s:'#3E3028',n:'#5E4A3A',N:'#967860',m:'#C8AC92',W:'#EEE2D2',r:'#C65039',S:'#C8AC9C',A:'#D8A878',a:'#A07650',C:'#B88864',c:'#74503C',M:'#8FBE60',g:'#5E7458',B:'#9C8878',b:'#4E4038',P:'#C48E96',p:'#84565C',Y:'#F2DCA4',q:'#B8A696'},
+    day:{k:'#382C24',s:'#503E32',n:'#705846',N:'#A88A70',m:'#D6BCA4',W:'#F6ECE0',r:'#CF6F59',S:'#D8BCA8',A:'#E6B88C',a:'#B08460',C:'#C89874',c:'#845A46',M:'#A7CA7D',g:'#708866',B:'#AC9888',b:'#5E4C42',P:'#D2A0A4',p:'#96646C',Y:'#FBE8B8',q:'#C8B8A8'}
   },
   teal:{
-    night:{k:'#14262A',s:'#224044',n:'#2E5458',N:'#5C8A8C',m:'#96BCBC',W:'#DCECEA',r:'#B86A5E',S:'#AEC8C8',A:'#B89878',a:'#826650',C:'#9E7E66',c:'#5E4A3E',M:'#5FAE96',g:'#3E6E5E',B:'#5E8CA0',b:'#2E4A54',P:'#8E94BC',p:'#545070',Y:'#E4DCAE',q:'#98B4C0'},
-    day:{k:'#22363C',s:'#345258',n:'#426870',N:'#749CA0',m:'#B4D2D2',W:'#EEF5F3',r:'#CC8578',S:'#C0D8D8',A:'#C8A68A',a:'#94745C',C:'#AC8A72',c:'#745A48',M:'#7CC6A8',g:'#528372',B:'#7E9FB4',b:'#425464',P:'#A6AECB',p:'#6C6888',Y:'#F2ECC0',q:'#B4CBD8'}
+    night:{k:'#14262A',s:'#224044',n:'#2E5458',N:'#5C8A8C',m:'#96BCBC',W:'#DCECEA',r:'#C64C39',S:'#AEC8C8',A:'#B89878',a:'#826650',C:'#9E7E66',c:'#5E4A3E',M:'#60BEA1',g:'#3E6E5E',B:'#5E8CA0',b:'#2E4A54',P:'#BC8EB1',p:'#545070',Y:'#E4DCAE',q:'#98B4C0'},
+    day:{k:'#22363C',s:'#345258',n:'#426870',N:'#749CA0',m:'#B4D2D2',W:'#EEF5F3',r:'#CF6B59',S:'#C0D8D8',A:'#C8A68A',a:'#94745C',C:'#AC8A72',c:'#745A48',M:'#7DCAAA',g:'#528372',B:'#7E9FB4',b:'#425464',P:'#CBA6C0',p:'#6C6888',Y:'#F2ECC0',q:'#B4CBD8'}
   },
   berry:{
-    night:{k:'#22161E',s:'#3C222C',n:'#5A2E3E',N:'#8E5A6E',m:'#BC8E9C',W:'#EBDDE2',r:'#A84E62',S:'#C69CAE',A:'#BC8E70',a:'#8C6248',C:'#A6765A',c:'#664234',M:'#7C9A72',g:'#42624C',B:'#6E5866',b:'#3A2E38',P:'#BC7E92',p:'#723E54',Y:'#ECC99C',q:'#B493A6'},
-    day:{k:'#302028',s:'#4C2E38',n:'#6E3E4E',N:'#A26C80',m:'#CCA0AE',W:'#F4E8EC',r:'#BE6276',S:'#D6AEC0',A:'#CCA080',a:'#9C6E52',C:'#BA8668',c:'#764E3C',M:'#90AC84',g:'#547458',B:'#826A78',b:'#483844',P:'#CC8FA4',p:'#844E64',Y:'#F6D6A8',q:'#C8A8BC'}
+    night:{k:'#22161E',s:'#3C222C',n:'#5A2E3E',N:'#8E5A6E',m:'#BC8E9C',W:'#EBDDE2',r:'#C63959',S:'#C69CAE',A:'#BC8E70',a:'#8C6248',C:'#A6765A',c:'#664234',M:'#77BE60',g:'#42624C',B:'#6E5866',b:'#3A2E38',P:'#BC7E92',p:'#723E54',Y:'#ECC99C',q:'#B493A6'},
+    day:{k:'#302028',s:'#4C2E38',n:'#6E3E4E',N:'#A26C80',m:'#CCA0AE',W:'#F4E8EC',r:'#CF5973',S:'#D6AEC0',A:'#CCA080',a:'#9C6E52',C:'#BA8668',c:'#764E3C',M:'#94CA7D',g:'#547458',B:'#826A78',b:'#483844',P:'#CC8FA4',p:'#844E64',Y:'#F6D6A8',q:'#C8A8BC'}
+  },
+  honey:{
+    night:{k:'#35281D',s:'#584432',n:'#7D624A',N:'#AA8D74',m:'#C8B9AC',W:'#E7E3DE',S:'#BBA795',q:'#B79C85',c:'#674832',a:'#91684B',C:'#AA7B5A',A:'#C6A086',p:'#714938',P:'#B46E91',r:'#C66339',b:'#503A2B',B:'#936C53',g:'#5E7740',M:'#92BE60',Y:'#ECD6A2'},
+    day:{k:'#47372A',s:'#6C5542',n:'#92765D',N:'#B49F8E',m:'#D3C9C0',W:'#EDEAE8',S:'#C5B7AA',q:'#C1AF9F',c:'#775740',a:'#A37A5C',C:'#B28F76',A:'#CEB4A1',p:'#815846',P:'#C190A8',r:'#C97E5E',b:'#644B3A',B:'#A88771',g:'#708A51',M:'#A6C680',Y:'#F0E2C2'}
+  },
+  mint:{
+    night:{k:'#1D3530',s:'#325850',n:'#4A7D73',N:'#74AA9F',m:'#ACC8C2',W:'#DEE7E6',S:'#95BBB4',q:'#85B7AD',c:'#674B32',a:'#916B4B',C:'#AA7F5A',A:'#C6A486',p:'#714138',P:'#B46E8C',r:'#C65139',b:'#2B503D',B:'#539373',g:'#407753',M:'#60BE7F',Y:'#ECDDA2'},
+    day:{k:'#2A4741',s:'#426C63',n:'#5D9288',N:'#8EB4AC',m:'#C0D3CF',W:'#E8EDEC',S:'#AAC5C0',q:'#9FC1BA',c:'#775A40',a:'#A37D5C',C:'#B29276',A:'#CEB6A1',p:'#815046',P:'#C190A4',r:'#C9705E',b:'#3A644F',B:'#71A88C',g:'#518A64',M:'#80C698',Y:'#F0E7C2'}
+  },
+  plum:{
+    night:{k:'#351D35',s:'#583258',n:'#7D4A7D',N:'#AA74AA',m:'#C8ACC8',W:'#E7DEE7',S:'#BB95BB',q:'#B785B7',c:'#674932',a:'#91694B',C:'#AA7D5A',A:'#C6A186',p:'#713841',P:'#B46E9F',r:'#C63951',b:'#462B50',B:'#835393',g:'#407749',M:'#60BE6F',Y:'#ECD3A2'},
+    day:{k:'#472A47',s:'#6C426C',n:'#925D92',N:'#B48EB4',m:'#D3C0D3',W:'#EDE8ED',S:'#C5AAC5',q:'#C19FC1',c:'#775840',a:'#A37B5C',C:'#B29076',A:'#CEB5A1',p:'#814650',P:'#C190B2',r:'#C95E70',b:'#593A64',B:'#9A71A8',g:'#518A5B',M:'#80C68C',Y:'#F0E0C2'}
   }
 };
 const PALETTE_GROUPS=[
-  {id:'base',     label:'base',     keys:['k','s','n','N','m','W','q'], use:'walls, floor, night sky, window trim'},
+  {id:'base',     label:'base',     keys:['k','s','n','N','m','W','S','q'], use:'walls, floor, night sky, window trim'},
   {id:'wood',     label:'wood',     keys:['c','a','C','A'],             use:'desk, shelf, window frame, legs'},
   {id:'textile',  label:'textile',  keys:['p','P','r'],                  use:'rug, cushion, book spines'},
   {id:'character',label:'character',keys:['b','B'],                     use:'top, cat'},
@@ -620,14 +622,16 @@ function resolveArtHex(ch){
 }
 /* Randomize：以某套有配色的预设为骨架做有限扰动（色相 ±22°、饱和/亮度限定在族内），
    不出脱板色；夜昼各自独立随机。调试玩玩用，不落库。 */
-/* 随机护栏：昼天空只落蓝青 / 蓝紫区间（H 195°–285°），脸保持明亮（L≥0.60）且不发灰（s≥0.25）；
-   其余键仍在族内扰动。护栏只约束随机结果，不改预设与基线。 */
+/* 随机护栏：昼天空只落蓝青 / 蓝紫区间（H 195°–285°）；脸保持暖粉/肤（H 295°–350°，
+   排除蓝紫冷区）、明亮（L≥0.60）且不发灰（s≥0.25）；其余键仍在族内扰动。
+   护栏只约束随机结果，不改预设与基线。 */
 const SKY_DAY_KEYS=new Set(['B','b']);
 function guardSky(h,s,l){
   if(h<195)h=195; else if(h>285)h=285;
   return [h,s,l];
 }
 function guardFace(h,s,l){
+  if(h<295)h=295; else if(h>350)h=350;
   return [h,Math.max(s,0.25),Math.max(l,0.60)];
 }
 function randomPalette(mode){
@@ -1892,12 +1896,12 @@ tabBtns.forEach((b,i)=>bindPress(b,()=>{UI.tab=i;syncTabs()}));
 if(QS.get('me')==='1')UI.tab=2;   /* 出图用：直接落到 Me 页 */
 /* trial 见底警示：天数写在 data-days 上，≤2 天挂 data-state="low"，文案同步改成 N days left */
 (function(){
-  const st=document.querySelector('.me__stat[data-days]');
+  const st=document.querySelector('.stat[data-days]');
   if(!st)return;
   const d=Number(st.dataset.days);
   if(!Number.isFinite(d))return;
   st.dataset.state=d<=2?'low':'normal';
-  const hint=st.querySelector('.me__stat-head span:last-child');
+  const hint=st.querySelector('.stat__head span:last-child');
   if(hint)hint.textContent=d+' '+(d===1?'day':'days')+' left';
 })();
 syncTabs();
@@ -1920,6 +1924,7 @@ function renderMemory(){
   MEMO.forEach(m=>{
     const card=document.createElement('article');
     card.className='item-card';
+    card.dataset.layout='row';   /* 行卡：只选变体，不重写内部件（R98 R3） */
     card.dataset.tag=m.tag;
     card.innerHTML='<canvas class="card-art" width="136" height="136"></canvas>'+
       '<span class="card-badge" aria-hidden="true">'+mhGlyph(MK[m.kind]||'flag')+'</span>'+
@@ -1992,15 +1997,16 @@ function syncSheetTools(){
   const dayMode=document.documentElement.dataset.mode==='day';
   stMode.checked=!dayMode;
 }
-function openTools(){
-  UI.opener=addFab;syncSheetTools();
+function openTools(trigger){
+  UI.opener=trigger||addFab;syncSheetTools();
   toolsPop.dataset.open='false';toolsPop.hidden=false;toolsPop.tabIndex=-1;
   toolsPop.focus({preventScroll:true});
   requestAnimationFrame(()=>{toolsPop.dataset.open='true'});
 }
 /* Sheet 收起要等动画走完再 hidden：200ms 与 --motion-slide 同步 */
 function closeTools(){toolsPop.dataset.open='false';setTimeout(()=>{toolsPop.hidden=true},200)}
-addFab.addEventListener('click',openTools);
+addFab.addEventListener('click',()=>openTools(addFab));
+const memAdd=document.querySelector('.memory__add');if(memAdd)memAdd.addEventListener('click',()=>openTools(memAdd));
 
 /* 常驻工具栏：面板里的开关决定右侧那根竖条是否露在外面。
    DOM 与拖拽逻辑一直是活的，这里只做 data-dock 门控 + localStorage，不接系统设置。 */
@@ -2043,6 +2049,25 @@ const keys=[palKey,sideKey].filter(Boolean);
 const readouts=[palReadout,sideReadout].filter(Boolean);
 const groupBoxes=[document.getElementById('palette-groups'),document.getElementById('palette-groups-side')].filter(Boolean);
 const presetBoxes=[document.getElementById('pal-presets-pop'),document.getElementById('pal-presets-side')].filter(Boolean);
+function syncPresetMore(){
+  presetBoxes.forEach(box=>{
+    const wrap=box.closest('.pal-presets-wrap');if(!wrap)return;
+    const more=wrap.querySelector('.pal-more');
+    if(box.clientHeight===0)return; /* 容器未布局（抽屉未开/侧栏隐藏），保持按钮现状，不误判到底 */
+    const end=box.scrollTop+box.clientHeight>=box.scrollHeight-2;
+    wrap.classList.toggle('is-end',end);
+    if(more)more.hidden=end;
+  });
+}
+presetBoxes.forEach(box=>{
+  box.addEventListener('scroll',syncPresetMore);
+  const wrap=box.closest('.pal-presets-wrap');const more=wrap&&wrap.querySelector('.pal-more');
+  if(more)bindPress(more,()=>box.scrollBy({top:box.clientHeight*0.8,behavior:'smooth'}));
+});
+if('ResizeObserver' in window){
+  const ro=new ResizeObserver(()=>syncPresetMore());
+  presetBoxes.forEach(b=>ro.observe(b));
+}
 const PAL_WIDE=window.matchMedia('(min-width:760px)');
 let PAL_MODE=artOn();
 let PAL_SEL=null;
@@ -2060,6 +2085,9 @@ function syncReadout(){
   const text='mode '+PAL_MODE+' · slots 20 · preset '+preset+' · edits '+edits;
   readouts.forEach(r=>{r.textContent=text});
 }
+/* 显示名：机器键 id 不变（URL 钩子 / setPreset / 读数行仍用 id），色卡上呈现统一的英文自然意象名；未列名者直接用 id。 */
+const PALETTE_LABELS={baseline:'indigo',morandi:'mauve',monet:'lagoon'};
+const labelOf=id=>PALETTE_LABELS[id]||id;
 /* 色卡预览跨组取代表色：k=base 深底、A=wood 亮驼木、r=textile 红织物点缀、M=plant 亮绿互补，覆盖深/暖/红/绿四角色相；不取族内偏灰的深档 a/P/g。 */
 const CARD_KEYS=['k','A','r','M'];
 function cardHex(id,ch){
@@ -2083,13 +2111,14 @@ function renderPresets(){
       CARD_KEYS.forEach(ch=>{
         const i=document.createElement('i');i.style.background=cardHex(id,ch);sw.append(i);
       });
-      const nm=document.createElement('span');nm.className='pal-preset__name';nm.textContent=id;
+      const nm=document.createElement('span');nm.className='pal-preset__name';nm.textContent=labelOf(id);
       b.append(sw,nm);
       bindPress(b,()=>setPreset(id));
       box.append(b);
     });
   });
   syncPresetChips();
+  syncPresetMore();
 }
 function syncEditor(){
   if(!PAL_SEL){keys.forEach(k=>k.textContent='—');pickers.forEach(p=>p.value='#000000');hexs.forEach(h=>h.value='');return}
@@ -2142,6 +2171,7 @@ function openPalette(){
   palettePop.dataset.open='false';palettePop.hidden=false;palettePop.tabIndex=-1;
   palettePop.focus({preventScroll:true});
   requestAnimationFrame(()=>{palettePop.dataset.open='true'});
+  setTimeout(syncPresetMore,320);
 }
 function closePalette(){palettePop.dataset.open='false';setTimeout(()=>{palettePop.hidden=true},200)}
 function setPreset(id){
@@ -2162,6 +2192,44 @@ function resetPalette(){
 }
 document.querySelectorAll('[data-act="palette-random"]').forEach(b=>bindPress(b,randomize));
 document.querySelectorAll('[data-act="palette-reset"]').forEach(b=>bindPress(b,resetPalette));
+/* 导出当前配色：面板实值（手改覆盖 > 预设 > 基线），夜昼各 20 键，键序固定 base→wood→textile→character→plant→light。 */
+const EXPORT_KEYS=['k','s','n','N','m','W','S','q','c','a','C','A','p','P','r','b','B','g','M','Y'];
+function snapshotPalette(){
+  const out={};
+  ['night','day'].forEach(mode=>{
+    out[mode]={};
+    EXPORT_KEYS.forEach(ch=>{
+      out[mode][ch]=(ART_OVERRIDE[mode][ch] ?? presetHex(mode,ch) ?? ART[mode][ch]).toUpperCase();
+    });
+  });
+  const d=new Date();
+  const mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+  const name=PALETTE_ACTIVE+'-'+mm+dd;
+  return {name,json:JSON.stringify({name,night:out.night,day:out.day})};
+}
+async function copyPaletteText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{await navigator.clipboard.writeText(text);return 'clipboard'}catch(_){}
+  }
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
+  document.body.append(ta);ta.select();
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(_){ok=false}
+  ta.remove();
+  return ok?'textarea':'manual';
+}
+document.querySelectorAll('[data-act="palette-export"]').forEach(btn=>bindPress(btn,async()=>{
+  const {name,json}=snapshotPalette();
+  const hints=document.querySelectorAll('.pal-export-hint');
+  const mode=await copyPaletteText(json);
+  if(mode==='manual'){hints.forEach(h=>{h.textContent=json;h.hidden=false});return}
+  hints.forEach(h=>h.hidden=true);
+  const label=btn.querySelector('.label');const old=label?label.textContent:'';
+  if(label)label.textContent='copied';
+  btn.focus();
+  setTimeout(()=>{if(label)label.textContent=old},1200);
+}));
 pickers.forEach(p=>p.addEventListener('input',()=>{if(PAL_SEL)applyOverride(PAL_SEL,p.value)}));
 hexs.forEach(h=>h.addEventListener('change',()=>{if(PAL_SEL)applyOverride(PAL_SEL,h.value)}));
 bindPress(paletteClose,()=>{closePalette();addFab.focus()});

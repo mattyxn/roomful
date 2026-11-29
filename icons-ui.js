@@ -19,6 +19,9 @@ const UI_ICON_PATHS = {
   "calendar-sharp": [
     "M3 4h18v2H3zm0 16h18v2H3zm0-10h2v10H3zm0-4h2v2H3zm16 0h2v2h-2zm0 4h2v10h-2zM3 8h18v2H3zm12-6h2v2h-2zM7 2h2v2H7z"
   ],
+  "undo-sharp": [
+    "M10 14H8v-2H6v-2H4V8h2V6h2V4h2v4h10v12h-8v-2h6v-8h-8v4Z"
+  ],
   "plus": [
     "M13 11h7v2h-7v7h-2v-7H4v-2h7V4h2v7Z"
   ],
@@ -108,6 +111,10 @@ const UI_ICON_REGISTRY = {
     "fallback": false
   },
   "calendar-sharp": {
+    "variant": "sharp",
+    "fallback": false
+  },
+  "undo-sharp": {
     "variant": "sharp",
     "fallback": false
   },
