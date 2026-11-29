@@ -14,11 +14,14 @@ Open over HTTP rather than `file://`: the Tokens / Code copy reads `document.sty
 
 ## GitHub Pages
 
-1. Create an empty repository.
-2. Put the contents of `site/` at the repository root (not the parent `roomful/` folder).
-3. Push to `main`.
-4. Settings → Pages → Source: Deploy from a branch → `main` / root.
-5. The site opens on `index.html`, which redirects to `storybook-ui.html`.
+This folder is already an initialized git repository on `main`; no build step is needed. The repository root must be this folder, not the parent `roomful/` folder.
+
+```bash
+git remote add origin https://github.com/<account>/<repo>.git
+git push -u origin main
+```
+
+Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site opens on `index.html`, which redirects to `storybook-ui.html`.
 
 ## What is included
 
