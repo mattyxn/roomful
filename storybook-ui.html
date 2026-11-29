@@ -122,7 +122,9 @@ html{scroll-padding-top:0}
 .app-drawer iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:var(--color-chrome-surround)}
 html.app-drawer-open{overflow:hidden}
 @media (max-width:560px){.app-drawer__panel{width:100vw;border-left:0}.app-drawer__bar{padding-left:var(--space-8)}}
-@media (prefers-reduced-motion:reduce){.app-drawer__scrim,.app-drawer__panel,.app-drawer.is-open .app-drawer__panel{transition:none}}
+.app-drawer.is-open .app-drawer__bar{animation:drawerBarIn var(--motion-feedback) both .08s}
+@keyframes drawerBarIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.app-drawer__scrim,.app-drawer__panel,.app-drawer.is-open .app-drawer__panel{transition:none}.app-drawer.is-open .app-drawer__bar{animation:none}}
 .topnav .lang-pillbar::after{background:var(--color-chrome-island)}
 :root[data-mode="day"] .topnav .lang-pillbar::after{background:var(--color-chrome-island)}
 .topnav .lang-pillbar .pillbar__thumb{background:color-mix(in srgb,var(--color-chrome-island) 78%,var(--color-text-secondary))}
@@ -220,13 +222,7 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .ramp-family[aria-current="true"] i{outline:2px solid var(--color-action-primary);outline-offset:2px}
 .ramp-family[aria-current="true"]:focus-visible i{outline:var(--focus-width) solid var(--focus-color);outline-offset:5px}
 .palette-inspector{position:sticky;top:88px;display:grid;gap:var(--space-8);min-width:0;padding:0;background:transparent;border:0}
-.palette-inspector__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
-.palette-key{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary)}
-.palette-preview{
-  display:flex;flex-direction:column;gap:8px;
-  height:auto;min-height:0;padding:10px;box-sizing:border-box;
-  border:var(--line-w1) solid var(--line-2);background:var(--color-surface-default);
-}
+.palette-ramp{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;border:0;background:transparent}
 .palette-ramp-head{display:flex;align-items:baseline;gap:8px;min-width:0}
 .palette-ramp-head b{flex:0 0 auto;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
 .palette-ramp-head span{flex:0 0 auto;margin-left:auto;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
@@ -242,12 +238,11 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .palette-token{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.35;color:var(--color-text-primary);word-break:break-all}
 .palette-hex{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.4;color:var(--color-text-primary)}
 .palette-use{margin:0;font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.6;color:var(--color-text-secondary)}
-.palette-copy .label{font-size:var(--type-micro);line-height:16px}
 .palette-notes{margin-top:16px}
 @media(max-width:1180px){
   .palette-shell{grid-template-columns:minmax(0,1fr)}
   .palette-inspector{position:static;grid-template-columns:minmax(0,1fr);gap:8px}
-  .palette-inspector__head,.palette-preview,.palette-token,.palette-hex,.palette-use{grid-column:auto;grid-row:auto}
+  .palette-ramp,.palette-token,.palette-hex,.palette-use{grid-column:auto;grid-row:auto}
 }
 @media(max-width:1100px){
   .topnav .nav-version__sep,.topnav .nav-version__date{display:none}
@@ -258,8 +253,7 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
   .ramp-group{grid-template-columns:minmax(0,1fr);gap:6px}
   .ramp-group:not(.is-active){display:none}
   .palette-inspector{grid-template-columns:minmax(0,1fr)}
-  .palette-preview,.palette-token,.palette-hex,.palette-use{grid-column:auto;grid-row:auto}
-  .palette-preview{height:auto;min-height:calc(var(--space-8) * 9)}
+  .palette-ramp,.palette-token,.palette-hex,.palette-use{grid-column:auto;grid-row:auto}
   .ramp-count{display:none}
 }
 .rows{margin-top:18px;display:grid;gap:8px}
@@ -307,10 +301,10 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .role-swatch:focus-visible::before{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
 .role-swatch[aria-current="true"]::before,.role-swatch[data-current="true"]::before{outline:2px solid var(--color-action-primary);outline-offset:2px}
 .role-swatch[aria-current="true"] b,.role-swatch[data-current="true"] b{color:var(--color-action-primary)}
-.palette-preview .role-ramp-track{flex:1 1 auto;align-items:stretch;min-height:calc(var(--space-8) * 7)}
-.palette-preview .role-swatch{cursor:default}
-.palette-preview .role-swatch::before{height:auto;flex:1 1 auto;min-height:calc(var(--space-8) * 4)}
-.palette-preview .role-swatch b{
+.palette-ramp .role-ramp-track{flex:1 1 auto;align-items:stretch;min-height:calc(var(--space-8) * 7)}
+.palette-ramp .role-swatch{cursor:default}
+.palette-ramp .role-swatch::before{height:auto;flex:1 1 auto;min-height:calc(var(--space-8) * 4)}
+.palette-ramp .role-swatch b{
   display:-webkit-box;height:auto;min-height:32px;white-space:normal;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;
 }
@@ -826,12 +820,11 @@ html[data-lang="zh"] .hero-copy .deck:not(.deck--zh){display:none}
   grid-template-columns:minmax(0,1fr);
   padding:0;gap:12px;background:transparent;border:0;
 }
-.workpreview .palette-inspector__head{margin:0 0 4px}
-.workpreview .palette-preview,
+.workpreview .palette-ramp,
 .workpreview .palette-token,
 .workpreview .palette-hex,
 .workpreview .palette-use{grid-column:auto;grid-row:auto}
-.workpreview .palette-preview{height:auto;min-height:180px}
+.workpreview .palette-ramp{min-height:0}
 .workpreview .palette-token{font-size:var(--type-ui);line-height:1.1}
 .workpreview .palette-hex{font-size:var(--type-ui);line-height:1.1}
 .workpreview .palette-use{font-size:var(--type-ui);line-height:1.5}
@@ -1100,11 +1093,7 @@ body.preview-open{overflow:hidden}
               <div class="ramp-groups" id="primitive-families"></div>
             </div>
             <aside class="palette-inspector" aria-label="Color inspector" aria-live="polite">
-              <div class="palette-inspector__head">
-                <span class="palette-key">Selected step</span>
-                <button type="button" class="btn btn--sm btn--secondary palette-copy" id="palette-copy"><span class="label mono-heading" id="palette-copy-label">Copy token</span></button>
-              </div>
-              <div class="palette-preview" id="palette-preview"></div>
+              <div class="palette-ramp" id="palette-preview"></div>
               <p class="palette-token mono-heading" id="palette-token">--color-neutral-500</p>
               <p class="palette-hex" id="palette-hex">—</p>
               <p class="palette-use" id="palette-use">surface · text · border</p>
@@ -1131,11 +1120,7 @@ body.preview-open{overflow:hidden}
           <h3 class="type-title">Roles</h3>
           <div class="role-groups" id="role-rows"></div>
           <aside class="palette-inspector role-inspector" id="role-inspector" aria-label="Role inspector" aria-live="polite">
-            <div class="palette-inspector__head">
-              <span class="palette-key">Selected role</span>
-              <button type="button" class="btn btn--sm btn--secondary palette-copy" id="role-copy"><span class="label mono-heading" id="role-copy-label">Copy token</span></button>
-            </div>
-            <div class="palette-preview" id="role-preview"></div>
+            <div class="palette-ramp" id="role-preview"></div>
             <p class="palette-token mono-heading" id="role-token">--color-surface-default</p>
             <p class="palette-hex" id="role-hex">—</p>
             <p class="palette-use" id="role-use">The room behind the chrome</p>
@@ -2746,11 +2731,8 @@ const palettePreview=document.getElementById('palette-preview');
 const paletteToken=document.getElementById('palette-token');
 const paletteHex=document.getElementById('palette-hex');
 const paletteUse=document.getElementById('palette-use');
-const paletteCopy=document.getElementById('palette-copy');
-const paletteCopyLabel=document.getElementById('palette-copy-label');
 let selectedToken='';
 let palettePreviewFamily='';
-let copyTimer=0;
 
 function copyText(text){
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -2769,20 +2751,9 @@ function fallbackCopy(text){
   try{document.execCommand('copy')}catch(e){}
   ta.remove();
 }
-function copyLabel(state){
-  const zh=document.documentElement.dataset.lang==='zh';
-  if(state==='copied')return zh?'已复制':'Copied';
-  return zh?'复制 token':'Copy token';
-}
-function flashCopy(){
-  if(!paletteCopyLabel)return;
-  paletteCopyLabel.textContent=copyLabel('copied');
-  clearTimeout(copyTimer);
-  copyTimer=setTimeout(()=>{paletteCopyLabel.textContent=copyLabel('idle')},1200);
-}
 function copySelected(){
   if(!selectedToken)return;
-  copyText(selectedToken).then(flashCopy);
+  copyText(selectedToken);
 }
 function findRampToken(name){
   const target=token(name).toLowerCase();
@@ -2853,7 +2824,6 @@ function selectStep(el){
   if(paletteToken)paletteToken.textContent=name;
   if(paletteHex)paletteHex.textContent=hex;
   if(paletteUse)paletteUse.textContent=use;
-  if(paletteCopyLabel)paletteCopyLabel.textContent=copyLabel('idle');
   document.querySelectorAll('.ramp-family').forEach(s=>s.setAttribute('aria-current',s.dataset.family===family?'true':'false'));
   setFamily(family,false);
 }
@@ -2884,12 +2854,12 @@ RAMPS.forEach(([family,use,steps])=>{
   band.dataset.use=use;
   band.dataset.steps=String(steps.length);
   band.style.setProperty('--ramp-color',token(defaultName));
-  band.setAttribute('aria-label',`${family}. ${steps.length} steps. Preview the full family`);
-  band.title=`${family} · ${use}`;
+  band.setAttribute('aria-label',`${family}. ${steps.length} steps. Preview the full family and copy ${defaultName}`);
+  band.title=`${family} · ${use} · click to copy ${defaultName}`;
   band.innerHTML=`<i aria-hidden="true"></i>`;
   band.addEventListener('pointerenter',()=>selectStep(band));
   band.addEventListener('focus',()=>selectStep(band));
-  band.addEventListener('click',()=>selectStep(band));
+  band.addEventListener('click',()=>{selectStep(band);copySelected();});
   group.appendChild(band);
   primitiveFamilies.appendChild(group);
 
@@ -2903,7 +2873,6 @@ RAMPS.forEach(([family,use,steps])=>{
   paletteTabs.appendChild(tab);
 });
 
-if(paletteCopy)paletteCopy.addEventListener('click',copySelected);
 const initial=document.querySelector('.ramp-group[data-family="neutral"]');
 if(initial){
   initial.classList.add('is-active');
@@ -2986,10 +2955,7 @@ const rolePreview=document.getElementById('role-preview');
 const roleToken=document.getElementById('role-token');
 const roleHex=document.getElementById('role-hex');
 const roleUse=document.getElementById('role-use');
-const roleCopy=document.getElementById('role-copy');
-const roleCopyLabel=document.getElementById('role-copy-label');
 let selectedRoleToken='';
-let roleCopyTimer=0;
 
 function renderRoleRamp(group,currentName){
   if(!rolePreview)return;
@@ -3011,22 +2977,10 @@ function selectRole(el){
   if(roleToken)roleToken.textContent=name;
   if(roleHex)roleHex.textContent=token(name);
   if(roleUse)roleUse.textContent=use;
-  if(roleCopyLabel)roleCopyLabel.textContent=copyLabel('idle');
   roles.querySelectorAll('.role-swatch').forEach(s=>{
     s.setAttribute('aria-current',s.dataset.token===name?'true':'false');
   });
 }
-function flashRoleCopy(){
-  if(!roleCopyLabel)return;
-  roleCopyLabel.textContent=copyLabel('copied');
-  clearTimeout(roleCopyTimer);
-  roleCopyTimer=setTimeout(()=>{roleCopyLabel.textContent=copyLabel('idle')},1200);
-}
-if(roleCopy)roleCopy.addEventListener('click',()=>{
-  if(!selectedRoleToken)return;
-  copyText(selectedRoleToken).then(flashRoleCopy);
-});
-
 ROLE_GROUPS.forEach(([group,rows])=>{
   const sec=document.createElement('div');
   sec.className='role-group';
@@ -3044,13 +2998,13 @@ ROLE_GROUPS.forEach(([group,rows])=>{
     sw.dataset.label=label;
     sw.dataset.token=name;
     sw.dataset.use=use;
-    sw.setAttribute('aria-label',`${label}. ${use}`);
+    sw.setAttribute('aria-label',`${label}. ${use}. Click to copy ${name}`);
     sw.style.setProperty('--role-color',token(name));
-    sw.title=label;
+    sw.title=`${label} · click to copy ${name}`;
     sw.innerHTML=`<b>${ROLE_SHORT[label]||label}</b>`;
     sw.addEventListener('pointerenter',()=>selectRole(sw));
     sw.addEventListener('focus',()=>selectRole(sw));
-    sw.addEventListener('click',()=>selectRole(sw));
+    sw.addEventListener('click',()=>{selectRole(sw);copyText(name);});
     sec.appendChild(sw);
   });
   roles.appendChild(sec);
@@ -4052,16 +4006,22 @@ addEventListener('hashchange',restoreHash);
   if(!panel||!closeBtn||!openers.length)return;
   let returnFocus=null;
   let closeTimer=0;
+  let focusTimer=0;
   function open(){
     clearTimeout(closeTimer);
+    clearTimeout(focusTimer);
     returnFocus=document.activeElement;
     drawer.hidden=false;
     drawer.setAttribute('aria-hidden','false');
     document.documentElement.classList.add('app-drawer-open');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add('is-open')));
-    setTimeout(()=>panel.focus({preventScroll:true}),80);
+    /* A hidden element has no before-change style. Read layout once, then
+       add the open class in the same task so the 320ms slide always runs. */
+    drawer.getBoundingClientRect();
+    drawer.classList.add('is-open');
+    focusTimer=setTimeout(()=>panel.focus({preventScroll:true}),320);
   }
   function close(){
+    clearTimeout(focusTimer);
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden','true');
     document.documentElement.classList.remove('app-drawer-open');
