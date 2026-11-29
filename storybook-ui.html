@@ -118,10 +118,10 @@ html{scroll-padding-top:0}
 .app-drawer{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;pointer-events:none}
 .app-drawer[hidden]{display:none}
 .app-drawer__scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--color-chrome-island) 78%,transparent);opacity:0;transition:opacity var(--motion-slide)}
-.app-drawer__panel{position:relative;z-index:1;width:min(calc(var(--size-stage-width) + var(--space-32) * 2),100vw);height:100dvh;display:flex;flex-direction:column;background:var(--color-chrome-surround);border-left:var(--space-edge) solid var(--color-border-subtle);box-shadow:-4px 0 0 color-mix(in srgb,var(--color-chrome-surround) 88%,transparent);transform:translateX(100%);transition:transform var(--motion-slide) var(--easing-linear);will-change:transform}
+.app-drawer__panel{position:relative;z-index:1;width:min(calc(var(--size-stage-width) + var(--space-32) * 2),100vw);height:100dvh;display:flex;flex-direction:column;background:var(--color-chrome-surround);border-left:var(--space-edge) solid var(--color-border-subtle);box-shadow:-4px 0 0 color-mix(in srgb,var(--color-chrome-surround) 88%,transparent);transform:translateX(100%);transition:transform var(--motion-slide);will-change:transform}
 .app-drawer.is-open{pointer-events:auto}
 .app-drawer.is-open .app-drawer__scrim{opacity:1;transition:opacity var(--motion-enter)}
-.app-drawer.is-open .app-drawer__panel{transform:none;transition:transform var(--motion-enter) var(--easing-linear)}
+.app-drawer.is-open .app-drawer__panel{transform:none;transition:transform var(--motion-enter)}
 .app-drawer__panel:focus{outline:none}
 .app-drawer__bar{flex:none;height:var(--size-32);display:flex;align-items:center;gap:var(--space-8);padding:0 var(--space-8) 0 var(--space-32);background:var(--color-surface-overlay);border-bottom:var(--line-w1) solid var(--line-1)}
 .app-drawer__title{flex:1;min-width:0;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:1;color:var(--color-text-primary);letter-spacing:0;font-synthesis:none;-webkit-font-smoothing:none}
@@ -4223,7 +4223,7 @@ addEventListener('hashchange',restoreHash);
     /* A hidden element has no before-change style. Read layout once, then
        add the open class in the same task so the 320ms slide always runs. */
     drawer.getBoundingClientRect();
-    drawer.classList.add('is-open');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add('is-open')));
     focusTimer=setTimeout(()=>panel.focus({preventScroll:true}),320);
   }
   function close(){
@@ -4299,8 +4299,10 @@ addEventListener('hashchange',restoreHash);
     drawer.setAttribute('aria-hidden','false');
     root.classList.add('app-drawer-open');
     drawer.getBoundingClientRect();
-    drawer.classList.add('is-open');
-    requestAnimationFrame(()=>modeBar?._moveThumb?.());
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      drawer.classList.add('is-open');
+      modeBar?._moveThumb?.();
+    }));
     focusTimer=setTimeout(()=>panel.focus({preventScroll:true}),320);
   }
   function close(){
@@ -4397,7 +4399,7 @@ addEventListener('hashchange',restoreHash);
     drawer.setAttribute('aria-hidden','false');
     root.classList.add('app-drawer-open');
     drawer.getBoundingClientRect();
-    drawer.classList.add('is-open');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add('is-open')));
     send();
     focusTimer=setTimeout(()=>panel.focus({preventScroll:true}),320);
   }
