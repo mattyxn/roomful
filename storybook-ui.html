@@ -26,7 +26,8 @@
 .pill-row{max-width:calc(var(--size-stage-width) + var(--size-32))}
 .badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
 .corner-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-16)}
-.corner-box{width:56px;background:var(--color-surface-sunken)}
+.corner-row .spec-caption{flex:0 0 100%}
+.corner-box{width:56px;background:color-mix(in srgb,var(--color-text-secondary) 55%,var(--color-surface-default))}
 .corner-box--sm{clip-path:var(--cut-corner-sm)}
 .corner-box--md{clip-path:var(--cut-corner)}
 .corner-box--flat{width:var(--space-8);height:var(--space-8)}
@@ -4153,7 +4154,7 @@ addEventListener('hashchange',restoreHash);
         holdSpy();
         setActive(target,true);
         const y=target.getBoundingClientRect().top+scrollY-80;
-        scrollTo({top:Math.max(0,y),behavior:'smooth'});
+        scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
       });
     });
   }
