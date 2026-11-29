@@ -706,6 +706,15 @@ function recolor(){
 recolor();
 new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
 
+/* Board tweaks host → board iframe. Only theme values cross the boundary. */
+addEventListener('message',event=>{
+  const data=event.data;
+  if(!data||data.type!=='roomful:tweaks')return;
+  if(data.mode==='day'||data.mode==='night')document.documentElement.dataset.mode=data.mode;
+  if(data.primary)document.documentElement.style.setProperty('--color-action-primary',data.primary);
+  if(data.pressed)document.documentElement.style.setProperty('--color-action-primary-pressed',data.pressed);
+});
+
 const base=new Uint8Array(W*H),fr=new Uint8Array(W*H);
 let OX=0,OY=0;
 const ci=k=>typeof k==='number'?k:CH[k];
