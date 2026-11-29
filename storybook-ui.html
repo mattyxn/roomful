@@ -1145,6 +1145,42 @@ body.preview-open{overflow:hidden}
     </div>
   </aside>
 </div>
+<header class="hero revealing" id="top">
+  <div class="hero-scene"><img src="preview/room-backdrop-v8.png" alt=""></div>
+  <div class="hero-shield" aria-hidden="true"></div>
+  <canvas class="hero-reveal" id="hero-reveal" aria-hidden="true"></canvas>
+  <canvas class="hero-cloud" id="cloud-a" aria-hidden="true"></canvas>
+  <canvas class="hero-cloud hero-cloud--b" id="cloud-b" aria-hidden="true"></canvas>
+  <canvas class="hero-sparks" id="fx" aria-hidden="true"></canvas>
+  <canvas class="hero-rings" id="hero-rings" aria-hidden="true"></canvas>
+  <div class="hero-objects revealing" aria-hidden="true">
+    <div class="hero-object" data-piece="plant"><canvas id="hp-plant" width="11" height="11"></canvas></div>
+    <div class="hero-object" data-piece="palette"><canvas id="hp-palette" width="17" height="15"></canvas></div>
+    <div class="hero-object" data-piece="frame"><canvas id="hp-frame" width="22" height="37"></canvas></div>
+    <div class="hero-object" data-piece="crt"><canvas id="hp-crt" width="32" height="11"></canvas></div>
+    <div class="hero-object" data-piece="cat"><canvas id="hp-cat" width="16" height="12"></canvas></div>
+    <div class="hero-object" data-piece="character"><canvas id="hp-character" width="24" height="39"></canvas></div>
+    <div class="hero-object" data-piece="plant2"><canvas id="hp-plant2" width="11" height="11"></canvas></div>
+    <div class="hero-object" data-piece="palette2"><canvas id="hp-palette2" width="17" height="15"></canvas></div>
+  </div>
+  <canvas class="hero-lamp" id="hero-lamp" width="32" height="32" aria-hidden="true"></canvas>
+  <div class="hero-center">
+    <div class="hero-copy">
+      <p class="eyebrow type-label">Memory House / Build manual</p>
+      <h1 class="type-display hero-title">One room,<br>built from<br>parts.</h1>
+      <p class="deck">The chrome, not the canvas.<br>Read Foundations, Components in that order.</p>
+      <p class="deck deck--zh">外壳，不是画布。<br>按 Foundations、Components 的顺序读。</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="house-ui.html" data-open-app><span class="label mono-heading">Open room</span></a>
+        <a class="btn btn--secondary" href="#foundations"><span class="label mono-heading">Start at Foundations</span></a>
+        <a class="btn btn--secondary hero-export" href="exports/roomful-figma-variables.zip" download="roomful-figma-variables.zip" title="Export Figma variables · DTCG JSON, Night + Day" aria-label="Export Figma variables"><span class="label mono-heading">Export</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div><b>49</b><span><em class="stat-en">colors</em><em class="stat-zh">色阶</em></span></div>
+    <div><b>21</b><span><em class="stat-en">roles</em><em class="stat-zh">角色</em></span></div>
+    <div><b>18</b><span><em class="stat-en">components</em><em class="stat-zh">组件</em></span></div>
     <div><a class="hero-chapters" href="#foundations"><b>2</b> <span><em class="stat-en">chapters</em><em class="stat-zh">章节</em></span><!-- 2 chapters --><span class="arrow-down" data-icon="arrow-down" aria-hidden="true"></span></a></div>
   </div>
 </header>
