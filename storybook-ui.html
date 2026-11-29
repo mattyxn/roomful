@@ -552,6 +552,21 @@ canvas.card-art{border:0}
 /* 旧版用 transition，IO 在首帧就命中时会被合并成硬切。改为 keyframes：
    一旦挂上 is-in，320ms 入场必定真跑；延迟仍由 --reveal-delay 控制。 */
 .js .reveal{opacity:0;translate:0 8px;transition:none}
+/* 首帧就压住工作台，避免 Colors 组头 / 卡片在 reveal 脚本挂载前先露出。 */
+html.js .workbench > .worktoc,
+html.js .workbench > .workpreview,
+html.js main .chapter-head,
+html.js main .chapter > .lead,
+html.js main .chapter > .chapter-rule,
+html.js main .chapter > .chapter-subhead,
+html.js main .bento > .card{opacity:0;translate:0 8px}
+html.js .workbench > .worktoc.is-in,
+html.js .workbench > .workpreview.is-in,
+html.js main .chapter-head.is-in,
+html.js main .chapter > .lead.is-in,
+html.js main .chapter > .chapter-rule.is-in,
+html.js main .chapter > .chapter-subhead.is-in,
+html.js main .bento > .card.is-in{opacity:1;translate:0 0}
 @keyframes revealIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .js .reveal.is-in{opacity:1;translate:0 0;animation:revealIn var(--motion-enter) both;animation-delay:var(--reveal-delay,0ms)}
 #probe{position:absolute;visibility:hidden;pointer-events:none}
@@ -4143,10 +4158,12 @@ addEventListener('hashchange',restoreHash);
 <script>
 /* 站点滚动入场：正文按进入视口分段出现；hero 自身走 heroTextIn / 像素扩散。 */
 (function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
+    document.documentElement.classList.remove('js');
+    return;
+  }
   const rails=[...document.querySelectorAll('.workbench > .worktoc, .workbench > .workpreview')];
-  const body=[...document.querySelectorAll('main .chapter-head, main .chapter > .lead, main .chapter > .chapter-rule, main .bento > .card')];
+  const body=[...document.querySelectorAll('main .chapter-head, main .chapter > .lead, main .chapter > .chapter-rule, main .chapter > .chapter-subhead, main .bento > .card')];
   const nodes=[...rails,...body];
   if(!nodes.length)return;
   nodes.forEach(el=>el.classList.add('reveal'));
