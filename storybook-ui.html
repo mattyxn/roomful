@@ -4179,9 +4179,12 @@ addEventListener('hashchange',restoreHash);
   function pump(){
     if(!heroReady||pumping||!queue.length)return;
     pumping=true;
-    const el=queue.shift();
+    const first=queue.shift();
+    const batch=[first];
+    /* TOC 与 Preview 是同一层外壳：第一帧同时成立，再开始正文 stagger。 */
+    if(first.classList.contains('worktoc')&&queue[0]?.classList.contains('workpreview'))batch.push(queue.shift());
     setTimeout(()=>{
-      el.classList.add('is-in');
+      batch.forEach(el=>el.classList.add('is-in'));
       pumping=false;
       pump();
     },60);
