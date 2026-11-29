@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Memory House — Design System</title>
-<meta name="description" content="Design system for the app chrome: tokens, atoms and components. The illustration canvas is an external asset and out of scope.">
+<meta name="description" content="Design system for the app chrome: tokens, foundations and components. The illustration canvas is an external asset and out of scope.">
 <script>document.documentElement.classList.add('js')</script>
 <!-- App-UI catalog. Scope: the chrome only (nav, cards, tabs, controls, type).
      The room canvas is an external illustration asset; no rule in this catalog maps onto it. -->
@@ -24,6 +24,15 @@
 /* 比例尺统一：每个演示固定 375 画布，宽屏并排、窄屏折行，绝不压缩 */
 /* pill tab 也按 375 画布，不吃满 span-12 的宽卡 */
 .pill-row{max-width:calc(var(--size-stage-width) + var(--size-32))}
+/* Tabs / Menu: one component card, variants are stories inside it. */
+.tabs-variants{display:flex;flex-direction:column;gap:20px;margin-top:16px}
+.tabs-variant{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:var(--line-w1) solid var(--line-3)}
+.tabs-variant:first-child{padding-top:0;border-top:0}
+.tabs-variant__title{font-family:var(--font-mono);font-size:var(--type-ui);font-weight:400;line-height:18px;letter-spacing:.02em;color:var(--color-text-secondary);margin:0;text-transform:uppercase}
+.menu-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.menu-variant{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:14px;border-top:var(--line-w1) solid var(--line-3)}
+.menu-variant:first-child{padding-top:0;border-top:0}
+@media(max-width:900px){.menu-variants{grid-template-columns:1fr}.menu-variant:first-child{border-top:0}}
 .badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8)}
 .corner-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-16)}
 .corner-row .spec-caption{flex:0 0 100%}
@@ -149,6 +158,11 @@ section h3{font-size:var(--type-display-m);color:var(--color-text-primary)}
 .chapter-head .chapter-no{margin:0 0 10px}
 .chapter-title-row .chapter-no{margin:0;padding-left:10px;border-left:2px solid var(--color-action-primary);font-family:var(--font-mono);font-size:var(--type-ui);line-height:28px;color:var(--color-action-primary);letter-spacing:.1em;font-variant-numeric:tabular-nums;font-synthesis:none;-webkit-font-smoothing:none}
 .chapter-head .count{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
+.chapter-subhead{display:flex;align-items:baseline;gap:12px;margin:28px 0 0;padding:12px 0 0;border-top:var(--line-w1) solid var(--line-1)}
+.chapter-subhead h3{font-family:var(--font-display);font-size:var(--type-heading);font-weight:700;line-height:1;color:var(--color-text-primary);font-synthesis:none;-webkit-font-smoothing:none;margin:0}
+.chapter-subhead .count{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
+.chapter-subhead + .bento{margin-top:16px}
+.bento[data-toc-group] + .bento{margin-top:32px}
 .chapter-title-row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .chapter > .lead{margin:10px 0 0;max-width:620px}
 .chapter > .lead + .lead{margin-top:8px}
@@ -223,6 +237,18 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .ramp-family[aria-current="true"]:focus-visible i{outline:var(--focus-width) solid var(--focus-color);outline-offset:5px}
 .palette-inspector{position:sticky;top:88px;display:grid;gap:var(--space-8);min-width:0;padding:0;background:transparent;border:0}
 .palette-ramp{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;border:0;background:transparent}
+.palette-ramp-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.palette-ramp-head b{flex:0 0 auto;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
+.palette-ramp-head span{flex:0 0 auto;margin-left:auto;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
+.palette-ramp-track{display:grid;grid-template-columns:repeat(var(--ramp-cols,7),minmax(0,1fr));gap:4px;align-items:start;min-height:0}
+.palette-ramp-step{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default}
+.palette-ramp-step[data-interactive="true"]{cursor:copy}
+.palette-ramp-step[data-interactive="true"]:hover i,.palette-ramp-step[data-interactive="true"]:focus-visible i{translate:0 -2px;box-shadow:2px 2px 0 var(--color-border-subtle)}
+.palette-ramp-step[data-interactive="true"]:focus-visible i{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
+.palette-ramp-step i{display:block;width:100%;height:calc(var(--space-8) * 5);flex:0 0 auto;box-sizing:border-box}
+.palette-ramp-step b{display:block;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:16px;color:var(--color-text-secondary);text-align:center;font-synthesis:none;-webkit-font-smoothing:none}
+.palette-ramp-step[data-current="true"] i{outline:2px solid var(--color-action-primary);outline-offset:2px}
+.palette-ramp-step[data-current="true"] b{color:var(--color-action-primary)}
 .palette-token{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.35;color:var(--color-text-primary);word-break:break-all}
 .palette-hex{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.4;color:var(--color-text-primary)}
 .palette-use{margin:0;font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.6;color:var(--color-text-secondary)}
@@ -300,6 +326,16 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .role-group--single .role-swatch{grid-column:2/-1}
 .role-group--single .role-swatch::before{height:2px;margin:calc((var(--space-8) * 5 - 2px) / 2) 0;border:0}
 .role-group--single .role-swatch:hover::before,.role-group--single .role-swatch:focus-visible::before{translate:0;box-shadow:none}
+.role-group[data-group="Line"] .role-swatch::before{
+  height:calc(var(--space-8) * 5);
+  margin:0;
+  background:linear-gradient(180deg,
+    var(--line-1) 0 5%,transparent 5% 20%,
+    var(--line-2) 20% 25%,transparent 25% 40%,
+    var(--line-3) 40% 45%,transparent 45% 60%,
+    var(--line-4) 60% 65%,transparent 65% 80%,
+    var(--line-5) 80% 85%,transparent 85% 100%);
+}
 @media(max-width:719px){
   .role-group{grid-template-columns:repeat(var(--role-count,5),minmax(0,1fr));gap:6px}
   .role-group__name{grid-column:1/-1;padding-top:0}
@@ -906,6 +942,9 @@ html[data-lang="zh"] .hero-copy .deck:not(.deck--zh){display:none}
   .worktoc__group-head .toc-no{color:var(--color-action-primary);font-variant-numeric:tabular-nums;letter-spacing:.1em}
   .worktoc__group-head b{font-weight:400;color:var(--color-text-primary)}
   .worktoc__group-head em{font-style:normal;margin-left:auto;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.worktoc__subgroup{display:flex;align-items:baseline;gap:6px;padding:6px 4px 2px 18px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.worktoc__subgroup b{font-weight:400;color:var(--color-text-primary)}
+.worktoc__subgroup em{font-style:normal;margin-left:auto;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
   .worktoc__item{
     display:flex;align-items:center;gap:8px;width:100%;
     padding:4px 8px 4px 10px;border:0;background:transparent;border-left:2px solid transparent;
@@ -986,9 +1025,8 @@ body.preview-open{overflow:hidden}
   <div class="topnav__bar">
     <a class="brand type-label" href="#top"><img class="brand__mark" src="assets/logo/roomful-mark-48.png" width="24" height="24" alt=""><span class="brand-full">Memory House</span><span class="brand-short">MH</span></a>
     <div class="topnav__chapters" aria-label="Chapters">
-      <button type="button" class="type-label nav-toggle" data-chapter="foundations" aria-current="page"><span class="no">01</span><span>Ground</span><em>10</em></button>
-      <button type="button" class="type-label nav-toggle" data-chapter="atoms"><span class="no">02</span><span>Parts</span><em>11</em></button>
-      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">03</span><span class="nav-word"><span class="nav-full">Assembly</span><span class="nav-short">Asm</span></span><em>11</em></button>
+      <button type="button" class="type-label nav-toggle" data-chapter="foundations" aria-current="page"><span class="no">01</span><span>Foundations</span><em>11</em></button>
+      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">02</span><span class="nav-word"><span class="nav-full">Components</span><span class="nav-short">Cmp</span></span><em>18</em></button>
     </div>
     <div class="topnav__tools">
       <span class="nav-version" title="Version 1.0 · Updated 2026-11-29" aria-label="Version 1.0, updated 2026-11-29"><span class="nav-version__no">v1.0</span><span class="nav-version__sep" aria-hidden="true">·</span><span class="nav-version__date">2026-11-29</span></span>
@@ -1042,11 +1080,11 @@ body.preview-open{overflow:hidden}
     <div class="hero-copy">
       <p class="eyebrow type-label">Memory House / Build manual</p>
       <h1 class="type-display hero-title">One room,<br>built from<br>parts.</h1>
-      <p class="deck">The chrome, not the canvas.<br>Read Ground, Parts, Assembly in that order.</p>
-      <p class="deck deck--zh">外壳，不是画布。<br>按地基、零件、装配的顺序读。</p>
+      <p class="deck">The chrome, not the canvas.<br>Read Foundations, Components in that order.</p>
+      <p class="deck deck--zh">外壳，不是画布。<br>按 Foundations、Components 的顺序读。</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="house-ui.html" data-open-app><span class="label mono-heading">Open room</span></a>
-        <a class="btn btn--secondary" href="#foundations"><span class="label mono-heading">Start at Ground</span></a>
+        <a class="btn btn--secondary" href="#foundations"><span class="label mono-heading">Start at Foundations</span></a>
         <a class="btn btn--secondary hero-export" href="exports/roomful-figma-variables.zip" download="roomful-figma-variables.zip" title="Export Figma variables · DTCG JSON, Night + Day" aria-label="Export Figma variables"><span class="label mono-heading">Export</span></a>
       </div>
     </div>
@@ -1054,8 +1092,8 @@ body.preview-open{overflow:hidden}
   <div class="hero-foot">
     <div><b>49</b><span><em class="stat-en">colors</em><em class="stat-zh">色阶</em></span></div>
     <div><b>21</b><span><em class="stat-en">roles</em><em class="stat-zh">角色</em></span></div>
-    <div><b>8</b><span><em class="stat-en">atoms</em><em class="stat-zh">原子</em></span></div>
-    <div><a class="hero-chapters" href="#foundations"><b>3</b> <span><em class="stat-en">chapters</em><em class="stat-zh">章节</em></span><!-- 3 chapters --><span class="arrow-down" data-icon="arrow-down" aria-hidden="true"></span></a></div>
+    <div><b>18</b><span><em class="stat-en">components</em><em class="stat-zh">组件</em></span></div>
+    <div><a class="hero-chapters" href="#foundations"><b>2</b> <span><em class="stat-en">chapters</em><em class="stat-zh">章节</em></span><!-- 2 chapters --><span class="arrow-down" data-icon="arrow-down" aria-hidden="true"></span></a></div>
   </div>
 </header>
 
@@ -1066,827 +1104,813 @@ body.preview-open{overflow:hidden}
   <main>
     <section id="foundations" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">01</span><h2 class="type-display">Ground</h2><span class="count">10 entries</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">01</span><h2 class="type-display">Foundations</h2><span class="count">11 entries</span></div>
       </div>
-      <p class="lead">49 steps, 21 roles, 6 groups. The base layer of the room.</p>
-      <p class="lead lead--zh">49 个色阶、21 个语义角色、6 组。这间房的底。</p>
-      <p class="chapter-rule"><span class="rule-label">Rule</span><span>No value outside tokens.css; no second grid; no second palette.</span></p>
-      <div class="bento">
-        <article class="card span-12" id="palette" data-layer="49 steps">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Color</p><span class="card-layer">49 steps</span></div>
-          <h3 class="type-title">Color ramp</h3>
-          <div class="palette-tabs" id="palette-tabs" role="group" aria-label="Color families"></div>
-          <div class="palette-shell">
-            <div class="palette-board">
-              <div class="ramp-groups" id="primitive-families"></div>
-            </div>
-            <aside class="palette-inspector" aria-label="Color inspector" aria-live="polite">
-              <div class="palette-ramp" id="palette-preview"></div>
-              <p class="palette-token mono-heading" id="palette-token">--color-neutral-500</p>
-              <p class="palette-hex" id="palette-hex">—</p>
-              <p class="palette-use" id="palette-use">surface · text · border</p>
-            </aside>
-          </div>
-          <div class="palette-notes">
-            <p class="say"><b>Use</b><span class="say-text">Every surface: floor, wall, furniture, avatar.</span></p>
-            <p class="say say--zh"><b>用于</b><span class="say-text">房间里的每一种面：地面、墙、家具、角色。</span></p>
-            <p class="say"><b>Spec</b><span class="say-text">8 families / 49 steps / 21 roles.</span></p>
-            <p class="say say--zh"><b>规格</b><span class="say-text">8 族 / 49 阶 / 21 个角色。</span></p>
-            <p class="say say--hard"><b>Never</b><span class="say-text">A hand-picked hex before an L2 role.</span></p>
-            <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">未经 L2 角色，直接取十六进制。</span></p>
-          </div>
-          <details class="fold" id="room-art">
-            <summary><span class="fold-mark" data-fold-mark aria-hidden="true"></span><span>Room art · 20 frozen colors</span><em>asset, not token</em></summary>
-            <div class="fold-body">
-              <p class="lead">Frozen illustration snapshot. Not tokens.</p>
-              <div class="grid" id="room-grid"></div>
-            </div>
-          </details>
-        </article>
-        <article class="card span-12" id="roles" data-layer="21 roles">
-          <div class="card-eyebrow"><p class="meta-label">L2 · Semantic</p><span class="card-layer">21 roles</span></div>
-          <h3 class="type-title">Semantic roles</h3>
-          <div class="role-groups" id="role-rows"></div>
-          <aside class="palette-inspector role-inspector" id="role-inspector" aria-label="Role inspector" aria-live="polite">
-            <div class="palette-ramp" id="role-preview"></div>
-            <p class="palette-token mono-heading" id="role-token">--color-surface-default</p>
-            <p class="palette-hex" id="role-hex">—</p>
-            <p class="palette-use" id="role-use">The room behind the chrome</p>
-          </aside>
-          <div class="palette-notes">
-            <p class="say"><b>Use</b><span class="say-text">Cards, keys, tabs, text.</span></p>
-            <p class="say say--zh"><b>用于</b><span class="say-text">卡片、按键、标签、文字。</span></p>
-            <p class="say say--hard"><b>Never</b><span class="say-text">A raw ramp index in a component.</span></p>
-            <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">组件直接取原始色阶序号。</span></p>
-          </div>
-        </article>
-        <article class="card span-12" id="type" data-layer="8 roles">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Typeface / Scale</p><span class="card-layer">8 roles</span></div>
-          <h3 class="type-title">Type scale</h3>
-          <p class="say"><b>Use</b><span class="say-text">Titles, controls, meta, body.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">标题、控件、提示、正文。</span></p>
-          <p class="lead">Doto 20+ / DM Mono 14 / sheet rows 14 / system CJK.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Mono above 14.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">Mono 超过 14。</span></p>
-          <div class="type-primitives">
-            <span><b>Display</b>Doto · 100–900</span>
-            <span><b>Text</b>DM Mono · 400</span>
-            <span><b>CJK</b>PingFang SC / Noto Sans SC</span>
-            <span><b>Scale</b>12 / 14 / 18 / 20 / 30 / 40 / 60</span>
-            <span><b>Weight</b>400 / 700 / 800</span>
-          </div>
-          <div class="type-specimen" aria-hidden="true">
-            <span class="type-specimen__display">Memory House</span>
-            <span class="type-specimen__body">The room stays quiet.</span>
-            <span class="type-specimen__meta">display 40 · body 14</span>
-          </div>
-          <div class="type-row" id="type-row"></div>
-          <details class="fold" id="type-map-fold">
-            <summary><span class="fold-mark" data-fold-mark aria-hidden="true"></span><span>Component map</span><em>8 roles · L3</em></summary>
-            <div class="type-map">
-              <span><b>h1</b>display-xl</span>
-              <span><b>h2</b>display-l</span>
-              <span><b>section h3</b>display-m</span>
-              <span><b>card h3</b>heading</span>
-              <span><b>h4</b>heading-s</span>
-              <span><b>lead / body</b>body</span>
-              <span><b>button / input / tab</b>ui</span>
-              <span><b>meta / hex / count</b>micro</span>
-            </div>
-          </details>
-        </article>
+      <p class="lead">Color, typography and the scales every component reads.</p>
+      <p class="lead lead--zh">颜色、字，以及每个组件都要读的刻度。</p>
+      <p class="chapter-rule"><span class="rule-label">Rule</span><span>Tokens only. No value outside tokens.css; no second grid; no second palette.</span></p>
+      <div class="chapter-subhead"><h3>Colors</h3><span class="count">2 entries</span></div>
+      <div class="bento" data-toc-group="Colors">
+        <article class="card span-12" data-layer="49 steps" id="palette">
+<div class="card-eyebrow"><p class="meta-label">L1 · Color</p><span class="card-layer">49 steps</span></div>
+<h3 class="type-title">Color ramp</h3>
+<div aria-label="Color families" class="palette-tabs" id="palette-tabs" role="group"></div>
+<div class="palette-shell">
+<div class="palette-board">
+<div class="ramp-groups" id="primitive-families"></div>
+</div>
+<aside aria-label="Color inspector" aria-live="polite" class="palette-inspector">
+<div class="palette-ramp" id="palette-preview"></div>
+<p class="palette-token mono-heading" id="palette-token">--color-neutral-500</p>
+<p class="palette-hex" id="palette-hex">—</p>
+<p class="palette-use" id="palette-use">surface · text · border</p>
+</aside>
+</div>
+<div class="palette-notes">
+<p class="say"><b>Use</b><span class="say-text">Every surface: floor, wall, furniture, avatar.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">房间里的每一种面：地面、墙、家具、角色。</span></p>
+<p class="say"><b>Spec</b><span class="say-text">8 families / 49 steps / 21 roles.</span></p>
+<p class="say say--zh"><b>规格</b><span class="say-text">8 族 / 49 阶 / 21 个角色。</span></p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A hand-picked hex before an L2 role.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">未经 L2 角色，直接取十六进制。</span></p>
+</div>
+<details class="fold" id="room-art">
+<summary><span aria-hidden="true" class="fold-mark" data-fold-mark=""></span><span>Room art · 20 frozen colors</span><em>asset, not token</em></summary>
+<div class="fold-body">
+<p class="lead">Frozen illustration snapshot. Not tokens.</p>
+<div class="grid" id="room-grid"></div>
+</div>
+</details>
+</article>
+        <article class="card span-12" data-layer="21 roles" id="roles">
+<div class="card-eyebrow"><p class="meta-label">L2 · Semantic</p><span class="card-layer">21 roles</span></div>
+<h3 class="type-title">Semantic roles</h3>
+<div class="role-groups" id="role-rows"></div>
+<aside aria-label="Role inspector" aria-live="polite" class="palette-inspector role-inspector" id="role-inspector">
+<div class="palette-ramp" id="role-preview"></div>
+<p class="palette-token mono-heading" id="role-token">--color-surface-default</p>
+<p class="palette-hex" id="role-hex">—</p>
+<p class="palette-use" id="role-use">The room behind the chrome</p>
+</aside>
+<div class="palette-notes">
+<p class="say"><b>Use</b><span class="say-text">Cards, keys, tabs, text.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">卡片、按键、标签、文字。</span></p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A raw ramp index in a component.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">组件直接取原始色阶序号。</span></p>
+</div>
+</article>
+      </div>
+
+      <div class="chapter-subhead"><h3>Typography</h3><span class="count">2 entries</span></div>
+      <div class="bento" data-toc-group="Typography">
+        <article class="card span-12" data-layer="8 roles" id="type">
+<div class="card-eyebrow"><p class="meta-label">L1 · Typeface / Scale</p><span class="card-layer">8 roles</span></div>
+<h3 class="type-title">Type scale</h3>
+<p class="say"><b>Use</b><span class="say-text">Titles, controls, meta, body.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">标题、控件、提示、正文。</span></p>
+<p class="lead">Doto 20+ / DM Mono 14 / sheet rows 14 / system CJK.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Mono above 14.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">Mono 超过 14。</span></p>
+<div class="type-primitives">
+<span><b>Display</b>Doto · 100–900</span>
+<span><b>Text</b>DM Mono · 400</span>
+<span><b>CJK</b>PingFang SC / Noto Sans SC</span>
+<span><b>Scale</b>12 / 14 / 18 / 20 / 30 / 40 / 60</span>
+<span><b>Weight</b>400 / 700 / 800</span>
+</div>
+<div aria-hidden="true" class="type-specimen">
+<span class="type-specimen__display">Memory House</span>
+<span class="type-specimen__body">The room stays quiet.</span>
+<span class="type-specimen__meta">display 40 · body 14</span>
+</div>
+<div class="type-row" id="type-row"></div>
+<details class="fold" id="type-map-fold">
+<summary><span aria-hidden="true" class="fold-mark" data-fold-mark=""></span><span>Component map</span><em>8 roles · L3</em></summary>
+<div class="type-map">
+<span><b>h1</b>display-xl</span>
+<span><b>h2</b>display-l</span>
+<span><b>section h3</b>display-m</span>
+<span><b>card h3</b>heading</span>
+<span><b>h4</b>heading-s</span>
+<span><b>lead / body</b>body</span>
+<span><b>button / input / tab</b>ui</span>
+<span><b>meta / hex / count</b>micro</span>
+</div>
+</details>
+</article>
         <article class="card span-6" id="case">
-          <p class="meta-label">L1 · Case</p>
-          <h3 class="type-title">Letter case</h3>
-          <p class="say"><b>Use</b><span class="say-text">Page title upper, every title under it lower.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">页面标题全大写，其下所有标题全小写。</span></p>
-          <p class="lead">Case lives in the display layer only. Body stays sentence case; mono, hex and brand stay as typed. Sizes scaled to fit.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Typing a title in caps by hand.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">手打大写标题——交给 text-transform。</span></p>
-          <div class="case-demo">
-            <p class="case-row"><span class="case-tag">h1</span><span class="case-h1">Memory House</span><span class="case-note">uppercase</span></p>
-            <p class="case-row"><span class="case-tag">h2</span><span class="case-h2">Assembly</span><span class="case-note">lowercase</span></p>
-            <p class="case-row"><span class="case-tag">mono</span><span class="case-raw">#F2AC52 · L1 · Color</span><span class="case-note">as typed</span></p>
-          </div>
-        </article>
-        <article class="card span-6" id="space" data-layer="22 rows">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Space</p><span class="card-layer">22 rows</span></div>
-          <h3 class="type-title">Space scale</h3>
-          <p class="say"><b>Use</b><span class="say-text">Padding, gap, row height.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">内外边距、间距、行高。</span></p>
-          <p class="lead">22 steps / base 8 / 1 logical px = 2 screen px.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A second scale, or 44.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二套尺度，或 44。</span></p>
-          <div class="rows" id="space-rows"></div>
-        </article>
-        <article class="card span-12" id="line">
-          <p class="meta-label">L1 · Line</p>
-          <h3 class="type-title">Line weights</h3>
-          <p class="say"><b>Use</b><span class="say-text">Dividers inside a plate, and every contour you draw: one ladder — five colour steps × three widths.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">板内分隔，以及所有要画的轮廓：只有一套梯度——五个颜色档 × 三档粗细。</span></p>
-          <p class="lead">Edge 1px closes / rule 1px does not / sep line-2 / rule line-3 / 8 above and below. Ladder: 28% · 62% · 3.59:1 · emphasis · seat; widths 1 / 2 / 4px.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A divider where spacing already separates; a grey ring on a filled violet face.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">间距已分得开的地方再画线；灰线压紫面。</span></p>
-          <div class="line-demo" id="line-states">
-            <div class="line-cell">
-              <div class="plate">
-                <p class="line-text">Open living</p>
-                <div class="menu__sep"></div>
-                <p class="line-text">Memory wall</p>
-              </div>
-              <p class="spec-caption">weak · sep 1px · line-2</p>
-            </div>
-            <div class="line-cell">
-              <div class="plate">
-                <p class="line-text">Room</p>
-                <div class="rule"></div>
-                <p class="line-text">Edit room details</p>
-              </div>
-              <p class="spec-caption">strong · rule 1px · line-3</p>
-            </div>
-            <div class="line-cell">
-              <div class="line-edge"></div>
-              <p class="spec-caption">w1 · line-3 · closed edge, not a divider</p>
-            </div>
-            <div class="line-cell">
-              <div class="line-accent"><i></i><p class="line-text">Room saved</p></div>
-              <p class="spec-caption">4px accent · notice only</p>
-            </div>
-          </div>
-          <div class="edge-demo" id="edge-states">
-            <div class="edge-cell"><div class="edge-box" data-edge="1"></div><p class="spec-caption">w1 + line-2 · rail / track</p></div>
-            <div class="edge-cell"><div class="edge-box" data-edge="2"></div><p class="spec-caption">w2 + line-3 · card / control</p></div>
-            <div class="edge-cell"><div class="edge-box" data-edge="3"></div><p class="spec-caption">w4 + line-4 · commit / selected</p></div>
-            <div class="edge-cell"><div class="edge-box" data-edge="seat"></div><p class="spec-caption">w2 + line-5 · toggle seat</p></div>
-            <div class="edge-cell"><div class="edge-btn">Open room</div><p class="spec-caption">face · sheen top / shade bottom</p></div>
-          </div>
-          <div class="edge-tags"><span>--line-1 28%</span><span>--line-2 62%</span><span>--line-3 3.59:1</span><span>--line-4</span><span>--line-5 seat</span><span>--line-w1/2/4</span><span>--rim-*</span><span>--bevel-*</span><span>--sheen-*</span></div>
-        </article>
+<p class="meta-label">L1 · Case</p>
+<h3 class="type-title">Letter case</h3>
+<p class="say"><b>Use</b><span class="say-text">Page title upper, every title under it lower.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">页面标题全大写，其下所有标题全小写。</span></p>
+<p class="lead">Case lives in the display layer only. Body stays sentence case; mono, hex and brand stay as typed. Sizes scaled to fit.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Typing a title in caps by hand.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">手打大写标题——交给 text-transform。</span></p>
+<div class="case-demo">
+<p class="case-row"><span class="case-tag">h1</span><span class="case-h1">Memory House</span><span class="case-note">uppercase</span></p>
+<p class="case-row"><span class="case-tag">h2</span><span class="case-h2">Components</span><span class="case-note">lowercase</span></p>
+<p class="case-row"><span class="case-tag">mono</span><span class="case-raw">#F2AC52 · L1 · Color</span><span class="case-note">as typed</span></p>
+</div>
+</article>
+      </div>
+
+      <div class="chapter-subhead"><h3>Space & form</h3><span class="count">2 entries</span></div>
+      <div class="bento" data-toc-group="Space & form">
+        <article class="card span-6" data-layer="22 rows" id="space">
+<div class="card-eyebrow"><p class="meta-label">L1 · Space</p><span class="card-layer">22 rows</span></div>
+<h3 class="type-title">Space scale</h3>
+<p class="say"><b>Use</b><span class="say-text">Padding, gap, row height.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">内外边距、间距、行高。</span></p>
+<p class="lead">22 steps / base 8 / 1 logical px = 2 screen px.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A second scale, or 44.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二套尺度，或 44。</span></p>
+<div class="rows" id="space-rows"></div>
+</article>
         <article class="card span-6" id="corner">
-          <p class="meta-label">L1 · Corner</p>
-          <h3 class="type-title">Corner steps</h3>
-          <p class="say"><b>Use</b><span class="say-text">Every corner is a step, not a radius. One step of 2px for marks up to 24 high, two steps for controls 32 to 56.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">所有转角都是台阶，不是半径。≤24 的小标记走一步，32–56 的控件走两步。</span></p>
-          <p class="lead">Step 2px. Marks 16–24 → one step (--cut-corner-sm). Controls 32–56 → two steps (--cut-corner). Hairlines and 8px blocks → none. A 1px contour on a stepped box must be drawn as an inset face, never as inset shadow.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A radius on anything you can press: no 8px, no capsule, no circle. Round corners read as a different system.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">凡是能按的都不许给半径：8px、胶囊、圆形都不行。圆角会被读成另一套系统。</span></p>
-          <div class="corner-row corner-row--steps">
-            <div class="corner-box corner-box--flat" style="height:8px"></div>
-            <div class="corner-box corner-box--sm" style="height:16px"></div>
-            <div class="corner-box corner-box--sm" style="height:24px"></div>
-            <div class="corner-box corner-box--md" style="height:32px"></div>
-            <div class="corner-box corner-box--md" style="height:48px"></div>
-            <p class="spec-caption">0 · 8px mark ｜ 1 step · 16 / 24 ｜ 2 steps · 32 / 48</p>
-          </div>
-          <div class="corner-row corner-row--never">
-            <div class="corner-box corner-box--radius" style="height:32px"></div>
-            <div class="corner-box corner-box--capsule" style="height:24px"></div>
-            <div class="corner-box corner-box--circle"></div>
-            <p class="spec-caption">never · 8px radius · capsule · circle</p>
-          </div>
-        </article>
-        <article class="card span-12" id="light" data-layer="7 roles">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Light</p><span class="card-layer">7 roles</span></div>
-          <h3 class="type-title">Light roles</h3>
-          <p class="say"><b>Use</b><span class="say-text">Light the face, not the boundary: rim inside a well, bevel on a face, sheen on a top edge.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">照面，不画边：rim 在凹槽内，bevel 在面上，sheen 在顶沿。</span></p>
-          <p class="lead">7 alpha roles; white / black only. Night and Day swap values in tokens; a component never picks its own white or black.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Use light as a border, or add a drop shadow to a flat plate.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">把受光当边框，或给平面加投影。</span></p>
-          <div class="light-demo" id="light-states">
-            <div class="light-cell">
-              <div class="light-face light-face--rim"><span>Well</span></div>
-              <p class="spec-caption">rim · --rim-light / --rim-shade</p>
-            </div>
-            <div class="light-cell">
-              <div class="light-face light-face--bevel"><span>Face</span></div>
-              <p class="spec-caption">bevel · --bevel-light / --bevel-shade</p>
-            </div>
-            <div class="light-cell">
-              <div class="light-face light-face--sheen"><span>Action</span></div>
-              <p class="spec-caption">sheen · --sheen-strong</p>
-            </div>
-            <div class="light-cell">
-              <div class="light-face light-face--soft"><span>Rail</span></div>
-              <p class="spec-caption">soft · --sheen-soft</p>
-            </div>
-            <div class="light-cell">
-              <div class="light-face light-face--base"><span>Hover</span></div>
-              <p class="spec-caption">base · --sheen</p>
-            </div>
-          </div>
-          <div class="light-tags"><span>--rim-light</span><span>--rim-shade</span><span>--bevel-light</span><span>--bevel-shade</span><span>--sheen</span><span>--sheen-soft</span><span>--sheen-strong</span></div>
-        </article>
-        <article class="card span-12" id="motion" data-layer="4 tiers">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Motion</p><span class="card-layer">4 tiers</span></div>
-          <h3 class="type-title">Motion tokens</h3>
-          <p class="say"><b>Use</b><span class="say-text">Press, selection, entrance.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">按压、选中、入场。</span></p>
-          <p class="lead">120 / 200 / 320 / 420ms; linear.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Invented easing or bounce.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">自造缓动或弹跳。</span></p>
-          <div class="motion-tiers">
-            <div class="motion-tier">
-              <span class="tier-pill">01</span>
-              <b>Feedback</b>
-              <code>--motion-feedback · 120ms</code>
-              <span class="motion-meter"><i style="width:29%"></i></span>
-              <em>hover · label</em>
-            </div>
-            <div class="motion-tier">
-              <span class="tier-pill">02</span>
-              <b>State</b>
-              <code>--motion-state · 200ms</code>
-              <span class="motion-meter"><i style="width:48%"></i></span>
-              <em>selection · swap</em>
-            </div>
-            <div class="motion-tier">
-              <span class="tier-pill">03</span>
-              <b>Enter</b>
-              <code>--motion-enter · 320ms</code>
-              <span class="motion-meter"><i style="width:76%"></i></span>
-              <em>reveal · sample</em>
-            </div>
-            <div class="motion-tier">
-              <span class="tier-pill">04</span>
-              <b>Page</b>
-              <code>--motion-page · 420ms</code>
-              <span class="motion-meter"><i style="width:100%"></i></span>
-              <em>reserved · first paint</em>
-            </div>
-          </div>
-          <div class="motion-easing">
-            <span class="tag-pill">linear</span><span>all UI: opacity / translate / color / clip</span>
-            <span class="tag-pill">steps(16,end)</span><span>illustrated frame only</span>
-          </div>
-          <div class="motion-demo">
-            <button type="button" class="motion-chip">Hover</button>
-            <span>2px shift · no scale · no spring</span>
-          </div>
-        </article>
-        <article class="card span-12" id="alpha" data-layer="5 layers">
-          <div class="card-eyebrow"><p class="meta-label">L2 · Opacity</p><span class="card-layer">5 layers</span></div>
-          <h3 class="type-title">Opacity levels</h3>
-          <p class="say"><b>Use</b><span class="say-text">Scrim, glass, panel.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">遮罩、玻璃、面板。</span></p>
-          <p class="lead">5 layers / wall only.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Inline alpha in a component.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">组件内联写透明度。</span></p>
-          <div class="states" id="alpha-row"></div>
-        </article>
-        <article class="card span-12" id="material" data-layer="4 surfaces">
-          <div class="card-eyebrow"><p class="meta-label">L1 · Material</p><span class="card-layer">4 surfaces · 1 glass</span></div>
-          <h3 class="type-title">Material surfaces</h3>
-          <p class="say"><b>Use</b><span class="say-text">Four surfaces for plates; glass only for chrome that floats over the room.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">板件只用四档 surface；玻璃只给浮在房间上的 chrome。</span></p>
-          <p class="lead">surround / default / overlay / sunken; glass = alpha + blur + 2px tex. When blur is unsupported, fall back to an opaque overlay with a 2px line-2 edge.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">An opaque fill plus a blur that does nothing, or a glass card at rest.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">不透明底加一个没作用的模糊；静置的卡片不做玻璃。</span></p>
-          <div class="material-demo" id="material-states">
-            <div class="material-surfaces">
-              <div class="material-surface"><div class="material-chip" data-surface="surround"></div><p class="spec-caption">chrome surround</p></div>
-              <div class="material-surface"><div class="material-chip" data-surface="default"></div><p class="spec-caption">surface default</p></div>
-              <div class="material-surface"><div class="material-chip" data-surface="overlay"></div><p class="spec-caption">surface overlay</p></div>
-              <div class="material-surface"><div class="material-chip" data-surface="sunken"></div><p class="spec-caption">surface sunken</p></div>
-            </div>
-            <div class="material-compare">
-              <div class="material-glass">
-                <div class="material-glass__art" aria-hidden="true"></div>
-                <div class="material-glass__panel"><b>Glass</b><p>--alpha-chrome · --blur-chrome · --tex-glass</p></div>
-              </div>
-              <div class="material-fallback">
-                <div class="material-fallback__panel"><b>No blur</b><p>opaque overlay · 2px --line-2</p></div>
-              </div>
-            </div>
-          </div>
-          <div class="edge-tags"><span>--color-chrome-surround</span><span>--color-surface-default</span><span>--color-surface-overlay</span><span>--color-surface-sunken</span><span>--alpha-chrome</span><span>--blur-chrome</span><span>--tex-glass</span></div>
-        </article>
-
+<p class="meta-label">L1 · Corner</p>
+<h3 class="type-title">Corner steps</h3>
+<p class="say"><b>Use</b><span class="say-text">Every corner is a step, not a radius. One step of 2px for marks up to 24 high, two steps for controls 32 to 56.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">所有转角都是台阶，不是半径。≤24 的小标记走一步，32–56 的控件走两步。</span></p>
+<p class="lead">Step 2px. Marks 16–24 → one step (--cut-corner-sm). Controls 32–56 → two steps (--cut-corner). Hairlines and 8px blocks → none. A 1px contour on a stepped box must be drawn as an inset face, never as inset shadow.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A radius on anything you can press: no 8px, no capsule, no circle. Round corners read as a different system.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">凡是能按的都不许给半径：8px、胶囊、圆形都不行。圆角会被读成另一套系统。</span></p>
+<div class="corner-row corner-row--steps">
+<div class="corner-box corner-box--flat" style="height:8px"></div>
+<div class="corner-box corner-box--sm" style="height:16px"></div>
+<div class="corner-box corner-box--sm" style="height:24px"></div>
+<div class="corner-box corner-box--md" style="height:32px"></div>
+<div class="corner-box corner-box--md" style="height:48px"></div>
+<p class="spec-caption">0 · 8px mark ｜ 1 step · 16 / 24 ｜ 2 steps · 32 / 48</p>
+</div>
+<div class="corner-row corner-row--never">
+<div class="corner-box corner-box--radius" style="height:32px"></div>
+<div class="corner-box corner-box--capsule" style="height:24px"></div>
+<div class="corner-box corner-box--circle"></div>
+<p class="spec-caption">never · 8px radius · capsule · circle</p>
+</div>
+</article>
       </div>
-    </section>
-    <section id="atoms" class="chapter">
-      <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Parts</h2><span class="count">11 entries</span></div>
-      </div>
-      <p class="lead">Eight atoms, one job each. Line and the two menu molecules join them here.</p>
-      <p class="lead lead--zh">八个原子，一个部件一个意思；线与两组菜单分子也归在这里。</p>
-      <p class="chapter-rule"><span class="rule-label">Rule</span><span>No radius, no shadow, no gradient on an atom.</span></p>
-      <div class="bento">
-        <article class="card span-4" id="icons">
-          <p class="meta-label">Atom · Icon</p>
-          <h3 class="type-title">Icon set</h3>
-          <div class="atom-visual" data-atom="icons" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Tab bar, tool rows and inline labels — one set, 24 or 16.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">底栏、工具行、行内标签——一套图标，只有 24 和 16。</span></p>
-          <p class="lead">16px in bars / 24px alone.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A second icon set, or a mixed sprite.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二套图标，或混用 sprite。</span></p>
-          <div class="states" id="icon-row"></div>
-          <div class="states" id="icon-states"></div>
-        </article>
-        <article class="card span-4" id="label">
-          <p class="meta-label">Atom · Label</p>
-          <h3 class="type-title">Label</h3>
-          <div class="atom-visual" data-atom="label" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Card titles, row labels, key labels — the text half of every part.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">卡标题、行标签、按键字——每个零件的文字那半边。</span></p>
-          <p class="lead">Doto 60 / 40 / 30 for titles. DM Mono 14 for controls. Scale carries rank.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Rank comes from size, not weight. Do not bold a label to make it louder.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">层级靠字号，不靠加粗。想让标签更响，不许上 bold。</span></p>
-          <div class="rows label-rows" id="label-rows"></div>
-        </article>
-        <article class="card span-4" id="button">
-          <p class="meta-label">Atom · Button</p>
-          <h3 class="type-title">Button</h3>
-          <div class="atom-visual" data-atom="button" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Every commit in the room: the add key, sheet rows, dialog keys.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">房间里每一次提交：加号、sheet 行、弹窗键。</span></p>
-          <p class="lead">48 / 32 / 56. No outline: the face carries a 1–2px top bevel, a 2–4px bottom shade and a 2px hard drop. Primary commits, secondary is the neutral key.</p>
-          <p class="lead lead--zh">48 / 32 / 56。一级提交用三级边，二级中性用二级边；只换面，受光与暗边跟着变。</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Hit area grows by ::after, never by height. 44 is not a size.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">可点范围靠 ::after 长，不靠高度撑。44 不是尺寸。</span></p>
-          <div id="button-states"></div>
-        </article>
-        <article class="card span-6" id="input">
-          <p class="meta-label">Atom · Input</p>
-          <h3 class="type-title">Input</h3>
-          <div class="atom-visual" data-atom="input" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Naming a room, entering an invite code.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">给房间起名、输入邀请码。</span></p>
-          <p class="lead">48 × 280. Ink plate, 2px Edge.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A second height, or 16 mono.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二个高度，或 16 mono。</span></p>
-          <div id="input-states"></div>
-        </article>
-        <article class="card span-6" id="selection">
-          <p class="meta-label">Atom · Selection</p>
-          <h3 class="type-title">Selection</h3>
-          <div class="atom-visual" data-atom="selection" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Picking several photos before a crop.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">裁图之前挑多张照片。</span></p>
-          <p class="lead">24px box. 48px row. Check or dot.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A 48px box, or a checkbox that fills the row.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">48 的框，或撑满行的勾选框。</span></p>
-          <p class="kicker">Check</p>
-          <div id="select-check"></div>
-          <p class="kicker">Radio</p>
-          <div id="select-radio"></div>
-        </article>
-        <article class="card span-6" id="toggle">
-          <p class="meta-label">Atom · Toggle</p>
-          <h3 class="type-title">Toggle</h3>
-          <div class="atom-visual" data-atom="toggle" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">A setting that stays on: docked tools, night mode.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">会一直保持的设置：钉住工具条、夜间模式。</span></p>
-          <p class="lead">Square track 48×24 on the grid, thumb 16 sitting 4 from every edge. The outline is painted as a layer inside the same stepped notch, so it keeps running through the corners. It slides 24px in 200ms — transform only, no reflow.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A capsule or rounded track; the label pill is the only round thing.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">胶囊或圆角轨道；全系统只有标签 pill 是圆角。</span></p>
-          <div class="toggle-demo">
-            <div class="toggle-row"><label class="toggle"><input type="checkbox" role="switch" aria-label="Keep tools on screen"><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Keep tools on screen</span></label><p class="spec-caption">off · 48×24</p></div>
-            <div class="toggle-row"><label class="toggle"><input type="checkbox" role="switch" checked aria-label="Night mode"><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Night mode</span></label><p class="spec-caption">on · slid 24px</p></div>
-            <div class="toggle-row"><label class="toggle is-focus"><input type="checkbox" role="switch" aria-label="Docked rail"><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Docked rail</span></label><p class="spec-caption">focus · 3px ring</p></div>
-            <div class="toggle-row"><label class="toggle"><input type="checkbox" role="switch" disabled aria-label="Sync rooms"><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Sync rooms</span></label><p class="spec-caption">disabled · stays put</p></div>
-          </div>
-        </article>
-        <article class="card span-6" id="slider">
-          <p class="meta-label">Atom · Slider</p>
-          <h3 class="type-title">Slider</h3>
-          <div class="atom-visual" data-atom="slider" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">Volume and lamp brightness.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">音量与台灯亮度。</span></p>
-          <p class="lead">4px track. 16px thumb. 48px target.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A shadow under the thumb, or a 24px thumb.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">拇指下投影，或 24px 拇指。</span></p>
-          <div id="slider-states"></div>
-        </article>
-        <article class="card span-6" id="container">
-          <p class="meta-label">Atom · Container</p>
-          <h3 class="type-title">Container</h3>
-          <div class="atom-visual" data-atom="container" aria-hidden="true"></div>
-          <p class="say"><b>Use</b><span class="say-text">The plate every card sits on.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">每张卡底下那块板。</span></p>
-          <p class="lead">Ink plate. 1px edge. 4px cut. 1px rule.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">One edge, cut 4, one inner rule. No square, no rounded.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">1px 外沿、四角切 4、一条内线。不直角，不圆角。</span></p>
-          <div class="states start" id="container-states"></div>
-        </article>
 
+      <div class="chapter-subhead"><h3>Line & light</h3><span class="count">2 entries</span></div>
+      <div class="bento" data-toc-group="Line & light">
+        <article class="card span-12" id="line">
+<p class="meta-label">L1 · Line</p>
+<h3 class="type-title">Line weights</h3>
+<p class="say"><b>Use</b><span class="say-text">Dividers inside a plate, and every contour you draw: one ladder — five colour steps × three widths.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">板内分隔，以及所有要画的轮廓：只有一套梯度——五个颜色档 × 三档粗细。</span></p>
+<p class="lead">Edge 1px closes / rule 1px does not / sep line-2 / rule line-3 / 8 above and below. Ladder: 28% · 62% · 3.59:1 · emphasis · seat; widths 1 / 2 / 4px.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A divider where spacing already separates; a grey ring on a filled violet face.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">间距已分得开的地方再画线；灰线压紫面。</span></p>
+<div class="line-demo" id="line-states">
+<div class="line-cell">
+<div class="plate">
+<p class="line-text">Open living</p>
+<div class="menu__sep"></div>
+<p class="line-text">Memory wall</p>
+</div>
+<p class="spec-caption">weak · sep 1px · line-2</p>
+</div>
+<div class="line-cell">
+<div class="plate">
+<p class="line-text">Room</p>
+<div class="rule"></div>
+<p class="line-text">Edit room details</p>
+</div>
+<p class="spec-caption">strong · rule 1px · line-3</p>
+</div>
+<div class="line-cell">
+<div class="line-edge"></div>
+<p class="spec-caption">w1 · line-3 · closed edge, not a divider</p>
+</div>
+<div class="line-cell">
+<div class="line-accent"><i></i><p class="line-text">Room saved</p></div>
+<p class="spec-caption">4px accent · notice only</p>
+</div>
+</div>
+<div class="edge-demo" id="edge-states">
+<div class="edge-cell"><div class="edge-box" data-edge="1"></div><p class="spec-caption">w1 + line-2 · rail / track</p></div>
+<div class="edge-cell"><div class="edge-box" data-edge="2"></div><p class="spec-caption">w2 + line-3 · card / control</p></div>
+<div class="edge-cell"><div class="edge-box" data-edge="3"></div><p class="spec-caption">w4 + line-4 · commit / selected</p></div>
+<div class="edge-cell"><div class="edge-box" data-edge="seat"></div><p class="spec-caption">w2 + line-5 · toggle seat</p></div>
+<div class="edge-cell"><div class="edge-btn">Open room</div><p class="spec-caption">face · sheen top / shade bottom</p></div>
+</div>
+<div class="edge-tags"><span>--line-1 28%</span><span>--line-2 62%</span><span>--line-3 3.59:1</span><span>--line-4</span><span>--line-5 seat</span><span>--line-w1/2/4</span><span>--rim-*</span><span>--bevel-*</span><span>--sheen-*</span></div>
+</article>
+        <article class="card span-12" data-layer="7 roles" id="light">
+<div class="card-eyebrow"><p class="meta-label">L1 · Light</p><span class="card-layer">7 roles</span></div>
+<h3 class="type-title">Light roles</h3>
+<p class="say"><b>Use</b><span class="say-text">Light the face, not the boundary: rim inside a well, bevel on a face, sheen on a top edge.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">照面，不画边：rim 在凹槽内，bevel 在面上，sheen 在顶沿。</span></p>
+<p class="lead">7 alpha roles; white / black only. Night and Day swap values in tokens; a component never picks its own white or black.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Use light as a border, or add a drop shadow to a flat plate.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">把受光当边框，或给平面加投影。</span></p>
+<div class="light-demo" id="light-states">
+<div class="light-cell">
+<div class="light-face light-face--rim"><span>Well</span></div>
+<p class="spec-caption">rim · --rim-light / --rim-shade</p>
+</div>
+<div class="light-cell">
+<div class="light-face light-face--bevel"><span>Face</span></div>
+<p class="spec-caption">bevel · --bevel-light / --bevel-shade</p>
+</div>
+<div class="light-cell">
+<div class="light-face light-face--sheen"><span>Action</span></div>
+<p class="spec-caption">sheen · --sheen-strong</p>
+</div>
+<div class="light-cell">
+<div class="light-face light-face--soft"><span>Rail</span></div>
+<p class="spec-caption">soft · --sheen-soft</p>
+</div>
+<div class="light-cell">
+<div class="light-face light-face--base"><span>Hover</span></div>
+<p class="spec-caption">base · --sheen</p>
+</div>
+</div>
+<div class="light-tags"><span>--rim-light</span><span>--rim-shade</span><span>--bevel-light</span><span>--bevel-shade</span><span>--sheen</span><span>--sheen-soft</span><span>--sheen-strong</span></div>
+</article>
+      </div>
+
+      <div class="chapter-subhead"><h3>Motion & depth</h3><span class="count">3 entries</span></div>
+      <div class="bento" data-toc-group="Motion & depth">
+        <article class="card span-12" data-layer="4 tiers" id="motion">
+<div class="card-eyebrow"><p class="meta-label">L1 · Motion</p><span class="card-layer">4 tiers</span></div>
+<h3 class="type-title">Motion tokens</h3>
+<p class="say"><b>Use</b><span class="say-text">Press, selection, entrance.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">按压、选中、入场。</span></p>
+<p class="lead">120 / 200 / 320 / 420ms; linear.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Invented easing or bounce.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">自造缓动或弹跳。</span></p>
+<div class="motion-tiers">
+<div class="motion-tier">
+<span class="tier-pill">01</span>
+<b>Feedback</b>
+<code>--motion-feedback · 120ms</code>
+<span class="motion-meter"><i style="width:29%"></i></span>
+<em>hover · label</em>
+</div>
+<div class="motion-tier">
+<span class="tier-pill">02</span>
+<b>State</b>
+<code>--motion-state · 200ms</code>
+<span class="motion-meter"><i style="width:48%"></i></span>
+<em>selection · swap</em>
+</div>
+<div class="motion-tier">
+<span class="tier-pill">03</span>
+<b>Enter</b>
+<code>--motion-enter · 320ms</code>
+<span class="motion-meter"><i style="width:76%"></i></span>
+<em>reveal · sample</em>
+</div>
+<div class="motion-tier">
+<span class="tier-pill">04</span>
+<b>Page</b>
+<code>--motion-page · 420ms</code>
+<span class="motion-meter"><i style="width:100%"></i></span>
+<em>reserved · first paint</em>
+</div>
+</div>
+<div class="motion-easing">
+<span class="tag-pill">linear</span><span>all UI: opacity / translate / color / clip</span>
+<span class="tag-pill">steps(16,end)</span><span>illustrated frame only</span>
+</div>
+<div class="motion-demo">
+<button class="motion-chip" type="button">Hover</button>
+<span>2px shift · no scale · no spring</span>
+</div>
+</article>
+        <article class="card span-12" data-layer="5 layers" id="alpha">
+<div class="card-eyebrow"><p class="meta-label">L2 · Opacity</p><span class="card-layer">5 layers</span></div>
+<h3 class="type-title">Opacity levels</h3>
+<p class="say"><b>Use</b><span class="say-text">Scrim, glass, panel.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">遮罩、玻璃、面板。</span></p>
+<p class="lead">5 layers / wall only.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Inline alpha in a component.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">组件内联写透明度。</span></p>
+<div class="states" id="alpha-row"></div>
+</article>
+        <article class="card span-12" data-layer="4 surfaces" id="material">
+<div class="card-eyebrow"><p class="meta-label">L1 · Material</p><span class="card-layer">4 surfaces · 1 glass</span></div>
+<h3 class="type-title">Material surfaces</h3>
+<p class="say"><b>Use</b><span class="say-text">Four surfaces for plates; glass only for chrome that floats over the room.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">板件只用四档 surface；玻璃只给浮在房间上的 chrome。</span></p>
+<p class="lead">surround / default / overlay / sunken; glass = alpha + blur + 2px tex. When blur is unsupported, fall back to an opaque overlay with a 2px line-2 edge.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">An opaque fill plus a blur that does nothing, or a glass card at rest.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">不透明底加一个没作用的模糊；静置的卡片不做玻璃。</span></p>
+<div class="material-demo" id="material-states">
+<div class="material-surfaces">
+<div class="material-surface"><div class="material-chip" data-surface="surround"></div><p class="spec-caption">chrome surround</p></div>
+<div class="material-surface"><div class="material-chip" data-surface="default"></div><p class="spec-caption">surface default</p></div>
+<div class="material-surface"><div class="material-chip" data-surface="overlay"></div><p class="spec-caption">surface overlay</p></div>
+<div class="material-surface"><div class="material-chip" data-surface="sunken"></div><p class="spec-caption">surface sunken</p></div>
+</div>
+<div class="material-compare">
+<div class="material-glass">
+<div aria-hidden="true" class="material-glass__art"></div>
+<div class="material-glass__panel"><b>Glass</b><p>--alpha-chrome · --blur-chrome · --tex-glass</p></div>
+</div>
+<div class="material-fallback">
+<div class="material-fallback__panel"><b>No blur</b><p>opaque overlay · 2px --line-2</p></div>
+</div>
+</div>
+</div>
+<div class="edge-tags"><span>--color-chrome-surround</span><span>--color-surface-default</span><span>--color-surface-overlay</span><span>--color-surface-sunken</span><span>--alpha-chrome</span><span>--blur-chrome</span><span>--tex-glass</span></div>
+</article>
       </div>
     </section>
     <section id="components" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">03</span><h2 class="type-display">Assembly</h2><span class="count">11 entries</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Components</h2><span class="count">18 entries</span></div>
       </div>
-      <p class="lead">Only parts, never a redraw. Sheet, notice and dialog share one box.</p>
-      <p class="lead lead--zh">只用零件，不重画。sheet、notice、弹窗共用一个盒子。</p>
-      <p class="chapter-rule"><span class="rule-label">Rule</span><span>A component is assembled from atoms, never redrawn.</span></p>
-      <div class="bento">
-        <article class="card span-6" id="pill-tab">
-          <p class="meta-label">Component · Pill tab</p>
-          <h3 class="type-title">Pill tab</h3>
-          <p class="say"><b>Use</b><span class="say-text">The bottom bar (home, memory, me) and the in-page tier switch — same component, filled vs line.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">底栏（home、memory、me）与页面内的层级切换：同一个组件，实心或底线两种。</span></p>
-          <p class="lead">Three tiers. App bar = filled pillbar (40 / 32 / 88, md 48 / 40 / 112). Chapter tabs = 56 high on the bar's own 1px edge. Card switches = 32 high line variant with their own 1px baseline. Both text tiers use a 2px indicator inset 12 — no track, no frame.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Selected is solid, not outlined. Two tiers only: compact and md.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">选中是实心，不是描边。只有两档：compact 与 md。</span></p>
-          <div class="pill-row">
-            <div class="pillbar" role="tablist" aria-label="Compact text tabs">
-              <div class="pillbar__scroll">
-              <span class="pillbar__thumb" aria-hidden="true"></span>
-              <button type="button" class="pillbar__item" role="tab" disabled aria-disabled="true" tabindex="-1"><span class="pillbar__label">Disabled</span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__label">Foundations</span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Atoms</span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Components</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">compact text · disabled + selected</p>
-          </div>
-          <div class="pill-row">
-            <div class="pillbar pillbar--icons" data-size="md" role="tablist" aria-label="Md tabs with icon">
-              <div class="pillbar__scroll">
-              <span class="pillbar__thumb" aria-hidden="true"></span>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="sofa-sharp" aria-hidden="true"></span><span class="pillbar__label">home</span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__icon" data-icon="images-sharp" aria-hidden="true"></span><span class="pillbar__label">memory</span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="smile-sharp" aria-hidden="true"></span><span class="pillbar__label">me</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">md + icon 16 · selected memory</p>
-          </div>
-          <div class="pill-row">
-            <div class="pillbar" data-variant="line" role="tablist" aria-label="Secondary tabs">
-              <div class="pillbar__scroll">
-                <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__label">Specimen</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Spec</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">States</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">card tier · line variant · 1px baseline + 2px indicator, no track</p>
+      <p class="lead">Every component is one entry. Variants live as stories inside it, not as separate cards.</p>
+      <p class="lead lead--zh">一个组件一个条目；变体是卡片里的 story，不再拆成多张卡。</p>
+      <p class="chapter-rule"><span class="rule-label">Rule</span><span>A component is assembled from foundations, never redrawn.</span></p>
+      <div class="chapter-subhead"><h3>Controls</h3><span class="count">6 entries</span></div>
+      <div class="bento" data-toc-group="Controls">
+        <article class="card span-4" id="button">
+<p class="meta-label">Atom · Button</p>
+<h3 class="type-title">Button</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="button"></div>
+<p class="say"><b>Use</b><span class="say-text">Every commit in the room: the add key, sheet rows, dialog keys.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">房间里每一次提交：加号、sheet 行、弹窗键。</span></p>
+<p class="lead">48 / 32 / 56. No outline: the face carries a 1–2px top bevel, a 2–4px bottom shade and a 2px hard drop. Primary commits, secondary is the neutral key.</p>
+<p class="lead lead--zh">48 / 32 / 56。一级提交用三级边，二级中性用二级边；只换面，受光与暗边跟着变。</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Hit area grows by ::after, never by height. 44 is not a size.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">可点范围靠 ::after 长，不靠高度撑。44 不是尺寸。</span></p>
+<div id="button-states"></div>
+</article>
+        <article class="card span-6" id="input">
+<p class="meta-label">Atom · Input</p>
+<h3 class="type-title">Input</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="input"></div>
+<p class="say"><b>Use</b><span class="say-text">Naming a room, entering an invite code.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">给房间起名、输入邀请码。</span></p>
+<p class="lead">48 × 280. Ink plate, 2px Edge.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A second height, or 16 mono.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二个高度，或 16 mono。</span></p>
+<div id="input-states"></div>
+</article>
+        <article class="card span-6" id="selection">
+<p class="meta-label">Atom · Selection</p>
+<h3 class="type-title">Selection</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="selection"></div>
+<p class="say"><b>Use</b><span class="say-text">Picking several photos before a crop.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">裁图之前挑多张照片。</span></p>
+<p class="lead">24px box. 48px row. Check or dot.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A 48px box, or a checkbox that fills the row.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">48 的框，或撑满行的勾选框。</span></p>
+<p class="kicker">Check</p>
+<div id="select-check"></div>
+<p class="kicker">Radio</p>
+<div id="select-radio"></div>
+</article>
+        <article class="card span-6" id="toggle">
+<p class="meta-label">Atom · Toggle</p>
+<h3 class="type-title">Toggle</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="toggle"></div>
+<p class="say"><b>Use</b><span class="say-text">A setting that stays on: docked tools, night mode.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">会一直保持的设置：钉住工具条、夜间模式。</span></p>
+<p class="lead">Square track 48×24 on the grid, thumb 16 sitting 4 from every edge. The outline is painted as a layer inside the same stepped notch, so it keeps running through the corners. It slides 24px in 200ms — transform only, no reflow.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A capsule or rounded track; the label pill is the only round thing.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">胶囊或圆角轨道；全系统只有标签 pill 是圆角。</span></p>
+<div class="toggle-demo">
+<div class="toggle-row"><label class="toggle"><input aria-label="Keep tools on screen" role="switch" type="checkbox"/><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Keep tools on screen</span></label><p class="spec-caption">off · 48×24</p></div>
+<div class="toggle-row"><label class="toggle"><input aria-label="Night mode" checked="" role="switch" type="checkbox"/><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Night mode</span></label><p class="spec-caption">on · slid 24px</p></div>
+<div class="toggle-row"><label class="toggle is-focus"><input aria-label="Docked rail" role="switch" type="checkbox"/><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Docked rail</span></label><p class="spec-caption">focus · 3px ring</p></div>
+<div class="toggle-row"><label class="toggle"><input aria-label="Sync rooms" disabled="" role="switch" type="checkbox"/><span class="toggle__track"><span class="toggle__thumb"></span></span><span class="toggle__text">Sync rooms</span></label><p class="spec-caption">disabled · stays put</p></div>
+</div>
+</article>
+        <article class="card span-6" id="slider">
+<p class="meta-label">Atom · Slider</p>
+<h3 class="type-title">Slider</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="slider"></div>
+<p class="say"><b>Use</b><span class="say-text">Volume and lamp brightness.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">音量与台灯亮度。</span></p>
+<p class="lead">4px track. 16px thumb. 48px target.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A shadow under the thumb, or a 24px thumb.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">拇指下投影，或 24px 拇指。</span></p>
+<div id="slider-states"></div>
+</article>
+        <article class="card span-6" id="tools">
+<p class="meta-label">Component · Tools</p>
+<h3 class="type-title">Tools</h3>
+<p class="say"><b>Use</b><span class="say-text">Floating over the room, right edge: Place and Mode.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">浮在房间右侧：Place 与 Mode 工具键。</span></p>
+<p class="lead">48 hit · 4px cut · pressed sinks 2px · selected is a 2px violet stroke.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">The plate clips; the hit stays 48.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">底板裁切；命中区仍是 48。</span></p>
+<div class="states" id="tools-states"></div>
+</article>
+      </div>
+
+      <div class="chapter-subhead"><h3>Display</h3><span class="count">5 entries</span></div>
+      <div class="bento" data-toc-group="Display">
+        <article class="card span-4" id="icons">
+<p class="meta-label">Atom · Icon</p>
+<h3 class="type-title">Icon set</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="icons"></div>
+<p class="say"><b>Use</b><span class="say-text">Tab bar, tool rows and inline labels — one set, 24 or 16.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">底栏、工具行、行内标签——一套图标，只有 24 和 16。</span></p>
+<p class="lead">16px in bars / 24px alone.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A second icon set, or a mixed sprite.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二套图标，或混用 sprite。</span></p>
+<div class="states" id="icon-row"></div>
+<div class="states" id="icon-states"></div>
+</article>
+        <article class="card span-4" id="label">
+<p class="meta-label">Atom · Label</p>
+<h3 class="type-title">Label</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="label"></div>
+<p class="say"><b>Use</b><span class="say-text">Card titles, row labels, key labels — the text half of every part.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">卡标题、行标签、按键字——每个零件的文字那半边。</span></p>
+<p class="lead">Doto 60 / 40 / 30 for titles. DM Mono 14 for controls. Scale carries rank.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Rank comes from size, not weight. Do not bold a label to make it louder.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">层级靠字号，不靠加粗。想让标签更响，不许上 bold。</span></p>
+<div class="rows label-rows" id="label-rows"></div>
+</article>
+        <article class="card span-6" id="badge">
+<p class="meta-label">Component · Badge</p>
+<h3 class="type-title">Badge</h3>
+<p class="say"><b>Use</b><span class="say-text">A short flag: one status, or how many. Never a sentence.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">短标记：一个状态，或一个数字。不写句子。</span></p>
+<p class="lead">24 high, one size, 1px contour that runs through the 2-step notch, text 12. Four statuses ride feedback-*; solid is for counts and "new".</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A capsule, a radius, or more than three words. In a tab, counts stay as .pillbar__count text.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">胶囊、圆角，或超过三个词。tab 上的计数仍用 .pillbar__count 文字，不塞角标。</span></p>
+<div class="badge-row badge-row--tones">
+<span class="badge">beta</span>
+<span class="badge badge--solid">new</span>
+<span class="badge badge--solid">12</span>
+<p class="spec-caption">line · solid new · solid count</p>
+</div>
+<div class="badge-row badge-row--status">
+<span class="badge" data-status="success"><span aria-hidden="true" class="badge__dot"></span>ready</span>
+<span class="badge" data-status="warning"><span aria-hidden="true" class="badge__dot"></span>slow</span>
+<span class="badge" data-status="danger"><span aria-hidden="true" class="badge__dot"></span>failed</span>
+<span class="badge" data-status="info"><span aria-hidden="true" class="badge__dot"></span>syncing</span>
+<p class="spec-caption">success · warning · danger · info · 8×8 dot</p>
+</div>
+</article>
+        <article class="card span-6" id="container">
+<p class="meta-label">Atom · Container</p>
+<h3 class="type-title">Container</h3>
+<div aria-hidden="true" class="atom-visual" data-atom="container"></div>
+<p class="say"><b>Use</b><span class="say-text">The plate every card sits on.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">每张卡底下那块板。</span></p>
+<p class="lead">Ink plate. 1px edge. 4px cut. 1px rule.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">One edge, cut 4, one inner rule. No square, no rounded.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">1px 外沿、四角切 4、一条内线。不直角，不圆角。</span></p>
+<div class="states start" id="container-states"></div>
+</article>
+        <article class="card span-6" id="list">
+<p class="meta-label">Component · List</p>
+<h3 class="type-title">List</h3>
+<p class="say"><b>Use</b><span class="say-text">Room detail and settings.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">房间详情与设置：长在页面上的行。</span></p>
+<p class="lead">Row 48 · glyph 24 · chevron 16 · value 12 · group 32 · group line = rule</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A pressable row without a 16px chevron, or a boxed row outside a plate.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">可点的行没有 16px 箭头，或裸行套盒。</span></p>
+<div class="list-demo" id="list-states"></div>
+</article>
+      </div>
+
+      <div class="chapter-subhead"><h3>Navigation</h3><span class="count">2 entries</span></div>
+      <div class="bento" data-toc-group="Navigation">
+        <article class="card span-12" id="tabs">
+          <div class="card-eyebrow"><p class="meta-label">Component · Tabs</p><span class="card-layer">3 variants</span></div>
+          <h3 class="type-title">Tabs</h3>
+          <p class="say"><b>Use</b><span class="say-text">One tab system with three shapes: pill for app chrome, line for in-card switches, bar for the bottom dock.</span></p>
+          <p class="say say--zh"><b>用于</b><span class="say-text">一套 tab，三种形态：pill 用于系统外壳，line 用于卡内切换，bar 用于底栏。</span></p>
+          <p class="lead">Same roles and keyboard model. Variant is a story, not a second component.</p>
+          <p class="say say--hard"><b>Never</b><span class="say-text">A separate component for each tier, a track, or a fourth bar tab.</span></p>
+          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">按层级拆成多个组件、加轨道，或底栏第四个 tab。</span></p>
+          <div class="tabs-variants">
+            <div class="tabs-variant"><h4 class="tabs-variant__title">Pill</h4><div class="pill-row">
+<div aria-label="Compact text tabs" class="pillbar" role="tablist">
+<div class="pillbar__scroll">
+<span aria-hidden="true" class="pillbar__thumb"></span>
+<button aria-disabled="true" class="pillbar__item" disabled="" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Disabled</span></button>
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span class="pillbar__label">Foundations</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Atoms</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Components</span></button>
+</div>
+</div>
+<p class="spec-caption">compact text · disabled + selected</p>
+</div><div class="pill-row">
+<div aria-label="Md tabs with icon" class="pillbar pillbar--icons" data-size="md" role="tablist">
+<div class="pillbar__scroll">
+<span aria-hidden="true" class="pillbar__thumb"></span>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="sofa-sharp"></span><span class="pillbar__label">home</span></button>
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="images-sharp"></span><span class="pillbar__label">memory</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="smile-sharp"></span><span class="pillbar__label">me</span></button>
+</div>
+</div>
+<p class="spec-caption">md + icon 16 · selected memory</p>
+</div><div class="pill-row">
+<div aria-label="Secondary tabs" class="pillbar" data-variant="line" role="tablist">
+<div class="pillbar__scroll">
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span class="pillbar__label">Specimen</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Spec</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">States</span></button>
+</div>
+</div>
+<p class="spec-caption">card tier · line variant · 1px baseline + 2px indicator, no track</p>
+</div></div>
+            <div class="tabs-variant"><h4 class="tabs-variant__title">Line</h4><div class="pill-row t2-row">
+<div aria-label="Card views" class="pillbar" data-variant="line" role="tablist">
+<div class="pillbar__scroll">
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span class="pillbar__label">Specimen</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Spec</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">States</span><span class="pillbar__count">12</span></button>
+</div>
+</div>
+<p class="spec-caption">rest · selected Specimen · count on States</p>
+</div><div class="pill-row t2-row">
+<div aria-label="States" class="pillbar" data-variant="line" role="tablist">
+<div class="pillbar__scroll">
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span class="pillbar__label">Selected</span></button>
+<button aria-selected="false" class="pillbar__item is-hover" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Hover</span></button>
+<button aria-selected="false" class="pillbar__item is-focus" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Focus</span></button>
+<button aria-disabled="true" aria-selected="false" class="pillbar__item" disabled="" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Disabled</span></button>
+</div>
+</div>
+<p class="spec-caption">selected · hover · focus 3px ring · disabled</p>
+</div><div class="pill-row t2-row">
+<div aria-label="Overflow" class="pillbar" data-variant="line" role="tablist" style="width:min(320px,100%)">
+<div class="pillbar__scroll">
+<button aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span class="pillbar__label">Overview</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Specimen</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Spec</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">States</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Tokens</span></button>
+<button aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span class="pillbar__label">Changelog</span></button>
+</div>
+</div>
+<p class="spec-caption">overflow · 6 items · scrolls, never shrinks</p>
+</div></div>
+            <div class="tabs-variant"><h4 class="tabs-variant__title">Bar</h4><div id="tab-states"></div></div>
           </div>
           <details class="fold fold-inline">
-            <summary><span class="fold-mark" data-fold-mark aria-hidden="true"></span><span>Icon-only variants</span><em>32 / 40</em></summary>
-            <div class="fold-body">
-          <div class="pill-row">
-            <div class="pillbar pillbar--icon-only" role="tablist" aria-label="Icon-only compact tabs">
-              <div class="pillbar__scroll">
-              <span class="pillbar__thumb" aria-hidden="true"></span>
-              <button type="button" class="pillbar__item" role="tab" aria-label="home" aria-selected="true" tabindex="0"><span class="pillbar__icon" data-icon="sofa-sharp" aria-hidden="true"></span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-label="memory" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="images-sharp" aria-hidden="true"></span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-label="me" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="smile-sharp" aria-hidden="true"></span></button>
-              </div>
-            </div>
-            <p class="spec-caption">icon-only compact 32 · selected home</p>
-          </div>
-          <div class="pill-row">
-            <div class="pillbar pillbar--icon-only" data-size="md" role="tablist" aria-label="Icon-only md tabs">
-              <div class="pillbar__scroll">
-              <span class="pillbar__thumb" aria-hidden="true"></span>
-              <button type="button" class="pillbar__item" role="tab" aria-label="home" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="sofa-sharp" aria-hidden="true"></span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-label="memory" aria-selected="true" tabindex="0"><span class="pillbar__icon" data-icon="images-sharp" aria-hidden="true"></span></button>
-              <button type="button" class="pillbar__item" role="tab" aria-label="me" aria-selected="false" tabindex="-1"><span class="pillbar__icon" data-icon="smile-sharp" aria-hidden="true"></span></button>
-              </div>
-            </div>
-            <p class="spec-caption">icon-only md 40 · selected memory</p>
-          </div>
-            </div>
-          </details>
+<summary><span aria-hidden="true" class="fold-mark" data-fold-mark=""></span><span>Icon-only variants</span><em>32 / 40</em></summary>
+<div class="fold-body">
+<div class="pill-row">
+<div aria-label="Icon-only compact tabs" class="pillbar pillbar--icon-only" role="tablist">
+<div class="pillbar__scroll">
+<span aria-hidden="true" class="pillbar__thumb"></span>
+<button aria-label="home" aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="sofa-sharp"></span></button>
+<button aria-label="memory" aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="images-sharp"></span></button>
+<button aria-label="me" aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="smile-sharp"></span></button>
+</div>
+</div>
+<p class="spec-caption">icon-only compact 32 · selected home</p>
+</div>
+<div class="pill-row">
+<div aria-label="Icon-only md tabs" class="pillbar pillbar--icon-only" data-size="md" role="tablist">
+<div class="pillbar__scroll">
+<span aria-hidden="true" class="pillbar__thumb"></span>
+<button aria-label="home" aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="sofa-sharp"></span></button>
+<button aria-label="memory" aria-selected="true" class="pillbar__item" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="images-sharp"></span></button>
+<button aria-label="me" aria-selected="false" class="pillbar__item" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="pillbar__icon" data-icon="smile-sharp"></span></button>
+</div>
+</div>
+<p class="spec-caption">icon-only md 40 · selected memory</p>
+</div>
+</div>
+</details>
         </article>
-        <article class="card span-6" id="tab2">
-          <p class="meta-label">Component · Tab tier 2</p>
-          <h3 class="type-title">Tab tier 2</h3>
-          <p class="say"><b>Use</b><span class="say-text">In-card switch: Specimen / Spec / States, and any view switch inside a plate. Text only, one baseline.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">卡片内切换：Specimen / Spec / States，以及 plate 里的视图切换。纯文字，一条基线。</span></p>
-          <p class="lead">32 high, item pad 12, indicator 2px inset 12, baseline 1px line-1, text 12. Items keep their text width and never shrink; overflow scrolls sideways with no visible bar.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A track, a frame, a pill, or an underline on hover. Not for the top bar (tier 1) or the app bar (tier 3).</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">轨道、外框、胶囊，或 hover 再加一条文字下划线。不用于顶栏（一级）或底栏（三级）。</span></p>
-          <div class="pill-row t2-row">
-            <div class="pillbar" data-variant="line" role="tablist" aria-label="Card views">
-              <div class="pillbar__scroll">
-                <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__label">Specimen</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Spec</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">States</span><span class="pillbar__count">12</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">rest · selected Specimen · count on States</p>
-          </div>
-          <div class="pill-row t2-row">
-            <div class="pillbar" data-variant="line" role="tablist" aria-label="States">
-              <div class="pillbar__scroll">
-                <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__label">Selected</span></button>
-                <button type="button" class="pillbar__item is-hover" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Hover</span></button>
-                <button type="button" class="pillbar__item is-focus" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Focus</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" disabled aria-disabled="true" tabindex="-1"><span class="pillbar__label">Disabled</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">selected · hover · focus 3px ring · disabled</p>
-          </div>
-          <div class="pill-row t2-row">
-            <div class="pillbar" data-variant="line" role="tablist" aria-label="Overflow" style="width:min(320px,100%)">
-              <div class="pillbar__scroll">
-                <button type="button" class="pillbar__item" role="tab" aria-selected="true" tabindex="0"><span class="pillbar__label">Overview</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Specimen</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Spec</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">States</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Tokens</span></button>
-                <button type="button" class="pillbar__item" role="tab" aria-selected="false" tabindex="-1"><span class="pillbar__label">Changelog</span></button>
-              </div>
-            </div>
-            <p class="spec-caption">overflow · 6 items · scrolls, never shrinks</p>
+        <article class="card span-12" id="menu">
+          <div class="card-eyebrow"><p class="meta-label">Component · Menu</p><span class="card-layer">2 variants</span></div>
+          <h3 class="type-title">Menu</h3>
+          <p class="say"><b>Use</b><span class="say-text">One menu component: a dropdown trigger, or a pointer hold on the same anchor.</span></p>
+          <p class="say say--zh"><b>用于</b><span class="say-text">同一个菜单组件：下拉触发，或在同一锚点上长按触发。</span></p>
+          <p class="lead">Rows are menuitems. Open differs; selection, Escape and focus return do not.</p>
+          <p class="say say--hard"><b>Never</b><span class="say-text">Two menu systems, a hover-only panel, or a checked row without aria-checked.</span></p>
+          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">两套菜单、只靠 hover 的面板，或有选中样式却没有 aria-checked。</span></p>
+          <div class="menu-variants">
+            <div class="menu-variant"><h4 class="tabs-variant__title">Dropdown</h4><div class="menu-demo" id="menu-dropdown-demo"></div></div>
+            <div class="menu-variant"><h4 class="tabs-variant__title">Long-press</h4><div class="menu-demo" id="menu-context-demo"></div></div>
           </div>
         </article>
-        <article class="card span-6" id="tab">
-          <p class="meta-label">Component · Tab bar</p>
-          <h3 class="type-title">Tab bar</h3>
-          <p class="say"><b>Use</b><span class="say-text">Bottom bar: three tabs, one 48px action.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">底栏：三个 tab，一枚 48px 动作键。</span></p>
-          <p class="lead">Primary: violet-400/700 fill, edge L2. Secondary: violet-700/300 behind the CTA. Track edge L1, add edge L3. Icon 16, add 48.</p>
-          <p class="lead lead--zh">一级：violet-400/700 实心，二级边；二级：violet-700/300，退到 CTA 后面。轨道一级边，加号三级边。图标 16，加号 48。</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A fourth tab, a second pill row, or a second primary.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第四个 tab，或第二排 pill。</span></p>
-          <div id="tab-states"></div>
-        </article>
-        <article class="card span-6" id="badge">
-          <p class="meta-label">Component · Badge</p>
-          <h3 class="type-title">Badge</h3>
-          <p class="say"><b>Use</b><span class="say-text">A short flag: one status, or how many. Never a sentence.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">短标记：一个状态，或一个数字。不写句子。</span></p>
-          <p class="lead">24 high, one size, 1px contour that runs through the 2-step notch, text 12. Four statuses ride feedback-*; solid is for counts and "new".</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A capsule, a radius, or more than three words. In a tab, counts stay as .pillbar__count text.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">胶囊、圆角，或超过三个词。tab 上的计数仍用 .pillbar__count 文字，不塞角标。</span></p>
-          <div class="badge-row badge-row--tones">
-            <span class="badge">beta</span>
-            <span class="badge badge--solid">new</span>
-            <span class="badge badge--solid">12</span>
-            <p class="spec-caption">line · solid new · solid count</p>
-          </div>
-          <div class="badge-row badge-row--status">
-            <span class="badge" data-status="success"><span class="badge__dot" aria-hidden="true"></span>ready</span>
-            <span class="badge" data-status="warning"><span class="badge__dot" aria-hidden="true"></span>slow</span>
-            <span class="badge" data-status="danger"><span class="badge__dot" aria-hidden="true"></span>failed</span>
-            <span class="badge" data-status="info"><span class="badge__dot" aria-hidden="true"></span>syncing</span>
-            <p class="spec-caption">success · warning · danger · info · 8×8 dot</p>
-          </div>
-        </article>
-        <article class="card span-6" id="menu-dropdown">
-          <p class="meta-label">Molecule · Menu</p>
-          <h3 class="type-title">Menu dropdown</h3>
-          <p class="say"><b>Use</b><span class="say-text">Desktop only: preview and long lists.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">只在桌面：预览与长列表。</span></p>
-          <p class="lead">224 × 40 rows</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A phone dropdown; use the sheet.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">手机 dropdown；用 sheet。</span></p>
-          <div class="menu-demo" id="menu-dropdown-demo"></div>
-        </article>
-        <article class="card span-6" id="menu-context">
-          <p class="meta-label">Molecule · Menu</p>
-          <h3 class="type-title">Menu long-press</h3>
-          <p class="say"><b>Use</b><span class="say-text">Long-press on an object already in the room.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">长按房间里已有的某个物件。</span></p>
-          <p class="lead">240 × 48 rows · 12×9 tip</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">The tip must point at the pressed block: 12×9, three steps.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">尖角必须指向被长按的方块：12×9，三级台阶。</span></p>
-          <div class="menu-demo" id="menu-context-demo"></div>
-        </article>
-        <article class="card span-6" id="sheet">
-          <p class="meta-label">Component · Sheet</p>
-          <h3 class="type-title">Sheet</h3>
-          <p class="say"><b>Use</b><span class="say-text">Phone menus rise from the bottom; Room lives here.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">手机菜单从底部升起，Room 住在这。</span></p>
-          <p class="lead">Full-bleed · 2px top · 56 rows · 320 rise / 200 fall</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Rows 56, title centred, Cancel closes. No close key, radius, shadow or drag.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">行 56、标题居中、Cancel 收尾；无 close 键、不圆角、不投影、不做下拉。</span></p>
-          <div class="phone sheet-frame">
-            <div class="sheet-frame-bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <div class="sheet" id="sheet-demo">
-              <div class="sheet__body">
-                <div class="sheet__panel">
-                  <div class="menu--sheet">
-                    <p class="menu__group">Tools</p>
-                    <button type="button" class="menu__item" data-icon="flag"><span class="menu__label">Place</span></button>
-                    <button type="button" class="menu__item" data-icon="moon"><span class="menu__label">Night</span></button>
-                    <button type="button" class="menu__item" data-icon="images-sharp" disabled><span class="menu__label">Choose a photo</span></button>
-                  </div>
-                </div>
-                <button type="button" class="menu__cancel">Cancel</button>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn--sm btn--secondary sheet-replay" id="sheet-replay"><span class="label mono-heading">Replay the rise</span></button>
-        </article>
-        <article class="card span-6" id="list">
-          <p class="meta-label">Component · List</p>
-          <h3 class="type-title">List</h3>
-          <p class="say"><b>Use</b><span class="say-text">Room detail and settings.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">房间详情与设置：长在页面上的行。</span></p>
-          <p class="lead">Row 48 · glyph 24 · chevron 16 · value 12 · group 32 · group line = rule</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">A pressable row without a 16px chevron, or a boxed row outside a plate.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">可点的行没有 16px 箭头，或裸行套盒。</span></p>
-          <div class="list-demo" id="list-states"></div>
-        </article>
-        
-        <article class="card span-6" id="tools">
-          <p class="meta-label">Component · Tools</p>
-          <h3 class="type-title">Tools</h3>
-          <p class="say"><b>Use</b><span class="say-text">Floating over the room, right edge: Place and Mode.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">浮在房间右侧：Place 与 Mode 工具键。</span></p>
-          <p class="lead">48 hit · 4px cut · pressed sinks 2px · selected is a 2px violet stroke.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">The plate clips; the hit stays 48.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">底板裁切；命中区仍是 48。</span></p>
-          <div class="states" id="tools-states"></div>
-        </article>
-        <article class="card span-6" id="hint">
-          <p class="meta-label">Component · Hint</p>
-          <h3 class="type-title">Hint</h3>
-          <p class="say"><b>Use</b><span class="say-text">Inside the cabinet only — a drawer tip.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">只在地柜里——一格抽屉提示。</span></p>
-          <p class="lead">Ink glass. Cabinet only.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Not for modal messages. If it interrupts, it is a notice.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">不许当弹窗提示。会打断人的，用 notice。</span></p>
-          <div class="states" id="hint-slot"></div>
-        </article>
-        <article class="card span-12" id="empty">
-          <p class="meta-label">Component · Empty state · not shipped</p>
-          <h3 class="type-title">Empty state</h3>
-          <p class="say"><b>Use</b><span class="say-text">An empty album or an empty memory wall.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">空相册、空的记忆墙。</span></p>
-          <p class="lead">Icon 24. Title 24. One line.</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">One line, one icon. No empty-state button stack.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">一行字、一个图标。不许堆一排按钮。</span></p>
-          <figure class="empty-figure">
-            <div class="empty-state">
-              <span class="glyph empty-icon" data-icon="images-sharp"></span>
-              <h4 class="type-title">Nothing here yet</h4>
-              <p>No sample yet.</p>
-            </div>
-            <figcaption>Default / no action</figcaption>
-          </figure>
-        </article>
-        <article class="card span-12" id="notice">
-          <p class="meta-label">Molecule · Notice · not shipped</p>
-          <h3 class="type-title">Notice</h3>
-          <p class="say"><b>Use</b><span class="say-text">A photo failed to save, or the room switched to night.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">相片没存上，或者房间切了夜。</span></p>
-          <p class="lead">64 / 96 / 32 media</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Action key is 32 tall. Hit area pads to 50 by ::after — do not raise the key.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">动作键 32 高。命中靠 ::after 补到 50——不许把键抬高。</span></p>
-          <div class="notice-demo">
-            <div>
-              <p class="kicker">inline · 64 media</p>
-              <div class="notice notice--info">
-                <div class="notice__media"><img src="preview/notice-media.png" alt=""></div>
-                <div class="notice__body">
-                  <p class="notice__title mono-heading">Memory saved</p>
-                  <p class="notice__text">Twelve frames stitched into the north wall. Nothing else moved.</p>
-                  <div class="notice__actions">
-                    <button type="button" class="btn btn--sm btn--secondary"><span class="label mono-heading">Undo</span></button>
-                    <button type="button" class="btn btn--sm btn--secondary"><span class="label mono-heading">Open wall</span></button>
-                  </div>
-                </div>
-                <button type="button" class="notice__close" aria-label="Dismiss"><span class="glyph" data-icon="close"></span></button>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">banner · 96 media</p>
-              <div class="notice notice--warning notice--banner">
-                <div class="notice__media"><img src="preview/notice-media.png" alt=""></div>
-                <div class="notice__body">
-                  <p class="notice__title mono-heading">Ceiling light is out</p>
-                  <p class="notice__text">The west wing lost power at 02:14. Rooms stay warm until sunrise.</p>
-                </div>
-                <button type="button" class="notice__close" aria-label="Dismiss"><span class="glyph" data-icon="close"></span></button>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">compact · 32 media</p>
-              <div class="notice notice--danger notice--compact">
-                <div class="notice__media"><img src="preview/notice-media.png" alt=""></div>
-                <div class="notice__body"><p class="notice__title mono-heading">Chair removed</p></div>
-                <button type="button" class="notice__close" aria-label="Dismiss"><span class="glyph" data-icon="close"></span></button>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">fallback · icon</p>
-              <div class="notice notice--success">
-                <div class="notice__media"><span class="glyph" data-icon="sofa-sharp"></span></div>
-                <div class="notice__body">
-                  <p class="notice__title mono-heading">Room is tidy</p>
-                  <p class="notice__text">Without an image the slot keeps its frame and shows the accent icon.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="card span-12" id="alert-dialog">
-          <p class="meta-label">Overlay · Alert dialog</p>
-          <h3 class="type-title">Alert dialog</h3>
-          <p class="say"><b>Use</b><span class="say-text">Adding an object, or opening one already in the room.</span></p>
-          <p class="say say--zh"><b>用于</b><span class="say-text">添加物件，或者打开房间里已有的物件。</span></p>
-          <p class="lead">400 plate / 120 media / 48 keys</p>
-          <p class="say say--hard"><b>Never</b><span class="say-text">Two keys, equal width, 48. Danger is only for destroying.</span></p>
-          <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">两颗键等宽 48。danger 只给会毁东西的操作。</span></p>
-          <div class="alert-dialog-demo" id="alert-dialog-demo">
-            <div>
-              <p class="kicker">badge · no media</p>
-              <div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
-                <div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
-                  <div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                </div>
-                <div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
-                  <div class="alert-dialog alert-dialog--warning" role="alertdialog" aria-modal="true">
-                    <div class="alert-dialog__body">
-                      <span class="alert-dialog__badge"><span class="glyph" data-icon="flag"></span></span>
-                      <h2 class="alert-dialog__title mono-heading">Unplug the lamp?</h2>
-                      <p class="alert-dialog__text">The west wing will go dark until you plug it back in.</p>
-                    </div>
-                    <div class="alert-dialog__actions">
-                      <button type="button" class="btn btn--secondary"><span class="label mono-heading">Cancel</span></button>
-                      <button type="button" class="btn btn--primary" aria-pressed="true"><span class="label mono-heading">Unplug</span></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">danger · banner media</p>
-              <div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
-                <div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
-                  <div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                </div>
-                <div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
-                  <div class="alert-dialog alert-dialog--danger" role="alertdialog" aria-modal="true">
-                    <div class="alert-dialog__media"><img src="preview/alert-media.png" alt=""></div>
-                    <div class="alert-dialog__body">
-                      <h2 class="alert-dialog__title mono-heading">Delete this room?</h2>
-                      <p class="alert-dialog__text">Living, 14 objects, 9 memories. This cannot be undone.</p>
-                    </div>
-                    <div class="alert-dialog__actions">
-                      <button type="button" class="btn"><span class="label mono-heading">Keep</span></button>
-                      <button type="button" class="btn" aria-pressed="true"><span class="label mono-heading">Delete</span></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">success · badge</p>
-              <div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
-                <div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
-                  <div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                </div>
-                <div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
-                  <div class="alert-dialog alert-dialog--success" role="alertdialog" aria-modal="true">
-                    <div class="alert-dialog__body">
-                      <span class="alert-dialog__badge"><span class="glyph" data-icon="check"></span></span>
-                      <h2 class="alert-dialog__title mono-heading">Memory saved</h2>
-                      <p class="alert-dialog__text">Twelve frames stitched into the north wall.</p>
-                    </div>
-                    <div class="alert-dialog__actions">
-                      <button type="button" class="btn"><span class="label mono-heading">Stay</span></button>
-                      <button type="button" class="btn" aria-pressed="true"><span class="label mono-heading">Open wall</span></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <p class="kicker">info · long text</p>
-              <div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
-                <div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
-                  <div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                  <div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
-                </div>
-                <div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
-                  <div class="alert-dialog alert-dialog--info" role="alertdialog" aria-modal="true">
-                    <div class="alert-dialog__media"><img src="preview/alert-media.png" alt=""></div>
-                    <div class="alert-dialog__body">
-                      <h2 class="alert-dialog__title mono-heading">A guest is waiting</h2>
-                      <p class="alert-dialog__text">Nine minutes at the door. The room is already warm and the lamp is on. Let them in now, or keep the house quiet for a little longer.</p>
-                    </div>
-                    <div class="alert-dialog__actions">
-                      <button type="button" class="btn"><span class="label mono-heading">Later</span></button>
-                      <button type="button" class="btn" aria-pressed="true"><span class="label mono-heading">Let in</span></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+      </div>
 
+      <div class="chapter-subhead"><h3>Feedback & overlays</h3><span class="count">5 entries</span></div>
+      <div class="bento" data-toc-group="Feedback & overlays">
+        <article class="card span-6" id="hint">
+<p class="meta-label">Component · Hint</p>
+<h3 class="type-title">Hint</h3>
+<p class="say"><b>Use</b><span class="say-text">Inside the cabinet only — a drawer tip.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">只在地柜里——一格抽屉提示。</span></p>
+<p class="lead">Ink glass. Cabinet only.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Not for modal messages. If it interrupts, it is a notice.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">不许当弹窗提示。会打断人的，用 notice。</span></p>
+<div class="states" id="hint-slot"></div>
+</article>
+        <article class="card span-12" id="empty">
+<p class="meta-label">Component · Empty state · not shipped</p>
+<h3 class="type-title">Empty state</h3>
+<p class="say"><b>Use</b><span class="say-text">An empty album or an empty memory wall.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">空相册、空的记忆墙。</span></p>
+<p class="lead">Icon 24. Title 24. One line.</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">One line, one icon. No empty-state button stack.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">一行字、一个图标。不许堆一排按钮。</span></p>
+<figure class="empty-figure">
+<div class="empty-state">
+<span class="glyph empty-icon" data-icon="images-sharp"></span>
+<h4 class="type-title">Nothing here yet</h4>
+<p>No sample yet.</p>
+</div>
+<figcaption>Default / no action</figcaption>
+</figure>
+</article>
+        <article class="card span-12" id="notice">
+<p class="meta-label">Molecule · Notice · not shipped</p>
+<h3 class="type-title">Notice</h3>
+<p class="say"><b>Use</b><span class="say-text">A photo failed to save, or the room switched to night.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">相片没存上，或者房间切了夜。</span></p>
+<p class="lead">64 / 96 / 32 media</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Action key is 32 tall. Hit area pads to 50 by ::after — do not raise the key.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">动作键 32 高。命中靠 ::after 补到 50——不许把键抬高。</span></p>
+<div class="notice-demo">
+<div>
+<p class="kicker">inline · 64 media</p>
+<div class="notice notice--info">
+<div class="notice__media"><img alt="" src="preview/notice-media.png"/></div>
+<div class="notice__body">
+<p class="notice__title mono-heading">Memory saved</p>
+<p class="notice__text">Twelve frames stitched into the north wall. Nothing else moved.</p>
+<div class="notice__actions">
+<button class="btn btn--sm btn--secondary" type="button"><span class="label mono-heading">Undo</span></button>
+<button class="btn btn--sm btn--secondary" type="button"><span class="label mono-heading">Open wall</span></button>
+</div>
+</div>
+<button aria-label="Dismiss" class="notice__close" type="button"><span class="glyph" data-icon="close"></span></button>
+</div>
+</div>
+<div>
+<p class="kicker">banner · 96 media</p>
+<div class="notice notice--warning notice--banner">
+<div class="notice__media"><img alt="" src="preview/notice-media.png"/></div>
+<div class="notice__body">
+<p class="notice__title mono-heading">Ceiling light is out</p>
+<p class="notice__text">The west wing lost power at 02:14. Rooms stay warm until sunrise.</p>
+</div>
+<button aria-label="Dismiss" class="notice__close" type="button"><span class="glyph" data-icon="close"></span></button>
+</div>
+</div>
+<div>
+<p class="kicker">compact · 32 media</p>
+<div class="notice notice--danger notice--compact">
+<div class="notice__media"><img alt="" src="preview/notice-media.png"/></div>
+<div class="notice__body"><p class="notice__title mono-heading">Chair removed</p></div>
+<button aria-label="Dismiss" class="notice__close" type="button"><span class="glyph" data-icon="close"></span></button>
+</div>
+</div>
+<div>
+<p class="kicker">fallback · icon</p>
+<div class="notice notice--success">
+<div class="notice__media"><span class="glyph" data-icon="sofa-sharp"></span></div>
+<div class="notice__body">
+<p class="notice__title mono-heading">Room is tidy</p>
+<p class="notice__text">Without an image the slot keeps its frame and shows the accent icon.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+        <article class="card span-6" id="sheet">
+<p class="meta-label">Component · Sheet</p>
+<h3 class="type-title">Sheet</h3>
+<p class="say"><b>Use</b><span class="say-text">Phone menus rise from the bottom; Room lives here.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">手机菜单从底部升起，Room 住在这。</span></p>
+<p class="lead">Full-bleed · 2px top · 56 rows · 320 rise / 200 fall</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Rows 56, title centred, Cancel closes. No close key, radius, shadow or drag.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">行 56、标题居中、Cancel 收尾；无 close 键、不圆角、不投影、不做下拉。</span></p>
+<div class="phone sheet-frame">
+<div aria-hidden="true" class="sheet-frame-bg"><span></span><span></span><span></span><span></span></div>
+<div class="sheet" id="sheet-demo">
+<div class="sheet__body">
+<div class="sheet__panel">
+<div class="menu--sheet">
+<p class="menu__group">Tools</p>
+<button class="menu__item" data-icon="flag" type="button"><span class="menu__label">Place</span></button>
+<button class="menu__item" data-icon="moon" type="button"><span class="menu__label">Night</span></button>
+<button class="menu__item" data-icon="images-sharp" disabled="" type="button"><span class="menu__label">Choose a photo</span></button>
+</div>
+</div>
+<button class="menu__cancel" type="button">Cancel</button>
+</div>
+</div>
+</div>
+<button class="btn btn--sm btn--secondary sheet-replay" id="sheet-replay" type="button"><span class="label mono-heading">Replay the rise</span></button>
+</article>
+        <article class="card span-12" id="alert-dialog">
+<p class="meta-label">Overlay · Alert dialog</p>
+<h3 class="type-title">Alert dialog</h3>
+<p class="say"><b>Use</b><span class="say-text">Adding an object, or opening one already in the room.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">添加物件，或者打开房间里已有的物件。</span></p>
+<p class="lead">400 plate / 120 media / 48 keys</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Two keys, equal width, 48. Danger is only for destroying.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">两颗键等宽 48。danger 只给会毁东西的操作。</span></p>
+<div class="alert-dialog-demo" id="alert-dialog-demo">
+<div>
+<p class="kicker">badge · no media</p>
+<div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
+<div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
+<div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+</div>
+<div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
+<div aria-modal="true" class="alert-dialog alert-dialog--warning" role="alertdialog">
+<div class="alert-dialog__body">
+<span class="alert-dialog__badge"><span class="glyph" data-icon="flag"></span></span>
+<h2 class="alert-dialog__title mono-heading">Unplug the lamp?</h2>
+<p class="alert-dialog__text">The west wing will go dark until you plug it back in.</p>
+</div>
+<div class="alert-dialog__actions">
+<button class="btn btn--secondary" type="button"><span class="label mono-heading">Cancel</span></button>
+<button aria-pressed="true" class="btn btn--primary" type="button"><span class="label mono-heading">Unplug</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<p class="kicker">danger · banner media</p>
+<div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
+<div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
+<div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+</div>
+<div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
+<div aria-modal="true" class="alert-dialog alert-dialog--danger" role="alertdialog">
+<div class="alert-dialog__media"><img alt="" src="preview/alert-media.png"/></div>
+<div class="alert-dialog__body">
+<h2 class="alert-dialog__title mono-heading">Delete this room?</h2>
+<p class="alert-dialog__text">Living, 14 objects, 9 memories. This cannot be undone.</p>
+</div>
+<div class="alert-dialog__actions">
+<button class="btn" type="button"><span class="label mono-heading">Keep</span></button>
+<button aria-pressed="true" class="btn" type="button"><span class="label mono-heading">Delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<p class="kicker">success · badge</p>
+<div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
+<div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
+<div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+</div>
+<div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
+<div aria-modal="true" class="alert-dialog alert-dialog--success" role="alertdialog">
+<div class="alert-dialog__body">
+<span class="alert-dialog__badge"><span class="glyph" data-icon="check"></span></span>
+<h2 class="alert-dialog__title mono-heading">Memory saved</h2>
+<p class="alert-dialog__text">Twelve frames stitched into the north wall.</p>
+</div>
+<div class="alert-dialog__actions">
+<button class="btn" type="button"><span class="label mono-heading">Stay</span></button>
+<button aria-pressed="true" class="btn" type="button"><span class="label mono-heading">Open wall</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<p class="kicker">info · long text</p>
+<div style="position:relative;height:calc(var(--space-8) * 46);overflow:hidden;background:var(--color-surface-default);border:var(--size-hairline) solid var(--color-border-subtle)">
+<div aria-hidden="true" style="position:absolute;inset:calc(var(--space-8) * 3);display:flex;flex-direction:column;gap:var(--space-icon-pad)">
+<div style="height:calc(var(--space-8) * 12);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+<div style="height:calc(var(--space-8) * 5);background:var(--color-surface-overlay)"></div>
+</div>
+<div class="alert-dialog__scrim" style="position:absolute;align-items:flex-start;padding-top:calc(var(--space-8) * 3)">
+<div aria-modal="true" class="alert-dialog alert-dialog--info" role="alertdialog">
+<div class="alert-dialog__media"><img alt="" src="preview/alert-media.png"/></div>
+<div class="alert-dialog__body">
+<h2 class="alert-dialog__title mono-heading">A guest is waiting</h2>
+<p class="alert-dialog__text">Nine minutes at the door. The room is already warm and the lamp is on. Let them in now, or keep the house quiet for a little longer.</p>
+</div>
+<div class="alert-dialog__actions">
+<button class="btn" type="button"><span class="label mono-heading">Later</span></button>
+<button aria-pressed="true" class="btn" type="button"><span class="label mono-heading">Let in</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
       </div>
     </section>
-    <p class="page-legend">UI-only fork · § = DESIGN.md section · app base = house-ui.html · illustration = external asset</p>
-    <p class="lang-note" id="lang-note" hidden>中文只进正文；标题、组件名与 § 规范引用保留英文。</p>
   </main>
 
   <div class="workpreview__scrim" id="workpreview-scrim" aria-hidden="true"></div>
@@ -2896,7 +2920,7 @@ const ROLE_GROUPS=[
     ['Text on Cream','--color-text-on-inverse','Text on the inverse plate']
   ]],
   ['Line',[
-    ['Control boundary','--color-border-subtle','Source for the three line aliases']
+    ['Control boundary','--color-border-subtle','Source for line-1 to line-5']
   ]],
   ['Action',[
     ['Brand mark','--color-brand-mark','Logo and identity only, never a button'],
@@ -2973,11 +2997,12 @@ function selectRole(el){
 ROLE_GROUPS.forEach(([group,rows])=>{
   const sec=document.createElement('div');
   sec.className='role-group';
+  sec.dataset.group=group;
   sec.style.setProperty('--role-count',rows.length);
   if(rows.length===1)sec.classList.add('role-group--single');
   const own=document.createElement('div');
   own.className='role-group__name';
-  own.innerHTML=`<b>${group}</b><span>${rows.length}</span>`;
+  own.innerHTML=`<b>${group}</b><span>${group==='Line'?'1 role · 5 steps':rows.length}</span>`;
   sec.appendChild(own);
   rows.forEach(([label,name,use])=>{
     const sw=document.createElement('button');
@@ -3119,7 +3144,7 @@ function toolButton(icon,opt){
   b.type='button';
   b.className='btn'+(opt.text?'':' btn--icon')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
   b.dataset.size=size;
-  const mark=opt.loading?'<span class="loader" aria-hidden="true"><i></i><i></i><i></i></span>':mhGlyph(icon);
+  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M4 10h2v2h-2zM4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 4h2v2h-2zM8 18h2v2h-2zM10 4h2v2h-2zM10 18h2v2h-2zM12 4h2v2h-2zM12 18h2v2h-2zM14 4h2v2h-2zM14 18h2v2h-2zM16 6h2v2h-2zM16 16h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/></svg></span>':mhGlyph(icon);
   if(opt.text){
     b.innerHTML=mark+'<span class="label mono-heading">'+opt.label+'</span>';
   }else{
@@ -3592,7 +3617,7 @@ document.querySelectorAll('details.fold').forEach(detail=>{
 })();
 const topnav=document.querySelector('.topnav');
 const navButtons=[...topnav.querySelectorAll('.nav-toggle')];
-const CHAPTER_ORDER=['foundations','atoms','components'];
+const CHAPTER_ORDER=['foundations','components'];
 let chapterSections={};
 let navTargets=[];
 let navHoldUntil=0;
@@ -3711,7 +3736,9 @@ addEventListener('hashchange',restoreHash);
   const KEY='roomful.lang';
   const MAP={
   "Memory House / Build manual": "Memory House / 建造手册",
-  "Start at Ground": "从地基开始",
+  "Start at Foundations": "从基础开始",
+  "Foundations": "基础",
+  "Components": "组件",
   "Export": "导出",
   "Figma variables": "Figma 变量",
   "ZIP → Figma Variables. Import Night and Day as two modes.": "ZIP → Figma Variables；Night、Day 各导入一个 mode。",
@@ -3730,7 +3757,7 @@ addEventListener('hashchange',restoreHash);
   "Home Indicator": "主屏指示条",
   "Colors": "颜色",
   "Chapters": "章节",
-  "Tokens, atoms and components for the chrome around the room.": "房间之外的系统外壳：token、原子与组件。",
+  "Tokens, foundations and components for the chrome around the room.": "房间之外的系统外壳：token、基础与组件。",
   "Out of scope: the illustration itself. No palette, sprite, tier or lighting rule here applies to the drawing.": "不在范围内：插画本身。色板、精灵、档位与光照规则都不作用于画面。",
   "Out of scope: illustration stays external.": "不在范围内：插画保持外部资产。",
   "49 primitives. 21 roles. 6 groups.": "49 个原始阶。21 个语义角色。6 组。",
@@ -4048,24 +4075,8 @@ addEventListener('hashchange',restoreHash);
   let previewOpen=false;
   let previewReturnFocus=null;
 
-  /* 1. Chapters stay Ground / Parts / Assembly. Inside each chapter the
-     cards sort A–Z; Line and the two menus still belong to Parts. */
-  const atomsBento=document.querySelector('#atoms .bento');
-  ['line','menu-dropdown','menu-context'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el&&atomsBento) atomsBento.append(el);
-  });
-  const alphaTitle=card=>(card.querySelector('h3')?.textContent||card.id).trim();
-  const sortKey=title=>title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  document.querySelectorAll('main .chapter').forEach(section=>{
-    const bento=section.querySelector('.bento');
-    if(!bento)return;
-    const items=[...bento.querySelectorAll('.card')];
-    items.sort((a,b)=>sortKey(alphaTitle(a)).localeCompare(sortKey(alphaTitle(b)),'en'));
-    items.forEach(card=>bento.append(card));
-  });
-  /* The chapter map must be rebuilt after the moves/sort, or the top nav
-     and its counts point at the pre-sort layout. */
+  /* 1. Chapters are Foundations / Components. Each chapter already contains
+     named bento groups in authored order; no runtime card moves or sorting. */
   window.refreshChapterNav?.();
 
   const cards=[...main.querySelectorAll('.bento > .card')];
@@ -4083,24 +4094,31 @@ addEventListener('hashchange',restoreHash);
     h3.insertAdjacentHTML('afterbegin',`<span class="card-seq">${no}</span>`);
   });
 
-  /* 2. Contents: chapter groups stay; each group is sorted A–Z. */
+  /* 2. Contents: chapters stay; a section may carry one named sub-group
+     (Colors). Other blocks keep their own A–Z order. */
   if(toc){
     const sections=[
-      {id:'foundations',no:'01',label:'Ground'},
-      {id:'atoms',no:'02',label:'Parts'},
-      {id:'components',no:'03',label:'Assembly'}
+      {id:'foundations',no:'01',label:'Foundations'},
+      {id:'components',no:'02',label:'Components'}
     ];
     const groupHTML=sections.map(section=>{
       const sectionEl=document.getElementById(section.id);
-      const items=sectionEl?[...sectionEl.querySelectorAll('.bento > .card')]:[];
-      const links=items.map(card=>{
-        const title=(card.dataset.title||card.querySelector('h3')?.textContent||card.id).trim();
-        const no=card.dataset.seq||'--';
-        return `<button type="button" class="worktoc__item" data-target="${card.id}"><span class="idx">${no}</span><span>${title}</span></button>`;
+      const blocks=sectionEl?[...sectionEl.querySelectorAll('.bento')]:[];
+      const total=sectionEl?[...sectionEl.querySelectorAll('.bento > .card')].length:0;
+      const links=blocks.map(block=>{
+        const items=[...block.children].filter(el=>el.classList.contains('card'));
+        const name=block.dataset.tocGroup;
+        const subhead=name?`<div class="worktoc__subgroup"><b>${name}</b><em>${items.length}</em></div>`:'';
+        const rows=items.map(card=>{
+          const title=(card.dataset.title||card.querySelector('h3')?.textContent||card.id).trim();
+          const no=card.dataset.seq||'--';
+          return `<button type="button" class="worktoc__item" data-target="${card.id}"><span class="idx">${no}</span><span>${title}</span></button>`;
+        }).join('');
+        return subhead+rows;
       }).join('');
-      return `<div class="worktoc__group"><div class="worktoc__group-head"><span class="toc-no">${section.no}</span><b>${section.label}</b><em>${items.length}</em></div>${links}</div>`;
+      return `<div class="worktoc__group"><div class="worktoc__group-head"><span class="toc-no">${section.no}</span><b>${section.label}</b><em>${total}</em></div>${links}</div>`;
     }).join('');
-    toc.innerHTML=`<div class="worktoc__head"><b>Contents</b><span>${cards.length} cards</span></div><div class="worktoc__groups">${groupHTML}</div><div class="worktoc__foot">Build order · 01→03<br>Memory House · v1.0</div>`;
+    toc.innerHTML=`<div class="worktoc__head"><b>Contents</b><span>${cards.length} cards</span></div><div class="worktoc__groups">${groupHTML}</div><div class="worktoc__foot">Build order · 01→02<br>Memory House · v1.0</div>`;
     toc.querySelectorAll('[data-target]').forEach(btn=>{
       btn.addEventListener('click',()=>{
         const target=document.getElementById(btn.dataset.target);
@@ -4163,12 +4181,9 @@ addEventListener('hashchange',restoreHash);
     toggle:['.toggle-demo'],
     slider:['#slider-states'],
     container:['#container-states'],
-    'pill-tab':['.pill-row'],
-    tab2:['.t2-row'],
+    tabs:['.pill-row'],
+    menu:['#menu-dropdown-demo','#menu-context-demo'],
     badge:['.badge-row'],
-    tab:['#tab-states'],
-    'menu-dropdown':['#menu-dropdown-demo'],
-    'menu-context':['#menu-context-demo'],
     sheet:['.phone.sheet-frame'],
     list:['#list-states'],
     tools:['#tools-states'],
@@ -4204,17 +4219,14 @@ addEventListener('hashchange',restoreHash);
       {label:'Tones',pick:{selector:'.badge-row',index:0}},
       {label:'Status',pick:{selector:'.badge-row',index:1}}
     ],
-    tab2:[
-      {label:'Default',pick:{selector:'.t2-row',index:0}},
-      {label:'States',pick:{selector:'.t2-row',index:1}},
-      {label:'Overflow',pick:{selector:'.t2-row',index:2}}
+    tabs:[
+      {label:'Pill',pick:{selector:'.pill-row',index:0}},
+      {label:'Line',pick:{selector:'.t2-row',index:0}},
+      {label:'Bar',selectors:['#tab-states']}
     ],
-    'pill-tab':[
-      {label:'Text',pick:{selector:'.pill-row',index:0}},
-      {label:'Icons',pick:{selector:'.pill-row',index:1}},
-      {label:'Line',pick:{selector:'.pill-row',index:2}},
-      {label:'Icon only',pick:{selector:'.pill-row',index:3}},
-      {label:'Icon md',pick:{selector:'.pill-row',index:4}}
+    menu:[
+      {label:'Dropdown',selectors:['#menu-dropdown-demo']},
+      {label:'Long-press',selectors:['#menu-context-demo']}
     ],
     notice:[
       {label:'Info',pick:{selector:'.notice-demo > div',index:0}},
@@ -4421,10 +4433,13 @@ addEventListener('hashchange',restoreHash);
     let delta=0;
     if(itemRect.top<tocRect.top+guard)delta=itemRect.top-(tocRect.top+guard);
     else if(itemRect.bottom>tocRect.bottom-guard)delta=itemRect.bottom-(tocRect.bottom-guard);
-    if(delta){
-      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      toc.scrollTo({top:toc.scrollTop+delta,behavior:reduce?'auto':'smooth'});
-    }
+    if(!delta)return;
+    /* Clamp to the real scroll range, and jump immediately: the TOC is a
+       reading aid, not a second animated surface. Smooth scrolling could be
+       interrupted by the next scroll event and leave the active row offscreen. */
+    const max=Math.max(0,toc.scrollHeight-toc.clientHeight);
+    const next=Math.min(max,Math.max(0,toc.scrollTop+delta));
+    if(next!==toc.scrollTop)toc.scrollTo({top:next,behavior:'auto'});
   }
 
   function setActive(card,force=false){
