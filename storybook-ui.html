@@ -4283,8 +4283,10 @@ addEventListener('hashchange',restoreHash);
   let previewReturnFocus=null;
 
   /* 1. Chapters are Foundations / Components. Each chapter already contains
-     named bento groups in authored order; no runtime card moves or sorting. */
-  window.refreshChapterNav?.();
+     named bento groups in authored order; no runtime card moves or sorting.
+     Hero/canvas boot can fail independently of the workbench; a chapter-nav
+     error must never take the Contents rail and Preview down with it. */
+  try{window.refreshChapterNav?.()}catch(err){console.warn('Chapter nav unavailable',err)}
 
   const cards=[...main.querySelectorAll('.bento > .card')];
 
@@ -4338,13 +4340,19 @@ addEventListener('hashchange',restoreHash);
       btn.addEventListener('click',()=>{
         const target=document.getElementById(btn.dataset.target);
         if(!target)return;
-        window.holdChapterNav?.();
+        holdChapterNavSafe();
         holdSpy();
         setActive(target,true);
         const y=target.getBoundingClientRect().top+scrollY-80;
         scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
       });
     });
+  }
+
+  /* Chapter-nav is a visual extra; it must never block a Contents click or a
+     card-title preview switch when the hero boot is incomplete. */
+  function holdChapterNavSafe(){
+    try{window.holdChapterNav?.()}catch(err){console.warn('Chapter hold unavailable',err)}
   }
 
   /* Card titles double as preview controls; keep demo/control clicks intact. */
@@ -4355,7 +4363,7 @@ addEventListener('hashchange',restoreHash);
     if(card.id!=='palette'&&!storiesFor(card).length)return;
     /* A card title click can change page height as demos move; hold the
        clicked card and the chapter marker so scroll cannot bounce either. */
-    window.holdChapterNav?.();
+    holdChapterNavSafe();
     holdSpy();
     setActive(card,true);
     if(!desktopMQ.matches)openPreview();
@@ -4664,7 +4672,7 @@ addEventListener('hashchange',restoreHash);
     if(!force&&activeCard&&activeCard.id===card.id)return;
     activeCard=card;
     cards.forEach(c=>c.classList.toggle('is-active',c===card));
-    window.setChapterById?.(card.id);
+    try{window.setChapterById?.(card.id)}catch(err){console.warn('Chapter sync unavailable',err)}
     let currentButton=null;
     if(toc){
       toc.querySelectorAll('.worktoc__item').forEach(btn=>{
