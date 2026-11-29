@@ -421,6 +421,11 @@ canvas.card-art{border:0}
 .sheet-frame-bg span{display:block;height:64px;background:var(--color-surface-overlay);border-bottom:1px solid var(--line-2)}
 .sheet-frame-bg span:first-child{height:96px}
 .list-demo{display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:flex-start;margin-top:18px}
+.item-card-demo{margin-top:18px}
+.item-card-demo .card-art{background:var(--color-surface-sunken)}
+.item-card-demo .spec-caption{margin-top:var(--space-8)}
+.stat-demo{display:flex;flex-direction:column;gap:var(--space-16);margin-top:18px}
+.stat-demo .spec-caption{margin:0}
 .list-cell{flex:0 0 280px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-8)}
 .line-demo{display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:flex-start;margin-top:18px}
 .line-cell{flex:0 0 280px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-8)}
@@ -937,16 +942,20 @@ html[data-lang="zh"] .hero-copy .deck:not(.deck--zh){display:none}
   .worktoc__groups{display:flex;flex-direction:column;gap:2px;margin-top:10px}
   .worktoc__group{padding:8px 4px 2px}
   .worktoc__group:first-child{padding-top:2px}
-  .worktoc__group-head{display:flex;align-items:baseline;gap:6px;padding:0 4px 4px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+  .worktoc__group-head{display:flex;align-items:center;gap:7px;padding:0 4px 4px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
   .worktoc__group-head .toc-no{color:var(--color-action-primary);font-variant-numeric:tabular-nums;letter-spacing:.1em}
   .worktoc__group-head b{font-weight:400;color:var(--color-text-primary)}
   .worktoc__group-head em{font-style:normal;margin-left:auto;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
-.worktoc__subgroup{display:flex;align-items:baseline;gap:6px;padding:6px 4px 2px 18px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.worktoc__subgroup{display:flex;align-items:center;gap:7px;padding:7px 4px 2px 26px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em}
 .worktoc__subgroup b{font-weight:400;color:var(--color-text-primary)}
 .worktoc__subgroup em{font-style:normal;margin-left:auto;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.worktoc__group-head .toc-ico{width:16px;height:16px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--color-action-primary)}
+.worktoc__subgroup .toc-ico{width:14px;height:14px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--color-text-secondary)}
+.worktoc__group-head .toc-ico svg{width:16px;height:16px}
+.worktoc__subgroup .toc-ico svg{width:14px;height:14px}
   .worktoc__item{
     display:flex;align-items:center;gap:8px;width:100%;
-    padding:4px 8px 4px 10px;border:0;background:transparent;border-left:2px solid transparent;
+    padding:4px 8px 4px 34px;border:0;background:transparent;border-left:2px solid transparent;
     font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;
     color:var(--color-text-secondary);text-align:left;cursor:pointer;
   }
@@ -1025,7 +1034,7 @@ body.preview-open{overflow:hidden}
     <a class="brand type-label" href="#top"><img class="brand__mark" src="assets/logo/roomful-mark-48.png" width="24" height="24" alt=""><span class="brand-full">Memory House</span><span class="brand-short">MH</span></a>
     <div class="topnav__chapters" aria-label="Chapters">
       <button type="button" class="type-label nav-toggle" data-chapter="foundations" aria-current="page"><span class="no">01</span><span>Foundations</span><em>11</em></button>
-      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">02</span><span class="nav-word"><span class="nav-full">Components</span><span class="nav-short">Cmp</span></span><em>18</em></button>
+      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">02</span><span class="nav-word"><span class="nav-full">Components</span><span class="nav-short">Cmp</span></span><em>20</em></button>
     </div>
     <div class="topnav__tools">
       <span class="nav-version" title="Version 1.0 · Updated 2026-11-29" aria-label="Version 1.0, updated 2026-11-29"><span class="nav-version__no">v1.0</span><span class="nav-version__sep" aria-hidden="true">·</span><span class="nav-version__date">2026-11-29</span></span>
@@ -1091,7 +1100,7 @@ body.preview-open{overflow:hidden}
   <div class="hero-foot">
     <div><b>49</b><span><em class="stat-en">colors</em><em class="stat-zh">色阶</em></span></div>
     <div><b>21</b><span><em class="stat-en">roles</em><em class="stat-zh">角色</em></span></div>
-    <div><b>18</b><span><em class="stat-en">components</em><em class="stat-zh">组件</em></span></div>
+    <div><b>20</b><span><em class="stat-en">components</em><em class="stat-zh">组件</em></span></div>
     <div><a class="hero-chapters" href="#foundations"><b>2</b> <span><em class="stat-en">chapters</em><em class="stat-zh">章节</em></span><!-- 2 chapters --><span class="arrow-down" data-icon="arrow-down" aria-hidden="true"></span></a></div>
   </div>
 </header>
@@ -1419,7 +1428,7 @@ body.preview-open{overflow:hidden}
     </section>
     <section id="components" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Components</h2><span class="count">18 entries</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Components</h2><span class="count">20 entries</span></div>
       </div>
       <p class="lead">Every component is one entry. Variants live as stories inside it, not as separate cards.</p>
       <p class="lead lead--zh">一个组件一个条目；变体是卡片里的 story，不再拆成多张卡。</p>
@@ -1502,7 +1511,7 @@ body.preview-open{overflow:hidden}
 </article>
       </div>
 
-      <div class="chapter-subhead"><h3>Display</h3><span class="count">5 entries</span></div>
+      <div class="chapter-subhead"><h3>Display</h3><span class="count">7 entries</span></div>
       <div class="bento" data-toc-group="Display">
         <article class="card span-4" id="icons">
 <p class="meta-label">Atom · Icon</p>
@@ -1568,7 +1577,49 @@ body.preview-open{overflow:hidden}
 <p class="lead">Row 48 · glyph 24 · chevron 16 · value 12 · group 32 · group line = rule</p>
 <p class="say say--hard"><b>Never</b><span class="say-text">A pressable row without a 16px chevron, or a boxed row outside a plate.</span></p>
 <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">可点的行没有 16px 箭头，或裸行套盒。</span></p>
-<div class="list-demo" id="list-states"></div>
+
+        <article class="card span-6" id="item-card">
+<p class="meta-label">Component · Item card · row variant</p>
+<h3 class="type-title">Item card</h3>
+<p class="say"><b>Use</b><span class="say-text">One collected object in Memory: art left, name, tags and number right.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">Memory 里的一个收藏物件：图在左，名称、标签、编号在右。</span></p>
+<p class="lead">Row variant: art 136 · gap 16 · padding 24 · badge 24 at 8/8 · tag 20 · foot split</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">Rewrite art / body / tags / badge / foot from the page. Select the variant instead.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">页面反向重写 art / body / tags / badge / foot；只选 data-layout="row"。</span></p>
+<div class="item-card-demo">
+<article class="item-card" data-layout="row">
+<canvas class="card-art" width="136" height="136" aria-hidden="true"></canvas>
+<span class="card-badge" aria-hidden="true"><span class="glyph" data-icon="frame"></span></span>
+<div class="card-body"><div class="card-head"><h3>Portrait</h3></div>
+<div class="card-tags"><span class="tag">wall</span><span class="tag">art</span><span class="tag">11.20</span></div>
+<div class="card-foot"><span>No. 02</span><span>34×34</span></div></div>
+</article>
+<p class="spec-caption">data-layout="row" · art 136 · badge 24 · tag 20</p>
+</div>
+</article>
+        <article class="card span-6" id="stat">
+<p class="meta-label">Component · Stat row</p>
+<h3 class="type-title">Stat row</h3>
+<p class="say"><b>Use</b><span class="say-text">Trial days and AI credits in Me: one reading, one pixel meter.</span></p>
+<p class="say say--zh"><b>用于</b><span class="say-text">Me 页的试用天数与 AI 额度：一行读数，一条像素 meter。</span></p>
+<p class="lead">Head 14 · meter 8 · cell gap 2 · low recolors lit cells only</p>
+<p class="say say--hard"><b>Never</b><span class="say-text">A second meter, a bar with rounded ends, or a page-level copy of the head.</span></p>
+<p class="say say--hard say--zh"><b>禁止</b><span class="say-text">第二套 meter、圆头条，或页面自攒一份 head。</span></p>
+<div class="stat-demo">
+<div class="stat" data-days="6">
+<div class="stat__head"><span>trial</span><span>6 days left</span></div>
+<div class="meter" data-n="20" data-on="6" role="img" aria-label="6 of 20 trial days left"></div>
+</div>
+<div class="stat">
+<div class="stat__head"><span>AI credits</span><span>130 / 200</span></div>
+<div class="meter" data-n="20" data-on="13" role="img" aria-label="130 of 200 credits"></div>
+</div>
+<div class="stat" data-state="low" data-days="2">
+<div class="stat__head"><span>trial</span><span>2 days left</span></div>
+<div class="meter" data-n="20" data-on="2" role="img" aria-label="2 of 20 trial days left"></div>
+</div>
+<p class="spec-caption">normal · normal · low（≤2 天）</p>
+</div>
 </article>
       </div>
 
@@ -3145,7 +3196,7 @@ function toolButton(icon,opt){
   b.type='button';
   b.className='btn'+(opt.text?'':' btn--icon')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
   b.dataset.size=size;
-  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 4h2v2h-2zM8 18h2v2h-2zM10 4h2v2h-2zM10 18h2v2h-2zM12 4h2v2h-2zM12 18h2v2h-2zM14 4h2v2h-2zM14 18h2v2h-2zM16 6h2v2h-2zM16 16h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/></svg></span>':mhGlyph(icon);
+  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M12 4h2v2h-2zM14 4h2v2h-2zM16 6h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2z"/><path fill="currentColor" d="M12 18h2v2h-2zM14 18h2v2h-2zM16 16h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/><path fill="currentColor" d="M4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 18h2v2h-2zM10 18h2v2h-2z"/><path fill="currentColor" d="M4 8h2v2h-2zM4 10h2v2h-2zM6 6h2v2h-2zM8 4h2v2h-2zM10 4h2v2h-2z"/></svg></span>':mhGlyph(icon);
   if(opt.text){
     b.innerHTML=mark+'<span class="label mono-heading">'+opt.label+'</span>';
   }else{
@@ -3618,6 +3669,17 @@ document.querySelectorAll('details.fold').forEach(detail=>{
 })();
 const topnav=document.querySelector('.topnav');
 const navButtons=[...topnav.querySelectorAll('.nav-toggle')];
+/* Stat row demo（R98 R5）：meter 格子由 data-n 铺，与 house 同一规则 */
+document.querySelectorAll('.meter').forEach(m=>{
+  const n=Number(m.dataset.n||0), on=Number(m.dataset.on||0);
+  if(!n||m.childElementCount)return;
+  for(let i=0;i<n;i++){
+    const c=document.createElement('i');
+    c.className='meter__cell';
+    if(i<on)c.dataset.on='1';
+    m.append(c);
+  }
+});
 const CHAPTER_ORDER=['foundations','components'];
 let chapterSections={};
 let navTargets=[];
@@ -4102,6 +4164,14 @@ addEventListener('hashchange',restoreHash);
       {id:'foundations',no:'01',label:'Foundations'},
       {id:'components',no:'02',label:'Components'}
     ];
+    const CHAPTER_ICON={foundations:'box',components:'grid'};
+    const GROUP_ICON={
+      Colors:'image',Typography:'book','Space & form':'table',
+      'Line & light':'sun','Motion & depth':'frame',
+      Controls:'monitor',Display:'gallery-thumbnails',
+      Navigation:'chevron-right','Feedback & overlays':'info-box-sharp'
+    };
+    const tocIcon=(name,cls='')=>typeof uiIcon==='function'&&name?`<span class="toc-ico ${cls}">${uiIcon(name)}</span>`:'';
     const groupHTML=sections.map(section=>{
       const sectionEl=document.getElementById(section.id);
       const blocks=sectionEl?[...sectionEl.querySelectorAll('.bento')]:[];
@@ -4109,7 +4179,7 @@ addEventListener('hashchange',restoreHash);
       const links=blocks.map(block=>{
         const items=[...block.children].filter(el=>el.classList.contains('card'));
         const name=block.dataset.tocGroup;
-        const subhead=name?`<div class="worktoc__subgroup"><b>${name}</b><em>${items.length}</em></div>`:'';
+        const subhead=name?`<div class="worktoc__subgroup">${tocIcon(GROUP_ICON[name])}<b>${name}</b><em>${items.length}</em></div>`:'';
         const rows=items.map(card=>{
           const title=(card.dataset.title||card.querySelector('h3')?.textContent||card.id).trim();
           const no=card.dataset.seq||'--';
@@ -4117,7 +4187,7 @@ addEventListener('hashchange',restoreHash);
         }).join('');
         return subhead+rows;
       }).join('');
-      return `<div class="worktoc__group"><div class="worktoc__group-head"><span class="toc-no">${section.no}</span><b>${section.label}</b><em>${total}</em></div>${links}</div>`;
+      return `<div class="worktoc__group"><div class="worktoc__group-head">${tocIcon(CHAPTER_ICON[section.id])}<span class="toc-no">${section.no}</span><b>${section.label}</b><em>${total}</em></div>${links}</div>`;
     }).join('');
     toc.innerHTML=`<div class="worktoc__head"><b>Contents</b><span>${cards.length} cards</span></div><div class="worktoc__groups">${groupHTML}</div><div class="worktoc__foot">Build order · 01→02<br>Memory House · v1.0</div>`;
     toc.querySelectorAll('[data-target]').forEach(btn=>{
@@ -4187,6 +4257,8 @@ addEventListener('hashchange',restoreHash);
     badge:['.badge-row'],
     sheet:['.phone.sheet-frame'],
     list:['#list-states'],
+    'item-card':['.item-card-demo'],
+    stat:['.stat-demo'],
     tools:['#tools-states'],
     hint:['#hint-slot'],
     empty:['.empty-state'],
