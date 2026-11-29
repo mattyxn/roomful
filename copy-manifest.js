@@ -246,12 +246,21 @@
     return Array.from(new Set(Array.from(text.matchAll(/var\(\s*(--[a-z0-9-]+)/g)).map((match) => match[1])));
   }
 
-  function collectTokenNames(text, theme) {
+  function localTokenNames(css) {
+    const found = new Set();
+    // Component CSS declares its own local custom properties (--b-drop, --pct, --card-bg).
+    // They are shipped by the CSS rule itself; never emit them as root tokens.
+    for (const match of css.matchAll(/(--[a-z0-9-]+)\s*:/g)) found.add(match[1]);
+    return found;
+  }
+
+  function collectTokenNames(text, theme, exclude) {
+    const local = exclude || new Set();
     const found = new Set();
     const queue = tokenNamesFrom(text);
     while (queue.length) {
       const name = queue.shift();
-      if (found.has(name)) continue;
+      if (found.has(name) || local.has(name)) continue;
       found.add(name);
       const raw = tokenMaps[theme].get(name) || tokenMaps.night.get(name) || '';
       for (const child of tokenNamesFrom(raw)) if (!found.has(child)) queue.push(child);
@@ -390,21 +399,13 @@
     ].filter(Boolean).join('\n');
   }
 
-  function buildTokens(entry, source) {
-    const theme = mode();
-    const names = entry
-      ? collectTokenNames(cssFromSource(source, entry.key) + source.outerHTML, theme)
-      : [...new Set([...tokenMaps[theme].keys(), ...tokenMaps.night.keys()])].sort();
-    return tokenBlock(entry || {key:entry ? entry.key : '', title:entry ? entry.title : ''}, names, theme);
-  }
-
   function buildCode(entry) {
     const source = document.querySelector(entry.source);
     if (!source) return null;
     const theme = mode();
     const clone = cloneForCopy(source);
     const css = cssFromSource(source, entry.key);
-    const names = collectTokenNames(css + clone.outerHTML, theme);
+    const names = collectTokenNames(css + clone.outerHTML, theme, localTokenNames(css));
     const tokens = tokenBlock(entry, names, theme);
     const html = clone.outerHTML;
     const script = entry.js ? '\n<script>\n' + entry.js + '\n</script>' : '';
@@ -442,7 +443,7 @@
     let css = '';
     try { css = cssFromSource(source, key); } catch (error) { css = ''; }
     const names = entry
-      ? collectTokenNames(css + source.outerHTML, theme)
+      ? collectTokenNames(css + source.outerHTML, theme, localTokenNames(css))
       : [...new Set([...tokenMaps[theme].keys(), ...tokenMaps.night.keys()])].sort();
     if (!names.length) return '/* Roomful · ' + title + ' · ' + theme + ' · no tokens */';
     return tokenBlock({key, title}, names, theme);
