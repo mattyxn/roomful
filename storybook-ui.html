@@ -171,18 +171,18 @@ section h3{font-size:var(--type-display-m);color:var(--color-text-primary)}
 .chapter{padding-top:56px;border-top:var(--size-hairline) solid var(--line-1);margin-top:20px}
 .chapter + .chapter{margin-top:56px}
 .chapter .chapter-head h2{font-size:var(--type-display-l);font-family:var(--font-display);font-weight:700}
-.chapter .chapter-no{margin-bottom:10px;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-action-primary);font-synthesis:none;-webkit-font-smoothing:none}
 .chapter-head{position:relative;margin:0 0 10px}
 .chapter-head .type-display{padding-bottom:6px}
-.chapter-head .chapter-no{margin:0 0 10px}
-.chapter-title-row .chapter-no{margin:0;padding-left:10px;border-left:2px solid var(--color-action-primary);font-family:var(--font-mono);font-size:var(--type-ui);line-height:28px;color:var(--color-action-primary);letter-spacing:.1em;font-variant-numeric:tabular-nums;font-synthesis:none;-webkit-font-smoothing:none}
 .chapter-head .count{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
 .chapter-subhead{display:flex;align-items:baseline;gap:12px;margin:28px 0 0;padding:12px 0 0;border-top:var(--line-w1) solid var(--line-1)}
 .chapter-subhead h3{font-family:var(--font-display);font-size:var(--type-heading);font-weight:700;line-height:1;color:var(--color-text-primary);font-synthesis:none;-webkit-font-smoothing:none;margin:0}
 .chapter-subhead .count{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
 .chapter-subhead + .bento{margin-top:16px}
 .bento[data-toc-group] + .bento{margin-top:32px}
-.chapter-title-row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.chapter-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chapter-title-row .chapter-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;align-self:center;color:var(--color-action-primary)}
+.chapter-title-row .chapter-icon svg{display:block;width:32px;height:32px;shape-rendering:crispEdges}
+.chapter-title-row .count{align-self:baseline}
 .chapter > .lead{margin:10px 0 0;max-width:620px}
 .chapter > .lead + .lead{margin-top:8px}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:start;margin-top:24px}
@@ -1169,7 +1169,7 @@ body.preview-open{overflow:hidden}
   <main>
     <section id="foundations" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">01</span><h2 class="type-display">Foundations</h2><span class="count">11 entries</span></div>
+        <div class="chapter-title-row"><span class="chapter-icon" data-icon="box" aria-hidden="true"></span><h2 class="type-display">Foundations</h2><span class="count">11 entries</span></div>
       </div>
       <p class="lead">Color, typography and the scales every component reads.</p>
       <p class="lead lead--zh">颜色、字，以及每个组件都要读的刻度。</p>
@@ -1485,7 +1485,7 @@ body.preview-open{overflow:hidden}
     </section>
     <section id="components" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Components</h2><span class="count">20 entries</span></div>
+        <div class="chapter-title-row"><span class="chapter-icon" data-icon="grid" aria-hidden="true"></span><h2 class="type-display">Components</h2><span class="count">18 entries</span></div>
       </div>
       <p class="lead">Every component is one entry. Variants live as stories inside it, not as separate cards.</p>
       <p class="lead lead--zh">一个组件一个条目；变体是卡片里的 story，不再拆成多张卡。</p>
@@ -3711,7 +3711,7 @@ document.querySelectorAll('#alert-dialog .alert-dialog__actions .btn').forEach(b
 document.querySelectorAll('#sheet .menu__cancel').forEach(btn=>btn.addEventListener('click',()=>{const sh=document.getElementById('sheet-demo');if(sh)sh.setAttribute('data-open','false');}));
 
 document.querySelectorAll('#notice [data-icon],#alert-dialog [data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin', mhGlyph(el.dataset.icon)));
-document.querySelectorAll('.pillbar__icon[data-icon], .hero-chapters [data-icon], .topnav [data-icon], .app-drawer [data-icon]').forEach(el=>{el.innerHTML=mhIcon(el.dataset.icon);});
+document.querySelectorAll('.pillbar__icon[data-icon], .hero-chapters [data-icon], .topnav [data-icon], .app-drawer [data-icon], .chapter-title-row .chapter-icon[data-icon]').forEach(el=>{el.innerHTML=mhIcon(el.dataset.icon);});
 document.querySelectorAll('details.fold').forEach(detail=>{
   const mark=detail.querySelector('[data-fold-mark]');
   if(!mark||typeof uiIcon!=='function')return;
@@ -4289,6 +4289,12 @@ addEventListener('hashchange',restoreHash);
   try{window.refreshChapterNav?.()}catch(err){console.warn('Chapter nav unavailable',err)}
 
   const cards=[...main.querySelectorAll('.bento > .card')];
+
+  /* Chapter heading icons are painted here too: the hero boot owns the global
+     icon pass, and the Contents/Preview path must not depend on it. */
+  document.querySelectorAll('.chapter-title-row .chapter-icon[data-icon]').forEach(el=>{
+    if(typeof uiIcon==='function')el.innerHTML=uiIcon(el.dataset.icon);
+  });
 
   /* Number every card once, in its final DOM order. TOC and card titles
      share the same two-digit index, so title numbering is one-to-one. */
