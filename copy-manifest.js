@@ -523,8 +523,9 @@
         if (!text) { toast('Copy unavailable'); return; }
         const ok = await writeClipboard(text);
         const label = button.dataset.label || button.textContent;
+        const zh = document.documentElement.dataset.lang === 'zh';
         button.dataset.label = label;
-        button.textContent = ok ? 'Copied' : 'Blocked';
+        button.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '复制失败' : 'Blocked');
         button.classList.toggle('is-copied', ok);
         button.classList.toggle('is-blocked', !ok);
         clearTimeout(button._copyTimer);
@@ -532,7 +533,11 @@
           button.textContent = label;
           button.classList.remove('is-copied', 'is-blocked');
         }, ok ? 1200 : 1600);
-        toast(ok ? (button.dataset.copyMode === 'code' ? 'Code copied' : 'Tokens copied') : 'Copy blocked');
+        toast(ok
+          ? (button.dataset.copyMode === 'code'
+            ? (zh ? '代码已复制' : 'Code copied')
+            : (zh ? 'Token 已复制' : 'Tokens copied'))
+          : (zh ? '复制失败' : 'Copy blocked'));
       });
     });
   }
