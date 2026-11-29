@@ -1,0 +1,300 @@
+/* tokens-ui.css — App UI 设计系统（2026-11-28）
+   只作用于「画面以外的外壳」：storybook-ui.html / house-ui.html 在 tokens.css 之后加载本文件。
+   v1 存档与房间插画不读这里：插画色板是 house-ui.html 内的 ART 冻结表。
+
+   范围与口径来自 docs/briefs/BRIEF-d-doc-ui-system.md + docs/proposals/PROPOSAL-doc-ui.md。
+   21 个语义色键封顶（19 旧键 − hover + brand-mark / brand-deep / feedback-info）。
+*/
+
+/* ---------- Type · L0 Primitive ---------- */
+@font-face{font-family:'Doto';src:url('fonts/doto-latin-var.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'DM Mono';src:url('fonts/dm-mono-latin-400.woff2?v=20261128') format('woff2');font-weight:400;font-display:block}
+
+/* ---------- Color · L1 Primitive（8 族 / 49 阶） ----------
+   只在这里写 UI 原始色。房间插画色在 assets 卡冻结，不参与这一层。
+   语义层只从这些阶里挑，不写 hex。 */
+html{
+  /* neutral · 13：昼面、夜面、边、次级文字 */
+  --color-neutral-0:#F7F4FA;
+  --color-neutral-50:#ECE7F3;
+  --color-neutral-100:#DED8E8;
+  --color-neutral-200:#C9C1D6;
+  --color-neutral-300:#AAA1BC;
+  --color-neutral-400:#8D83A1;
+  --color-neutral-500:#706583;
+  --color-neutral-600:#574D68;
+  --color-neutral-700:#423A52;
+  --color-neutral-800:#2E2840;
+  --color-neutral-900:#211B30;
+  --color-neutral-950:#181222;
+  --color-neutral-975:#0F0B16;
+
+  /* violet · 9：brand / action / focus */
+  --color-violet-100:#ECE6FF;
+  --color-violet-200:#D5CAFF;
+  --color-violet-300:#BCA8FF;
+  --color-violet-400:#9B82FF;
+  --color-violet-500:#8266EF;
+  --color-violet-600:#684CD0;
+  --color-violet-700:#5036A9;
+  --color-violet-800:#3C2782;
+  --color-violet-900:#2A1A5C;
+
+  /* ink · 3：硬件黑、反相字 */
+  --color-ink-800:#1D1926;
+  --color-ink-900:#0E0B14;
+  --color-ink-950:#08070D;
+
+  /* sand · 4：主文字、奶油岛 */
+  --color-sand-50:#FBF8EF;
+  --color-sand-100:#F7F1E4;
+  --color-sand-200:#F1EBDD;
+  --color-sand-300:#D8CEBC;
+
+  /* feedback · 4 族 × 5 阶 */
+  --color-green-100:#CBE9D6;
+  --color-green-300:#8DC7A2;
+  --color-green-400:#68AE80;
+  --color-green-600:#3F7A56;
+  --color-green-700:#2A5C41;
+
+  --color-amber-100:#F8E3AE;
+  --color-amber-300:#DBB86C;
+  --color-amber-500:#B68A45;
+  --color-amber-600:#8A6227;
+  --color-amber-700:#654513;
+
+  --color-rose-100:#F4C5CB;
+  --color-rose-300:#DB929B;
+  --color-rose-400:#C8737E;
+  --color-rose-600:#9C4D58;
+  --color-rose-700:#73323B;
+
+  --color-blue-100:#C2E0F2;
+  --color-blue-300:#83BBD5;
+  --color-blue-400:#5FA3C0;
+  --color-blue-600:#33728D;
+  --color-blue-700:#1E526A;
+}
+
+:root{
+  --focus-color: var(--color-action-primary);
+
+  /* L1 字族：只在这里写字体名；L2 只做语义指向 */
+  --font-primitive-display:'Doto','PingFang SC','Noto Sans SC',system-ui,sans-serif;
+  --font-primitive-text:'DM Mono','PingFang SC','Noto Sans SC',system-ui,sans-serif;
+  --font-primitive-mono:'DM Mono','PingFang SC','Noto Sans SC',system-ui,sans-serif;
+
+  /* L1 字号刻度：只有这七档，16 档已取消 */
+  --type-size-12: 12px;
+  --type-size-14: 14px;
+  --type-size-18: 18px;
+  --type-size-20: 20px;
+  --type-size-30: 30px;
+  --type-size-40: 40px;
+  --type-size-60: 60px;
+
+  /* L1 行高：正文 20、微字 16、双行图注 18 */
+  --type-leading-16: 16px;
+  --type-leading-18: 18px;
+  --type-leading-20: 20px;
+
+  /* L1 字重：正文 400、标题 700、hero 800 */
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --weight-display: 800;
+
+  /* L1 Motion：时间只有四档，曲线只有三条；页面动效只从 L2 取 */
+  --duration-120: 120ms;
+  --duration-200: 200ms;
+  --duration-320: 320ms;
+  --duration-420: 420ms;
+  --easing-linear: linear;
+  --easing-frame: steps(16,end);
+
+  /* L2 Motion：语义槽位；UI 全部线性，步进只留给插画逐帧 */
+  --motion-feedback: var(--duration-120) var(--easing-linear);
+  --motion-state: var(--duration-200) var(--easing-linear);
+  --motion-enter: var(--duration-320) var(--easing-linear);
+  --motion-slide: var(--duration-200) var(--easing-linear);
+  --motion-page: var(--duration-420) var(--easing-linear);
+  --motion-frame: var(--duration-320) var(--easing-frame);
+
+  /* ---------- Type · L2 Semantic ---------- */
+  --font-display:var(--font-primitive-display);  /* Doto 只带拉丁；中文标题落系统字，禁止再回像素字 */
+  --font-text:var(--font-primitive-text);        /* 正文层=DM Mono 14/20；中文落系统 */
+  --font-mono:var(--font-primitive-mono);
+  --font-pixel:var(--font-mono);                 /* v1 别名单向映射；Fusion Pixel / FPF10 不再出现 */
+
+  --type-display-xl:var(--type-size-60);
+  --type-display-l:var(--type-size-40);
+  --type-display-m:var(--type-size-30);
+  --type-display:var(--type-size-40);
+  --type-title:var(--type-size-30);
+  --type-heading:var(--type-size-20);
+  --type-heading-s:var(--type-size-18);
+  --type-ui:var(--type-size-14);
+  --type-body-size:var(--type-size-14);
+  --type-body-leading:var(--type-leading-20);
+  --type-body-weight:var(--weight-regular);
+  --type-micro:var(--type-size-12);
+  --leading-micro:var(--type-leading-16);
+  --leading-caption:var(--type-leading-18);
+  --type-mono-size:var(--type-size-12);
+  --type-mono-leading:var(--type-leading-16);
+
+  /* 兼容别名：components.css 仍按 v1 的 --type-pixel-* 读字号，
+     单向映射到上面的刻度，不另立第二套字号。 */
+  --type-pixel-xs:var(--type-micro);
+  --type-pixel-sm:var(--type-micro);
+  --type-pixel-md:var(--type-display-m);
+  --type-pixel-lg:var(--type-display-l);
+  --type-hint-size:var(--type-micro);
+  --type-hint-weight:var(--weight-regular);
+
+  /* ---------- Color · L2 Semantic · Night（默认） ---------- */
+  --color-surface-default:var(--color-neutral-950);
+  --color-surface-sunken:var(--color-neutral-975);
+  --color-surface-overlay:var(--color-neutral-900);
+  --color-surface-inverse:var(--color-sand-100);
+
+  --color-text-primary:var(--color-sand-200);
+  --color-text-secondary:var(--color-neutral-300);
+  --color-text-disabled:var(--color-neutral-500);
+  --color-text-on-action:var(--color-ink-900);
+  --color-text-on-inverse:var(--color-ink-950);
+
+  --color-border-subtle:var(--color-neutral-500);
+
+  /* ── 线 · 单一阶梯（2026-11-29 合并 edge / line 两套） ─────────────
+     一条线只由两个变量决定：颜色档 --line-1…5 / --line-accent，厚度 --line-w1/w2/w4。
+     所有颜色档都从 border-subtle 派生，Night/Day 只换 border-subtle，整套自动跟随；
+     这里定义一次，昼块不再重复（惰性 var 替换）。 */
+  --line-1: color-mix(in srgb, var(--color-border-subtle) 28%, transparent); /* 分隔 / 内线，不围合 */
+  --line-2: color-mix(in srgb, var(--color-border-subtle) 62%, transparent); /* 弱框：tab 轨、次要容器 */
+  --line-3: color-mix(in srgb, var(--color-border-subtle) 90%, var(--color-action-primary) 10%); /* 标准框：卡、列表、输入 */
+  --line-4: color-mix(in srgb, var(--line-3) 78%, var(--color-text-secondary) 22%); /* 强调：选中、嵌套 */
+  --line-5: color-mix(in srgb, var(--color-violet-900) 78%, var(--color-ink-950) 22%); /* 座圈：填色面上的环 */
+  --line-accent: var(--color-action-primary); /* 选中指示，只作 2px 底/侧条 */
+  --line-w1: var(--size-hairline);
+  --line-w2: calc(var(--size-hairline) * 2);
+  --line-w4: calc(var(--size-hairline) * 4);
+
+  /* ── 光 · 材质（不是线） ─────────────────────────────────────
+     面上的受光与暗边。只有 alpha 白/黑，Night/Day 换值，组件不自己写颜色。 */
+  --rim-light:rgb(255 255 255 / 0.30);
+  --rim-shade:rgb(0 0 0 / 0.40);
+  --bevel-light:rgb(255 255 255 / 0.16);
+  --bevel-shade:rgb(0 0 0 / 0.24);
+  --sheen:rgb(255 255 255 / 0.08);
+  --sheen-soft:rgb(255 255 255 / 0.06);
+  --sheen-strong:rgb(255 255 255 / 0.10);
+
+  --color-brand-mark:var(--color-violet-400);
+  --color-brand-deep:var(--color-violet-900);
+
+  --color-action-primary:var(--color-violet-400);
+  --color-action-primary-pressed:var(--color-violet-500);
+  --color-action-secondary:var(--color-violet-700);
+
+  --color-feedback-success:var(--color-green-400);
+  --color-feedback-warning:var(--color-amber-300);
+  --color-feedback-danger:var(--color-rose-400);
+  --color-feedback-info:var(--color-blue-400);
+
+  --color-chrome-status:var(--color-sand-200);
+  --color-chrome-island:var(--color-ink-900);
+  --color-chrome-surround:var(--color-ink-950);
+
+  /* 像素头像四色：与角色 sprite 的 k/P/W/p 同值，供 .me__avatar 引用 */
+  --sprite-avatar-ink:#1B2B58;
+  --sprite-avatar-blush:#C67BB7;
+  --sprite-avatar-wash:#DBE5F8;
+  --sprite-avatar-deep:#825087;
+}
+
+/* ---------- Color · L2 Semantic · Day ---------- */
+:root[data-mode='day']{
+  --color-surface-default:var(--color-neutral-50);
+  --color-surface-sunken:var(--color-neutral-200);
+  --color-surface-overlay:var(--color-neutral-0);
+  --color-surface-inverse:var(--color-sand-100);
+
+  --sprite-avatar-ink:#2A3A66;
+  --sprite-avatar-blush:#D695C4;
+  --sprite-avatar-wash:#EEF2FC;
+  --sprite-avatar-deep:#96609C;
+
+  --color-text-primary:var(--color-ink-800);
+  --color-text-secondary:var(--color-neutral-800);
+  --color-text-disabled:var(--color-neutral-500);
+  --color-text-on-action:var(--color-sand-50);
+  --color-text-on-inverse:var(--color-ink-950);
+
+  --color-border-subtle:var(--color-neutral-400);
+  /* 线阶梯（--line-1…5 / --line-w*）不在此重定义：全部由昼版 --color-border-subtle 派生。 */
+  /* 光 · 材质：昼面更亮，受光略强、暗边略弱。 */
+  --rim-light:rgb(255 255 255 / 0.35);
+  --rim-shade:rgb(0 0 0 / 0.26);
+  --bevel-light:rgb(255 255 255 / 0.18);
+  --bevel-shade:rgb(0 0 0 / 0.14);
+  --sheen:rgb(255 255 255 / 0.10);
+  --sheen-soft:rgb(255 255 255 / 0.08);
+  --sheen-strong:rgb(255 255 255 / 0.12);
+
+  --color-brand-mark:var(--color-violet-700);
+  --color-brand-deep:var(--color-violet-900);
+
+  --color-action-primary:var(--color-violet-700);
+  --color-action-primary-pressed:var(--color-violet-900);
+  --color-action-secondary:var(--color-violet-300);
+
+  --color-feedback-success:var(--color-green-700);
+  --color-feedback-warning:var(--color-amber-600);
+  --color-feedback-danger:var(--color-rose-600);
+  --color-feedback-info:var(--color-blue-700);
+
+  --color-chrome-status:var(--color-ink-800);
+  --color-chrome-island:var(--color-ink-900);
+  --color-chrome-surround:var(--color-neutral-100);
+}
+
+/* ---------- 大小写规则 ---------- */
+/* 层级大小写：最高层级（h1 / .type-display-xl）全大写；其余标题全小写。
+   源文件按自然写法写，转换只发生在显示层。正文按 sentence case 书写，不挂 lowercase。 */
+.type-display-xl,.hero-title,h1{text-transform:uppercase}
+.type-title,h2,h3,h4{text-transform:lowercase}
+
+/* 例外：专有名词、token、hex、代码必须原样 */
+.mono,.token-name,.hex,code,pre,kbd,
+.type-label,.brand{text-transform:none}
+
+/* v2 casing 落地：导航、状态、样张说明、组标签一律小写；
+   pill / token / 代码保持原样，品牌与图标说明保持 Title Case。 */
+.topnav .nav-toggle,
+.hero-foot span,
+.kicker,
+.pillbar__label,
+.spec-chip,
+.spec-matrix-toggle,
+.spec-caption,
+.sample .tag,
+.label-rows .row strong,
+.label-rows .row p,
+.spec-select select,
+#button-states .states figcaption,
+#input-states .states figcaption,
+#selection .states figcaption,
+#slider-states figcaption,
+#container-states figcaption,
+#tab-states figcaption,
+#alpha-row figcaption b{text-transform:lowercase}
+
+/* 微标签保持可读的层级标记：全大写，不作为正文 */
+nav .nav-label,
+.hero .eyebrow{text-transform:uppercase;letter-spacing:.04em}
+
+/* Doto 直接落到数字/单位上会丢字形，显示层统一走 mono */
+.type-display,.type-title,.type-display-xl{font-family:var(--font-display);line-height:1;letter-spacing:.01em}
+
+/* 大标题只写英文：h1 的中文词条在页面词典里已删除，切 zh 时保持英文。 */
