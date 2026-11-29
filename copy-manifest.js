@@ -490,16 +490,19 @@
     const style = document.createElement('style');
     style.id = 'copy-ui-style';
     style.textContent = `
-.card-copy{display:flex;justify-content:flex-end;gap:4px;margin-top:auto;padding-top:4px;z-index:6}
-.card-copy button{height:24px;padding:0 8px;border:var(--line-w1) solid var(--line-2);background:var(--color-surface-sunken);color:var(--color-text-secondary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background-color var(--motion-feedback),color var(--motion-feedback),border-color var(--motion-feedback),translate var(--motion-feedback)}
+.card-copy{display:flex;justify-content:flex-end;gap:4px;margin-top:auto;padding-top:8px;z-index:6}
+.card-copy button{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;height:32px;padding:0 5px;border:var(--line-w1) solid var(--line-3);background:var(--color-surface-overlay);color:var(--color-text-primary);font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em;cursor:copy;white-space:nowrap;transition:background-color var(--motion-feedback),color var(--motion-feedback),border-color var(--motion-feedback),translate var(--motion-feedback)}
 .card-copy button:active{translate:0 1px}
 .card-copy button.is-copied{border-color:var(--color-action-primary);color:var(--color-action-primary)}
 .card-copy button.is-blocked{border-color:var(--color-feedback-danger,#c95b5b);color:var(--color-feedback-danger,#c95b5b)}
-.card-copy button:hover{background:var(--color-surface-overlay);color:var(--color-text-primary);border-color:var(--line-3)}
+.card-copy button:hover{border-color:var(--color-action-primary);color:var(--color-action-primary)}
 .card-copy button:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
+.card-copy__icon{display:block;flex:0 0 16px;width:16px;height:16px;color:var(--color-text-secondary)}
+.card-copy__icon svg{display:block;width:16px;height:16px}
+.card-copy button:hover .card-copy__icon,.card-copy button.is-copied .card-copy__icon{color:var(--color-action-primary)}
 #copy-toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,8px);padding:8px 12px;background:var(--color-surface-overlay);color:var(--color-text-primary);border:var(--line-w1) solid var(--line-3);font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;opacity:0;pointer-events:none;transition:opacity var(--motion-state),transform var(--motion-state)}
 #copy-toast.is-visible{opacity:1;transform:translate(-50%,0)}
-@media (max-width:719px){.card-copy{top:12px;right:12px}.card-copy button{height:22px;padding:0 6px}}
+@media (max-width:719px){.card-copy{top:12px;right:12px}.card-copy button{height:28px;padding:0 6px}}
 `;
     document.head.appendChild(style);
 
@@ -508,8 +511,9 @@
       const entry = byCard.get(card.id);
       const bar = document.createElement('div');
       bar.className = 'card-copy';
-      bar.innerHTML = '<button type="button" data-copy-mode="tokens" aria-label="Copy ' + card.id + ' tokens">Tokens</button>' +
-        (entry ? '<button type="button" data-copy-mode="code" aria-label="Copy ' + card.id + ' code">Code</button>' : '');
+      const copyIcon = typeof window.mhIcon === 'function' ? window.mhIcon('copy') : '';
+      const copyButton = (mode,label) => '<button type="button" data-copy-mode="' + mode + '" aria-label="Copy ' + card.id + ' ' + mode + '" title="Copy ' + label.toLowerCase() + ' for ' + card.id + '"><span class="card-copy__icon" aria-hidden="true">' + copyIcon + '</span><span class="card-copy__label">' + label + '</span></button>';
+      bar.innerHTML = copyButton('tokens','Tokens') + (entry ? copyButton('code','Code') : '');
       card.appendChild(bar);
       bar.addEventListener('click', async (event) => {
         const button = event.target.closest('button[data-copy-mode]');
@@ -522,15 +526,19 @@
           : buildTokenPayload(card, target);
         if (!text) { toast('Copy unavailable'); return; }
         const ok = await writeClipboard(text);
-        const label = button.dataset.label || button.textContent;
+        const label = button.dataset.label || button.querySelector('.card-copy__label').textContent;
+        const labelEl = button.querySelector('.card-copy__label');
+        const iconEl = button.querySelector('.card-copy__icon');
         const zh = document.documentElement.dataset.lang === 'zh';
         button.dataset.label = label;
-        button.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '复制失败' : 'Blocked');
+        labelEl.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '复制失败' : 'Blocked');
+        if (iconEl) iconEl.innerHTML = window.mhIcon ? window.mhIcon(ok ? 'check' : 'close') : '';
         button.classList.toggle('is-copied', ok);
         button.classList.toggle('is-blocked', !ok);
         clearTimeout(button._copyTimer);
         button._copyTimer = setTimeout(() => {
-          button.textContent = label;
+          labelEl.textContent = label;
+          if (iconEl) iconEl.innerHTML = window.mhIcon ? window.mhIcon('copy') : '';
           button.classList.remove('is-copied', 'is-blocked');
         }, ok ? 1200 : 1600);
         toast(ok

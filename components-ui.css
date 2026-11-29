@@ -293,3 +293,30 @@ em{font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;fon
 .meter{display:flex;gap:2px;height:8px}
 .meter__cell{flex:1 1 0;background:var(--color-surface-sunken)}
 .meter__cell[data-on="1"]{background:var(--color-action-primary)}
+
+/* Badge · 角标/状态标签。24 高、单档、2 级台阶切角与全站同一套（--cut-corner）。
+   轮廓沿用「本色铺轮廓色 + ::before 内缩面」：inset 阴影在台阶处会被切断，
+   只有两层裁剪才能让 1px 线沿着台阶走完。 */
+.badge{
+  position:relative;display:inline-flex;align-items:center;gap:calc(var(--space-1) * 3);
+  height:var(--space-24);padding:0 calc(var(--space-1) * 3);box-sizing:border-box;
+  font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:0;
+  color:var(--color-text-secondary);white-space:nowrap;
+  background:var(--line-2);clip-path:var(--cut-corner-sm);isolation:isolate;
+}
+/* 面压在轮廓上、文字压在上面：面用 -1，正文字是行内匿名盒，用 0/auto 会被 z-index:0 的面盖住（已在故事书复现过半截空白）。 */
+.badge::before{
+  content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--cut-corner-sm-inset);
+  background:linear-gradient(180deg,var(--sheen-soft) 0%,transparent 46%),var(--color-surface-overlay);
+}
+.badge > *{position:relative;z-index:1}
+/* 实心：主操作角标（new / 12）。填色面配座圈，和 Toggle 的开态同一档线色。 */
+.badge--solid{background:var(--line-5);color:var(--color-text-on-action)}
+.badge--solid::before{background:linear-gradient(180deg,var(--sheen-strong) 0%,transparent 55%),var(--color-action-primary)}
+/* 状态：轮廓与字同取 feedback 色，面保持 overlay，12px 字实测对比 4.91–8.77 */
+.badge[data-status="success"]{background:var(--color-feedback-success);color:var(--color-feedback-success)}
+.badge[data-status="warning"]{background:var(--color-feedback-warning);color:var(--color-feedback-warning)}
+.badge[data-status="danger"]{background:var(--color-feedback-danger);color:var(--color-feedback-danger)}
+.badge[data-status="info"]{background:var(--color-feedback-info);color:var(--color-feedback-info)}
+/* 状态方块：8×8 像素块，不是圆点。 */
+.badge__dot{width:var(--space-8);height:var(--space-8);flex:0 0 auto;background:currentColor}

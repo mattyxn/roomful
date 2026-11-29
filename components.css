@@ -213,6 +213,22 @@
 }
 .btn--secondary[aria-pressed="true"]{--b-drop:calc(var(--line-w2) * 1.5)}
 
+/* Icon-only button: same faces as its level, square, glyph on the 16/20/24
+   ladder. It is a .btn with no label, not a second component. */
+.btn--icon{width:var(--tool-size);height:var(--tool-size);padding:0;justify-content:center;gap:0}
+.btn--icon.btn--sm{width:var(--size-button-sm);height:var(--size-button-sm)}
+.btn--icon.btn--lg{width:var(--size-button-lg);height:var(--size-button-lg)}
+.btn--icon .glyph{width:20px;height:20px}
+.btn--icon.btn--sm .glyph{width:var(--size-icon-sm);height:var(--size-icon-sm)}
+.btn--icon.btn--lg .glyph{width:24px;height:24px}
+.btn--icon .glyph svg{width:100%;height:100%}
+/* Selected keeps its own level: primary stays violet, secondary darkens to
+   action-secondary. The face is the signal, so no second ring on top. */
+.btn--icon.btn--secondary[aria-pressed="true"]{color:var(--color-text-primary)}
+.btn--icon.btn--secondary[aria-pressed="true"]::before{--btn-face:var(--color-action-secondary)}
+.btn--icon .loader i{background:currentColor}
+.btn--icon .loader{position:relative}
+
 /* Button sizes. A smaller visual height keeps a 48 hit area. */
 .btn--sm,
 .demo-tool.btn--sm{
@@ -370,7 +386,7 @@
   box-shadow:inset 0 calc(var(--space-edge) * -1) 0 color-mix(in srgb, var(--color-chrome-island) 70%, var(--color-border-subtle));
 }
 .loader{display:inline-flex;align-items:center;gap:var(--space-1)}
-.loader i{display:block;width:calc(var(--unit) * 1px * 2);height:calc(var(--unit) * 1px * 2);background:var(--color-action-primary)}
+.loader i{display:block;width:4px;height:4px;background:var(--color-action-primary)}
 
 /* Input. 48 tall, Ink glass, a 2px Edge stroke, Silkscreen 16. */
 .field{
@@ -471,7 +487,6 @@
   clip-path:var(--cut-corner);
   box-shadow:inset 0 var(--line-w1) 0 var(--rim-light),inset 0 calc(var(--line-w2) * -1) 0 var(--rim-shade);
   transition:transform var(--motion-slide),background var(--motion-state),box-shadow var(--motion-state);
-  transition-timing-function:cubic-bezier(.2,0,0,1);
 }
 .toggle input:checked + .toggle__track{
   background:var(--line-5);
@@ -696,7 +711,7 @@ html[data-mode="day"] .menu__row .toggle input:checked + .toggle__track .toggle_
   background:linear-gradient(180deg,var(--sheen-strong) 0 55%,transparent 55% 100%),var(--color-sand-200);
 }
 .menu--sheet .menu__group{
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;justify-content:flex-start;
   height:calc(var(--space-8) * 4);
   color:var(--color-text-secondary);
   font-size:var(--type-ui);
@@ -932,4 +947,14 @@ html[data-mode="day"] .menu__row .toggle input:checked + .toggle__track .toggle_
 }
 :root[data-mode='day'] .alert-dialog__media{
   box-shadow:inset 0 calc(var(--space-edge) * -1) 0 color-mix(in srgb, var(--color-border-subtle) 62%, var(--color-surface-sunken));
+}
+
+/* Icon-only, refinements that must outrank the shared button rules.
+   Selected primary sinks one step of the same violet instead of drawing a
+   second ring; disabled stays a key: sunken plate plus a 1px contour. */
+.btn--icon.btn--primary[aria-pressed="true"]::before{--btn-face:var(--color-action-primary-pressed)}
+.btn--icon:disabled::before{
+  background:var(--color-surface-sunken);
+  box-shadow:inset 0 0 0 var(--line-w1) var(--line-1);
+  filter:none;
 }

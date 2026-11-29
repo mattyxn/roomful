@@ -1,7 +1,7 @@
 /* icons-ui.js — 自动生成，勿手改。运行 node tools/build-icons.mjs 重建。
    Source: pixelarticons (MIT, Gerrit Halfmann) — https://github.com/halfmage/pixelarticons
    Grid: 24 × 24, 2px blocks, one block = one screen pixel at 2×.
-   规则：一律 -sharp 方角变体；无 sharp 版的仅 plus / minus / close / flag / moon / sun / arrow-down / arrow-up / chevron-right / check / home / gallery-thumbnails / table / box / frame / book / image / package / archive / monitor / grid 退回 base 并在此登记。
+   规则：一律 -sharp 方角变体；无 sharp 版的仅 plus / minus / close / flag / moon / sun / arrow-down / arrow-up / chevron-right / check / home / gallery-thumbnails / table / box / frame / book / image / package / archive / monitor / grid / copy 退回 base 并在此登记。
    禁止自绘、禁止混入其他图标集、找不到就不加那颗钮。 */
 const UI_ICON_PATHS = {
   "sofa-sharp": [
@@ -85,6 +85,9 @@ const UI_ICON_PATHS = {
   ],
   "grid": [
     "M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z"
+  ],
+  "copy": [
+    "M8 6h12v2H8zM4 2h12v2H4zm2 6h2v12H6zM2 4h2v12H2zm6 16h12v2H8zM20 8h2v12h-2zm-4-4h2v2h-2zM4 16h2v2H4z"
   ]
 };
 const UI_ICON_REGISTRY = {
@@ -189,6 +192,10 @@ const UI_ICON_REGISTRY = {
     "fallback": true
   },
   "grid": {
+    "variant": "base",
+    "fallback": true
+  },
+  "copy": {
     "variant": "base",
     "fallback": true
   }

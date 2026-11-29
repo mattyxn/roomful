@@ -122,7 +122,7 @@ html{scroll-padding-top:0}
 .app-drawer iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:var(--color-chrome-surround)}
 html.app-drawer-open{overflow:hidden}
 @media (max-width:560px){.app-drawer__panel{width:100vw;border-left:0}.app-drawer__bar{padding-left:var(--space-8)}}
-.app-drawer.is-open .app-drawer__bar{animation:drawerBarIn var(--motion-feedback) both .08s}
+.app-drawer.is-open .app-drawer__bar{animation:drawerBarIn var(--motion-feedback) both var(--duration-120)}
 @keyframes drawerBarIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.app-drawer__scrim,.app-drawer__panel,.app-drawer.is-open .app-drawer__panel{transition:none}.app-drawer.is-open .app-drawer__bar{animation:none}}
 .topnav .lang-pillbar::after{background:var(--color-chrome-island)}
@@ -223,18 +223,6 @@ section .lead{margin-top:10px;color:var(--color-text-secondary);font-size:var(--
 .ramp-family[aria-current="true"]:focus-visible i{outline:var(--focus-width) solid var(--focus-color);outline-offset:5px}
 .palette-inspector{position:sticky;top:88px;display:grid;gap:var(--space-8);min-width:0;padding:0;background:transparent;border:0}
 .palette-ramp{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;border:0;background:transparent}
-.palette-ramp-head{display:flex;align-items:baseline;gap:8px;min-width:0}
-.palette-ramp-head b{flex:0 0 auto;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
-.palette-ramp-head span{flex:0 0 auto;margin-left:auto;font-family:var(--font-mono);font-size:var(--type-micro);line-height:16px;color:var(--color-text-secondary);font-synthesis:none;-webkit-font-smoothing:none}
-.palette-ramp-track{display:grid;grid-template-columns:repeat(var(--ramp-cols,7),minmax(0,1fr));gap:4px;align-items:start;flex:0 0 auto;min-height:0;margin-top:0}
-.palette-ramp-step{display:flex;flex-direction:column;justify-content:flex-start;gap:3px;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default}
-.palette-ramp-step[data-interactive="true"]{cursor:copy}
-.palette-ramp-step[data-interactive="true"]:hover i,.palette-ramp-step[data-interactive="true"]:focus-visible i{translate:0 -2px;box-shadow:2px 2px 0 var(--color-border-subtle)}
-.palette-ramp-step[data-interactive="true"]:focus-visible i{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
-.palette-ramp-step i{display:block;width:100%;height:calc(var(--space-8) * 5);flex:0 0 auto;min-height:0;box-sizing:border-box}
-.palette-ramp-step b{display:block;font-family:var(--font-mono);font-size:var(--type-micro);font-weight:400;line-height:16px;color:var(--color-text-secondary);text-align:center;font-synthesis:none;-webkit-font-smoothing:none}
-.palette-ramp-step[data-current="true"] i{outline:2px solid var(--color-action-primary);outline-offset:2px}
-.palette-ramp-step[data-current="true"] b{color:var(--color-action-primary)}
 .palette-token{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.35;color:var(--color-text-primary);word-break:break-all}
 .palette-hex{margin:0;font-family:var(--font-mono);font-size:var(--type-ui);line-height:1.4;color:var(--color-text-primary)}
 .palette-use{margin:0;font-family:var(--font-mono);font-size:var(--type-micro);line-height:1.6;color:var(--color-text-secondary)}
@@ -570,7 +558,7 @@ canvas.card-art{border:0}
 .hero-object[data-piece="character"] canvas,.hero-object[data-piece="cat"] canvas,.hero-object[data-piece="crt"] canvas{filter:drop-shadow(0 6px 0 rgba(5,4,12,.55))}
 .hero-object[data-piece="crt"] canvas{filter:drop-shadow(0 10px 16px rgba(5,4,12,.34)) drop-shadow(0 0 14px rgba(240,191,94,.10));animation:crtFlicker 5.2s linear infinite}
 @keyframes crtFlicker{0%,92%,100%{opacity:1}94%{opacity:.82}96%{opacity:1}}
-.hero-cloud{position:absolute;inset:0;z-index:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;animation:cloudIn .32s linear both,heroCloudDrift 8s linear infinite alternate;transition:opacity 2.4s linear}
+.hero-cloud{position:absolute;inset:0;z-index:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;animation:cloudIn var(--motion-enter) both,heroCloudDrift 8s linear infinite alternate;transition:opacity 2.4s linear}
 .hero-cloud--b{opacity:0}
 @keyframes cloudIn{from{opacity:0}to{opacity:1}}
 @keyframes heroCloudDrift{from{translate:0 0}to{translate:0 -8px}}
@@ -998,9 +986,9 @@ body.preview-open{overflow:hidden}
   <div class="topnav__bar">
     <a class="brand type-label" href="#top"><img class="brand__mark" src="assets/logo/roomful-mark-48.png" width="24" height="24" alt=""><span class="brand-full">Memory House</span><span class="brand-short">MH</span></a>
     <div class="topnav__chapters" aria-label="Chapters">
-      <button type="button" class="type-label nav-toggle" data-chapter="foundations" aria-current="page"><span class="no">01</span><span>Ground</span><em>9</em></button>
+      <button type="button" class="type-label nav-toggle" data-chapter="foundations" aria-current="page"><span class="no">01</span><span>Ground</span><em>10</em></button>
       <button type="button" class="type-label nav-toggle" data-chapter="atoms"><span class="no">02</span><span>Parts</span><em>11</em></button>
-      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">03</span><span class="nav-word"><span class="nav-full">Assembly</span><span class="nav-short">Asm</span></span><em>9</em></button>
+      <button type="button" class="type-label nav-toggle" data-chapter="components"><span class="no">03</span><span class="nav-word"><span class="nav-full">Assembly</span><span class="nav-short">Asm</span></span><em>11</em></button>
     </div>
     <div class="topnav__tools">
       <span class="nav-version" title="Version 1.0 · Updated 2026-11-29" aria-label="Version 1.0, updated 2026-11-29"><span class="nav-version__no">v1.0</span><span class="nav-version__sep" aria-hidden="true">·</span><span class="nav-version__date">2026-11-29</span></span>
@@ -1078,7 +1066,7 @@ body.preview-open{overflow:hidden}
   <main>
     <section id="foundations" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">01</span><h2 class="type-display">Ground</h2><span class="count">9 sections</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">01</span><h2 class="type-display">Ground</h2><span class="count">10 entries</span></div>
       </div>
       <p class="lead">49 steps, 21 roles, 6 groups. The base layer of the room.</p>
       <p class="lead lead--zh">49 个色阶、21 个语义角色、6 组。这间房的底。</p>
@@ -1086,7 +1074,7 @@ body.preview-open{overflow:hidden}
       <div class="bento">
         <article class="card span-12" id="palette" data-layer="49 steps">
           <div class="card-eyebrow"><p class="meta-label">L1 · Color</p><span class="card-layer">49 steps</span></div>
-          <h3 class="type-title">Primitives</h3>
+          <h3 class="type-title">Color ramp</h3>
           <div class="palette-tabs" id="palette-tabs" role="group" aria-label="Color families"></div>
           <div class="palette-shell">
             <div class="palette-board">
@@ -1117,7 +1105,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="roles" data-layer="21 roles">
           <div class="card-eyebrow"><p class="meta-label">L2 · Semantic</p><span class="card-layer">21 roles</span></div>
-          <h3 class="type-title">Roles</h3>
+          <h3 class="type-title">Semantic roles</h3>
           <div class="role-groups" id="role-rows"></div>
           <aside class="palette-inspector role-inspector" id="role-inspector" aria-label="Role inspector" aria-live="polite">
             <div class="palette-ramp" id="role-preview"></div>
@@ -1134,7 +1122,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="type" data-layer="8 roles">
           <div class="card-eyebrow"><p class="meta-label">L1 · Typeface / Scale</p><span class="card-layer">8 roles</span></div>
-          <h3 class="type-title">Type</h3>
+          <h3 class="type-title">Type scale</h3>
           <p class="say"><b>Use</b><span class="say-text">Titles, controls, meta, body.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">标题、控件、提示、正文。</span></p>
           <p class="lead">Doto 20+ / DM Mono 14 / sheet rows 14 / system CJK.</p>
@@ -1169,7 +1157,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-6" id="case">
           <p class="meta-label">L1 · Case</p>
-          <h3 class="type-title">Case</h3>
+          <h3 class="type-title">Letter case</h3>
           <p class="say"><b>Use</b><span class="say-text">Page title upper, every title under it lower.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">页面标题全大写，其下所有标题全小写。</span></p>
           <p class="lead">Case lives in the display layer only. Body stays sentence case; mono, hex and brand stay as typed. Sizes scaled to fit.</p>
@@ -1183,7 +1171,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-6" id="space" data-layer="22 rows">
           <div class="card-eyebrow"><p class="meta-label">L1 · Space</p><span class="card-layer">22 rows</span></div>
-          <h3 class="type-title">Space</h3>
+          <h3 class="type-title">Space scale</h3>
           <p class="say"><b>Use</b><span class="say-text">Padding, gap, row height.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">内外边距、间距、行高。</span></p>
           <p class="lead">22 steps / base 8 / 1 logical px = 2 screen px.</p>
@@ -1193,7 +1181,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="line">
           <p class="meta-label">L1 · Line</p>
-          <h3 class="type-title">Line</h3>
+          <h3 class="type-title">Line weights</h3>
           <p class="say"><b>Use</b><span class="say-text">Dividers inside a plate, and every contour you draw: one ladder — five colour steps × three widths.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">板内分隔，以及所有要画的轮廓：只有一套梯度——五个颜色档 × 三档粗细。</span></p>
           <p class="lead">Edge 1px closes / rule 1px does not / sep line-2 / rule line-3 / 8 above and below. Ladder: 28% · 62% · 3.59:1 · emphasis · seat; widths 1 / 2 / 4px.</p>
@@ -1236,7 +1224,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-6" id="corner">
           <p class="meta-label">L1 · Corner</p>
-          <h3 class="type-title">Corner</h3>
+          <h3 class="type-title">Corner steps</h3>
           <p class="say"><b>Use</b><span class="say-text">Every corner is a step, not a radius. One step of 2px for marks up to 24 high, two steps for controls 32 to 56.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">所有转角都是台阶，不是半径。≤24 的小标记走一步，32–56 的控件走两步。</span></p>
           <p class="lead">Step 2px. Marks 16–24 → one step (--cut-corner-sm). Controls 32–56 → two steps (--cut-corner). Hairlines and 8px blocks → none. A 1px contour on a stepped box must be drawn as an inset face, never as inset shadow.</p>
@@ -1259,7 +1247,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="light" data-layer="7 roles">
           <div class="card-eyebrow"><p class="meta-label">L1 · Light</p><span class="card-layer">7 roles</span></div>
-          <h3 class="type-title">Light</h3>
+          <h3 class="type-title">Light roles</h3>
           <p class="say"><b>Use</b><span class="say-text">Light the face, not the boundary: rim inside a well, bevel on a face, sheen on a top edge.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">照面，不画边：rim 在凹槽内，bevel 在面上，sheen 在顶沿。</span></p>
           <p class="lead">7 alpha roles; white / black only. Night and Day swap values in tokens; a component never picks its own white or black.</p>
@@ -1291,7 +1279,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="motion" data-layer="4 tiers">
           <div class="card-eyebrow"><p class="meta-label">L1 · Motion</p><span class="card-layer">4 tiers</span></div>
-          <h3 class="type-title">Motion</h3>
+          <h3 class="type-title">Motion tokens</h3>
           <p class="say"><b>Use</b><span class="say-text">Press, selection, entrance.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">按压、选中、入场。</span></p>
           <p class="lead">120 / 200 / 320 / 420ms; linear.</p>
@@ -1338,7 +1326,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="alpha" data-layer="5 layers">
           <div class="card-eyebrow"><p class="meta-label">L2 · Opacity</p><span class="card-layer">5 layers</span></div>
-          <h3 class="type-title">Opacity</h3>
+          <h3 class="type-title">Opacity levels</h3>
           <p class="say"><b>Use</b><span class="say-text">Scrim, glass, panel.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">遮罩、玻璃、面板。</span></p>
           <p class="lead">5 layers / wall only.</p>
@@ -1348,7 +1336,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-12" id="material" data-layer="4 surfaces">
           <div class="card-eyebrow"><p class="meta-label">L1 · Material</p><span class="card-layer">4 surfaces · 1 glass</span></div>
-          <h3 class="type-title">Material</h3>
+          <h3 class="type-title">Material surfaces</h3>
           <p class="say"><b>Use</b><span class="say-text">Four surfaces for plates; glass only for chrome that floats over the room.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">板件只用四档 surface；玻璃只给浮在房间上的 chrome。</span></p>
           <p class="lead">surround / default / overlay / sunken; glass = alpha + blur + 2px tex. When blur is unsupported, fall back to an opaque overlay with a 2px line-2 edge.</p>
@@ -1378,7 +1366,7 @@ body.preview-open{overflow:hidden}
     </section>
     <section id="atoms" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Parts</h2><span class="count">11 sections</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">02</span><h2 class="type-display">Parts</h2><span class="count">11 entries</span></div>
       </div>
       <p class="lead">Eight atoms, one job each. Line and the two menu molecules join them here.</p>
       <p class="lead lead--zh">八个原子，一个部件一个意思；线与两组菜单分子也归在这里。</p>
@@ -1386,7 +1374,7 @@ body.preview-open{overflow:hidden}
       <div class="bento">
         <article class="card span-4" id="icons">
           <p class="meta-label">Atom · Icon</p>
-          <h3 class="type-title">Icon</h3>
+          <h3 class="type-title">Icon set</h3>
           <div class="atom-visual" data-atom="icons" aria-hidden="true"></div>
           <p class="say"><b>Use</b><span class="say-text">Tab bar, tool rows and inline labels — one set, 24 or 16.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">底栏、工具行、行内标签——一套图标，只有 24 和 16。</span></p>
@@ -1487,7 +1475,7 @@ body.preview-open{overflow:hidden}
     </section>
     <section id="components" class="chapter">
       <div class="chapter-head">
-        <div class="chapter-title-row"><span class="chapter-no">03</span><h2 class="type-display">Assembly</h2><span class="count">9 sections</span></div>
+        <div class="chapter-title-row"><span class="chapter-no">03</span><h2 class="type-display">Assembly</h2><span class="count">11 entries</span></div>
       </div>
       <p class="lead">Only parts, never a redraw. Sheet, notice and dialog share one box.</p>
       <p class="lead lead--zh">只用零件，不重画。sheet、notice、弹窗共用一个盒子。</p>
@@ -1563,8 +1551,8 @@ body.preview-open{overflow:hidden}
           </details>
         </article>
         <article class="card span-6" id="tab2">
-          <p class="meta-label">Component · Tab · tier 2</p>
-          <h3 class="type-title">Tab · tier 2</h3>
+          <p class="meta-label">Component · Tab tier 2</p>
+          <h3 class="type-title">Tab tier 2</h3>
           <p class="say"><b>Use</b><span class="say-text">In-card switch: Specimen / Spec / States, and any view switch inside a plate. Text only, one baseline.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">卡片内切换：Specimen / Spec / States，以及 plate 里的视图切换。纯文字，一条基线。</span></p>
           <p class="lead">32 high, item pad 12, indicator 2px inset 12, baseline 1px line-1, text 12. Items keep their text width and never shrink; overflow scrolls sideways with no visible bar.</p>
@@ -1640,7 +1628,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-6" id="menu-dropdown">
           <p class="meta-label">Molecule · Menu</p>
-          <h3 class="type-title">Menu / Dropdown</h3>
+          <h3 class="type-title">Menu dropdown</h3>
           <p class="say"><b>Use</b><span class="say-text">Desktop only: preview and long lists.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">只在桌面：预览与长列表。</span></p>
           <p class="lead">224 × 40 rows</p>
@@ -1650,7 +1638,7 @@ body.preview-open{overflow:hidden}
         </article>
         <article class="card span-6" id="menu-context">
           <p class="meta-label">Molecule · Menu</p>
-          <h3 class="type-title">Menu / Long-press</h3>
+          <h3 class="type-title">Menu long-press</h3>
           <p class="say"><b>Use</b><span class="say-text">Long-press on an object already in the room.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">长按房间里已有的某个物件。</span></p>
           <p class="lead">240 × 48 rows · 12×9 tip</p>
@@ -2755,6 +2743,7 @@ function copySelected(){
   if(!selectedToken)return;
   copyText(selectedToken);
 }
+
 function findRampToken(name){
   const target=token(name).toLowerCase();
   for(const [family,use,steps] of RAMPS){
@@ -3128,7 +3117,7 @@ function toolButton(icon,opt){
   const b=document.createElement('button');
   const size=opt.size||'md';
   b.type='button';
-  b.className=(opt.text?'btn':'demo-tool')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
+  b.className='btn'+(opt.text?'':' btn--icon')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
   b.dataset.size=size;
   const mark=opt.loading?'<span class="loader" aria-hidden="true"><i></i><i></i><i></i></span>':mhGlyph(icon);
   if(opt.text){
@@ -3625,7 +3614,7 @@ function refreshChapterNav(updateCounts=true){
     const em=button.querySelector('em');
     if(em)em.textContent=String(count);
     const headCount=section?.querySelector('.chapter-title-row .count');
-    if(headCount)headCount.textContent=`${count} sections`;
+    if(headCount)headCount.textContent=`${count} entries`;
   });
   spyNav();
 }
@@ -4059,21 +4048,26 @@ addEventListener('hashchange',restoreHash);
   let previewOpen=false;
   let previewReturnFocus=null;
 
-  /* 1. One row per card: Line and the menu pair read as Parts, not Ground/Assembly. */
+  /* 1. Chapters stay Ground / Parts / Assembly. Inside each chapter the
+     cards sort A–Z; Line and the two menus still belong to Parts. */
   const atomsBento=document.querySelector('#atoms .bento');
   ['line','menu-dropdown','menu-context'].forEach(id=>{
     const el=document.getElementById(id);
     if(el&&atomsBento) atomsBento.append(el);
   });
-  /* The chapter map must be rebuilt after the three cards move, or the
-     top nav and its counts point at the pre-move layout. */
+  const alphaTitle=card=>(card.querySelector('h3')?.textContent||card.id).trim();
+  const sortKey=title=>title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  document.querySelectorAll('main .chapter').forEach(section=>{
+    const bento=section.querySelector('.bento');
+    if(!bento)return;
+    const items=[...bento.querySelectorAll('.card')];
+    items.sort((a,b)=>sortKey(alphaTitle(a)).localeCompare(sortKey(alphaTitle(b)),'en'));
+    items.forEach(card=>bento.append(card));
+  });
+  /* The chapter map must be rebuilt after the moves/sort, or the top nav
+     and its counts point at the pre-sort layout. */
   window.refreshChapterNav?.();
 
-  const sections=[
-    {id:'foundations',no:'01',label:'Ground'},
-    {id:'atoms',no:'02',label:'Parts'},
-    {id:'components',no:'03',label:'Assembly'}
-  ];
   const cards=[...main.querySelectorAll('.bento > .card')];
 
   /* Number every card once, in its final DOM order. TOC and card titles
@@ -4089,16 +4083,19 @@ addEventListener('hashchange',restoreHash);
     h3.insertAdjacentHTML('afterbegin',`<span class="card-seq">${no}</span>`);
   });
 
-  /* 2. Contents: one honest index, built from the cards that are actually here. */
+  /* 2. Contents: chapter groups stay; each group is sorted A–Z. */
   if(toc){
-    let n=0;
+    const sections=[
+      {id:'foundations',no:'01',label:'Ground'},
+      {id:'atoms',no:'02',label:'Parts'},
+      {id:'components',no:'03',label:'Assembly'}
+    ];
     const groupHTML=sections.map(section=>{
       const sectionEl=document.getElementById(section.id);
       const items=sectionEl?[...sectionEl.querySelectorAll('.bento > .card')]:[];
       const links=items.map(card=>{
-        n+=1;
         const title=(card.dataset.title||card.querySelector('h3')?.textContent||card.id).trim();
-        const no=card.dataset.seq||String(n).padStart(2,'0');
+        const no=card.dataset.seq||'--';
         return `<button type="button" class="worktoc__item" data-target="${card.id}"><span class="idx">${no}</span><span>${title}</span></button>`;
       }).join('');
       return `<div class="worktoc__group"><div class="worktoc__group-head"><span class="toc-no">${section.no}</span><b>${section.label}</b><em>${items.length}</em></div>${links}</div>`;
@@ -4109,8 +4106,6 @@ addEventListener('hashchange',restoreHash);
         const target=document.getElementById(btn.dataset.target);
         if(!target)return;
         window.holdChapterNav?.();
-        /* Give the Preview the clicked card immediately; keep scroll-spy
-           from walking through intermediate cards while it settles. */
         holdSpy();
         setActive(target,true);
         const y=target.getBoundingClientRect().top+scrollY-80;
