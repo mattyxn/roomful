@@ -1581,6 +1581,7 @@ body.preview-open{overflow:hidden}
           <p class="say"><b>Use</b><span class="say-text">One tab system with three shapes: pill for app chrome, line for in-card switches, bar for the bottom dock.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">一套 tab，三种形态：pill 用于系统外壳，line 用于卡内切换，bar 用于底栏。</span></p>
           <p class="lead">Same roles and keyboard model. Variant is a story, not a second component.</p>
+          <p class="lead lead--zh">角色与键盘模型一致；变体是 story，不是第二个组件。</p>
           <p class="say say--hard"><b>Never</b><span class="say-text">A separate component for each tier, a track, or a fourth bar tab.</span></p>
           <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">按层级拆成多个组件、加轨道，或底栏第四个 tab。</span></p>
           <div class="tabs-variants">
@@ -1683,6 +1684,7 @@ body.preview-open{overflow:hidden}
           <p class="say"><b>Use</b><span class="say-text">One menu component: a dropdown trigger, or a pointer hold on the same anchor.</span></p>
           <p class="say say--zh"><b>用于</b><span class="say-text">同一个菜单组件：下拉触发，或在同一锚点上长按触发。</span></p>
           <p class="lead">Rows are menuitems. Open differs; selection, Escape and focus return do not.</p>
+          <p class="lead lead--zh">行都是 menuitem；打开的触发不同，选中、Escape 与焦点返回一致。</p>
           <p class="say say--hard"><b>Never</b><span class="say-text">Two menu systems, a hover-only panel, or a checked row without aria-checked.</span></p>
           <p class="say say--hard say--zh"><b>禁止</b><span class="say-text">两套菜单、只靠 hover 的面板，或有选中样式却没有 aria-checked。</span></p>
           <div class="menu-variants">
@@ -3144,7 +3146,7 @@ function toolButton(icon,opt){
   b.type='button';
   b.className='btn'+(opt.text?'':' btn--icon')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
   b.dataset.size=size;
-  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M4 10h2v2h-2zM4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 4h2v2h-2zM8 18h2v2h-2zM10 4h2v2h-2zM10 18h2v2h-2zM12 4h2v2h-2zM12 18h2v2h-2zM14 4h2v2h-2zM14 18h2v2h-2zM16 6h2v2h-2zM16 16h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/></svg></span>':mhGlyph(icon);
+  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 4h2v2h-2zM8 18h2v2h-2zM10 4h2v2h-2zM10 18h2v2h-2zM12 4h2v2h-2zM12 18h2v2h-2zM14 4h2v2h-2zM14 18h2v2h-2zM16 6h2v2h-2zM16 16h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/></svg></span>':mhGlyph(icon);
   if(opt.text){
     b.innerHTML=mark+'<span class="label mono-heading">'+opt.label+'</span>';
   }else{
