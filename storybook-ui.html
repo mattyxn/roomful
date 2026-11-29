@@ -827,6 +827,15 @@ html[data-lang="zh"] .hero-copy .deck:not(.deck--zh){display:none}
   font-size:var(--type-micro);line-height:16px;letter-spacing:.02em;
   color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.workpreview__tweak{
+  display:none;align-items:center;justify-content:center;flex:0 0 auto;height:28px;padding:0 8px;
+  border:var(--line-w1) solid var(--line-1);background:transparent;color:var(--color-text-secondary);
+  font-family:var(--font-mono);font-size:var(--type-micro);line-height:1;letter-spacing:.02em;
+  text-transform:uppercase;cursor:pointer;clip-path:var(--cut-corner);
+}
+.workpreview__tweak:hover{color:var(--color-text-primary);border-color:var(--line-3);background:var(--color-surface-overlay)}
+.workpreview__tweak:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--space-focus-offset)}
+@media (min-width:1280px){.workpreview__tweak{display:inline-flex}}
 .workpreview__close{
   display:none;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;
   border:0;background:transparent;color:var(--color-text-secondary);
@@ -1088,8 +1097,8 @@ body.preview-open{overflow:hidden}
   <div class="app-drawer__scrim" data-tweaks-close></div>
   <aside class="app-drawer__panel color-tweaks__panel" role="dialog" aria-modal="true" aria-labelledby="color-tweaks-title" tabindex="-1">
     <div class="app-drawer__bar">
-      <span class="app-drawer__title" id="color-tweaks-title">Color tweaks</span>
-      <button type="button" class="app-drawer__close" data-tweaks-close aria-label="Close color tweaks"><span class="glyph" data-icon="close" aria-hidden="true"></span></button>
+      <span class="app-drawer__title" id="color-tweaks-title">Component tweaks</span>
+      <button type="button" class="app-drawer__close" data-tweaks-close aria-label="Close component tweaks"><span class="glyph" data-icon="close" aria-hidden="true"></span></button>
     </div>
     <div class="app-drawer__body color-tweaks__body">
       <p class="color-tweaks__lead">Page-level preview only. <code>tokens.css</code> stays the source of truth; reset when you are done.</p>
@@ -1174,7 +1183,7 @@ body.preview-open{overflow:hidden}
       <p class="lead">Color, typography and the scales every component reads.</p>
       <p class="lead lead--zh">颜色、字，以及每个组件都要读的刻度。</p>
       <p class="chapter-rule"><span class="rule-label">Rule</span><span>Tokens only. No value outside tokens.css; no second grid; no second palette.</span></p>
-      <div class="chapter-subhead"><h3>Colors</h3><span class="count">2 entries</span><button type="button" class="btn btn--sm btn--secondary tweaks-entry" data-open-tweaks aria-haspopup="dialog" aria-controls="color-tweaks-drawer" aria-label="Open color tweaks"><span class="label">Tweaks</span></button></div>
+      <div class="chapter-subhead"><h3>Colors</h3><span class="count">2 entries</span><button type="button" class="btn btn--sm btn--secondary tweaks-entry" data-open-tweaks aria-haspopup="dialog" aria-controls="color-tweaks-drawer" aria-label="Open component tweaks"><span class="label">Component tweaks</span></button></div>
       <div class="bento" data-toc-group="Colors">
         <article class="card span-12" data-layer="49 steps" id="palette">
 <div class="card-eyebrow"><p class="meta-label">L1 · Color</p><span class="card-layer">49 steps</span></div>
@@ -2024,7 +2033,7 @@ body.preview-open{overflow:hidden}
 
   <div class="workpreview__scrim" id="workpreview-scrim" aria-hidden="true"></div>
   <aside class="workrail workpreview" id="workpreview" aria-label="Current card preview">
-    <div class="workpreview__bar"><b>Preview</b><span id="workpreview-context">Current card</span><button type="button" class="workpreview__close" id="workpreview-close" aria-label="Close preview">✕</button></div>
+    <div class="workpreview__bar"><b>Preview</b><span id="workpreview-context">Current card</span><button type="button" class="workpreview__tweak" data-open-app aria-haspopup="dialog" aria-controls="app-drawer" title="Open Board tweaks"><span class="label">Board tweaks</span></button><button type="button" class="workpreview__close" id="workpreview-close" aria-label="Close preview">✕</button></div>
     <div class="workpreview__switch" id="workpreview-switch" hidden></div>
     <div class="workpreview__body" id="workpreview-body">
       <div class="workpreview__stage card" id="workpreview-stage"></div>
@@ -3247,13 +3256,26 @@ const labelHost=document.getElementById('label-rows');
   labelHost.appendChild(row);
 });
 
+/* Loader is a component-drawn ring, not a registry icon: it needs a native
+   grid per size so 2x2 blocks land on whole px at 1:1 (no scaled 24-grid). */
+function loaderMark(px){
+  const D={
+  16:['M8 0h2v2h-2zM10 2h2v2h-2zM12 2h2v2h-2zM12 4h2v2h-2zM14 6h2v2h-2z','M8 14h2v2h-2zM10 12h2v2h-2zM12 10h2v2h-2zM12 12h2v2h-2zM14 8h2v2h-2z','M0 8h2v2h-2zM2 10h2v2h-2zM2 12h2v2h-2zM4 12h2v2h-2zM6 14h2v2h-2z','M0 6h2v2h-2zM2 2h2v2h-2zM2 4h2v2h-2zM4 2h2v2h-2zM6 0h2v2h-2z'],
+  20:['M10 2h2v2h-2zM12 4h2v2h-2zM14 4h2v2h-2zM14 6h2v2h-2zM16 8h2v2h-2z','M10 16h2v2h-2zM12 14h2v2h-2zM14 12h2v2h-2zM14 14h2v2h-2zM16 10h2v2h-2z','M2 10h2v2h-2zM4 12h2v2h-2zM4 14h2v2h-2zM6 14h2v2h-2zM8 16h2v2h-2z','M2 8h2v2h-2zM4 4h2v2h-2zM4 6h2v2h-2zM6 4h2v2h-2zM8 2h2v2h-2z'],
+  24:['M12 4h2v2h-2zM14 4h2v2h-2zM16 6h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2z','M12 18h2v2h-2zM14 18h2v2h-2zM16 16h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z','M4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 18h2v2h-2zM10 18h2v2h-2z','M4 8h2v2h-2zM4 10h2v2h-2zM6 6h2v2h-2zM8 4h2v2h-2zM10 4h2v2h-2z'],
+  };
+  return '<span class="loader" aria-hidden="true" style="width:'+px+'px;height:'+px+'px">'+
+    '<svg viewBox="0 0 '+px+' '+px+'" width="'+px+'" height="'+px+'" shape-rendering="crispEdges">'+
+    D[px].map(function(d){return '<path fill="currentColor" d="'+d+'"/>'}).join('')+
+    '</svg></span>';
+}
 function toolButton(icon,opt){
   const b=document.createElement('button');
   const size=opt.size||'md';
   b.type='button';
   b.className='btn'+(opt.text?'':' btn--icon')+(size==='sm'?' btn--sm':size==='lg'?' btn--lg':'')+(opt.variant?' btn--'+opt.variant:'')+(opt.pressed?' is-pressed':'')+(opt.focus?' is-focus':'');
   b.dataset.size=size;
-  const mark=opt.loading?'<span class="loader" aria-hidden="true"><svg viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="currentColor" d="M12 4h2v2h-2zM14 4h2v2h-2zM16 6h2v2h-2zM18 8h2v2h-2zM18 10h2v2h-2z"/><path fill="currentColor" d="M12 18h2v2h-2zM14 18h2v2h-2zM16 16h2v2h-2zM18 12h2v2h-2zM18 14h2v2h-2z"/><path fill="currentColor" d="M4 12h2v2h-2zM4 14h2v2h-2zM6 16h2v2h-2zM8 18h2v2h-2zM10 18h2v2h-2z"/><path fill="currentColor" d="M4 8h2v2h-2zM4 10h2v2h-2zM6 6h2v2h-2zM8 4h2v2h-2zM10 4h2v2h-2z"/></svg></span>':mhGlyph(icon);
+  const mark=opt.loading?loaderMark(size==='sm'?16:size==='lg'?24:20):mhGlyph(icon);
   if(opt.text){
     b.innerHTML=mark+'<span class="label mono-heading">'+opt.label+'</span>';
   }else{
@@ -3847,6 +3869,8 @@ addEventListener('hashchange',restoreHash);
   "Memory House / Build manual": "Memory House / 建造手册",
   "Start at Foundations": "从基础开始",
   "Tweaks": "微调",
+  "Component tweaks": "组件微调",
+  "Board tweaks": "画板微调",
   "Color tweaks": "颜色微调",
   "Mode": "模式",
   "Night / Day": "夜间 / 日间",
