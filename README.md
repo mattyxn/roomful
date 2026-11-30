@@ -20,14 +20,13 @@ Open over HTTP rather than `file://`: the Tokens / Code copy reads `document.sty
 
 ## GitHub Pages
 
-This folder is already an initialized git repository on `main`; no build step is needed. The repository root must be this folder, not the parent `roomful/` folder.
+This folder is the deploy root. The repository is already initialised on `main` with `origin` = `https://github.com/mattyxn/roomful.git`; no build step is needed.
 
 ```bash
-git remote add origin https://github.com/<account>/<repo>.git
-git push -u origin main
+git push origin main
 ```
 
-Then in the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. `index.html` opens the launcher; the three surfaces are one click away.
+Pages uses **Settings → Pages → Source: GitHub Actions**. `.github/workflows/pages.yml` uploads the whole folder and deploys it on every push to `main`. The live entry is `https://mattyxn.github.io/roomful/`; `index.html` is the launcher, not a fourth site.
 
 ## Folder map
 

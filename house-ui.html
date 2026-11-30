@@ -1840,6 +1840,78 @@ document.querySelectorAll('[data-icon]').forEach(btn=>{
   else btn.insertAdjacentHTML('afterbegin',html);
 });
 
+/* 音效：Web Audio 现场合成，不落音频文件。统一口径三层：
+   ① 一条主总线 -22dB，所有音共用，不再各自跳 -16 / -26；
+   ② 只有两种音色：tick（方波 + 2.4k 低通，轻触）与 tone（三角波，提示/滑音），去掉噪声以外的一切自定义；
+   ③ 音高全部落在 C 大调五声 523/587/659/784/880/1046，上限 1046，不出现 1.3k 以上的尖音。
+   另有 GATE 去重闸：80ms 内只放一个主导音，避免一段操作里叠三四个音。 */
+const SFX=(()=>{
+  let ctx=null,master=null,last=-1e9;   /* 初值给很远，避免页面加载后 80ms 内第一下被闸吞 */
+  let mute=new URLSearchParams(location.search).get('mute')==='1';
+  const MASTER_DB=0,GATE_MS=80;   /* 总线只做统一出口，不再二次衰减：音内 -22 / -24 / -25 已是绝对音量 */
+  function ac(){
+    if(mute)return null;
+    if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+      ctx=new A();master=ctx.createGain();master.gain.value=Math.pow(10,MASTER_DB/20);master.connect(ctx.destination)}
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+    return ctx;
+  }
+  function env(g,t0,d,db){
+    const peak=Math.pow(10,db/20);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.linearRampToValueAtTime(peak,t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+  }
+  function tick(f,d,delay){
+    const c=ac();if(!c)return;const t0=c.currentTime+(delay||0);
+    const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();
+    o.type='square';o.frequency.value=f;
+    lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=0.7;
+    env(g,t0,d,-24);
+    o.connect(lp);lp.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+0.03);
+  }
+  function tone(f,d,f2,delay){
+    const c=ac();if(!c)return;const t0=c.currentTime+(delay||0);
+    const o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(f,t0);
+    if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+    env(g,t0,d,-22);
+    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+0.03);
+  }
+  function noise(d,f1,f2){
+    const c=ac();if(!c)return;
+    const n=Math.max(16,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,n,c.sampleRate),ch=buf.getChannelData(0);
+    for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);
+    const src=c.createBufferSource();src.buffer=buf;
+    const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(f1,c.currentTime);bp.frequency.exponentialRampToValueAtTime(f2,c.currentTime+d);
+    const g=c.createGain();g.gain.value=Math.pow(10,-25/20);
+    src.connect(bp);bp.connect(g);g.connect(master);src.start();
+  }
+  const CUE={
+    tap:()=>tick(784,.05),
+    tab:i=>tick([523,587,659][i]||523,.06),
+    pop:()=>tick(880,.06),
+    lampOn:()=>tone(880,.1),
+    lampOff:()=>tone(523,.1),
+    box:()=>{tone(659,.14);tone(880,.12,0,.07)},
+    curtain:()=>noise(.24,900,260),
+    sheetOpen:()=>tone(523,.18,784),
+    sheetClose:()=>tone(784,.18,523),
+    mode:up=>up?tone(523,.2,784):tone(784,.2,523),
+    export:()=>{tone(784,.1);tone(1046,.12,0,.07)},
+    random:()=>tick(659,.06),
+    reset:()=>tick(523,.06)
+  };
+  return{play(k,a){
+    if(mute)return;
+    const t=performance.now();
+    if(t-last<GATE_MS)return;
+    last=t;
+    try{(CUE[k]||function(){})(a)}catch(_){}
+  },set mute(v){mute=v},get mute(){return mute}};
+})();
+
 const UI={tab:0,tour:false,hasChar:false,recall:false,opener:null};
 const bubble=document.getElementById('bubble');
 let bubbleTimer=0;
@@ -1892,7 +1964,7 @@ function syncTabs(){
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
   if(UI.tab===1)requestAnimationFrame(()=>requestAnimationFrame(renderMemory));
 }
-tabBtns.forEach((b,i)=>bindPress(b,()=>{UI.tab=i;syncTabs()}));
+tabBtns.forEach((b,i)=>bindPress(b,()=>{if(i!==UI.tab)SFX.play('tab',i);UI.tab=i;syncTabs()}));
 if(QS.get('me')==='1')UI.tab=2;   /* 出图用：直接落到 Me 页 */
 /* trial 见底警示：天数写在 data-days 上，≤2 天挂 data-state="low"，文案同步改成 N days left */
 (function(){
@@ -2001,10 +2073,11 @@ function openTools(trigger){
   UI.opener=trigger||addFab;syncSheetTools();
   toolsPop.dataset.open='false';toolsPop.hidden=false;toolsPop.tabIndex=-1;
   toolsPop.focus({preventScroll:true});
+  SFX.play('sheetOpen');
   requestAnimationFrame(()=>{toolsPop.dataset.open='true'});
 }
 /* Sheet 收起要等动画走完再 hidden：200ms 与 --motion-slide 同步 */
-function closeTools(){toolsPop.dataset.open='false';setTimeout(()=>{toolsPop.hidden=true},200)}
+function closeTools(){SFX.play('sheetClose');toolsPop.dataset.open='false';setTimeout(()=>{toolsPop.hidden=true},200)}
 addFab.addEventListener('click',()=>openTools(addFab));
 const memAdd=document.querySelector('.memory__add');if(memAdd)memAdd.addEventListener('click',()=>openTools(memAdd));
 
@@ -2190,8 +2263,8 @@ function resetPalette(){
   PALETTE_ACTIVE='baseline';PAL_RANDOM=false;PAL_SEL=null;
   recolor();renderPalette();
 }
-document.querySelectorAll('[data-act="palette-random"]').forEach(b=>bindPress(b,randomize));
-document.querySelectorAll('[data-act="palette-reset"]').forEach(b=>bindPress(b,resetPalette));
+document.querySelectorAll('[data-act="palette-random"]').forEach(b=>bindPress(b,()=>{SFX.play('random');randomize()}));
+document.querySelectorAll('[data-act="palette-reset"]').forEach(b=>bindPress(b,()=>{SFX.play('reset');resetPalette()}));
 /* 导出当前配色：面板实值（手改覆盖 > 预设 > 基线），夜昼各 20 键，键序固定 base→wood→textile→character→plant→light。 */
 const EXPORT_KEYS=['k','s','n','N','m','W','S','q','c','a','C','A','p','P','r','b','B','g','M','Y'];
 function snapshotPalette(){
@@ -2207,26 +2280,24 @@ function snapshotPalette(){
   const name=PALETTE_ACTIVE+'-'+mm+dd;
   return {name,json:JSON.stringify({name,night:out.night,day:out.day})};
 }
-async function copyPaletteText(text){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    try{await navigator.clipboard.writeText(text);return 'clipboard'}catch(_){}
-  }
-  const ta=document.createElement('textarea');
-  ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
-  document.body.append(ta);ta.select();
-  let ok=false;
-  try{ok=document.execCommand('copy')}catch(_){ok=false}
-  ta.remove();
-  return ok?'textarea':'manual';
+function downloadPalette(json,name){
+  const blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`${name}.json`;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-document.querySelectorAll('[data-act="palette-export"]').forEach(btn=>bindPress(btn,async()=>{
+document.querySelectorAll('[data-act="palette-export"]').forEach(btn=>bindPress(btn,()=>{
+  SFX.play('export');
   const {name,json}=snapshotPalette();
   const hints=document.querySelectorAll('.pal-export-hint');
-  const mode=await copyPaletteText(json);
-  if(mode==='manual'){hints.forEach(h=>{h.textContent=json;h.hidden=false});return}
+  let ok=true;
+  try{downloadPalette(json,name)}catch(_){ok=false}
+  if(!ok){hints.forEach(h=>{h.textContent=json;h.hidden=false});return}
   hints.forEach(h=>h.hidden=true);
   const label=btn.querySelector('.label');const old=label?label.textContent:'';
-  if(label)label.textContent='copied';
+  if(label)label.textContent='saved';
   btn.focus();
   setTimeout(()=>{if(label)label.textContent=old},1200);
 }));
@@ -2307,7 +2378,7 @@ function say(html){
   clearTimeout(bubbleTimer);
   bubbleTimer=setTimeout(()=>{bubble.hidden=true},1500);
 }
-bindPress(boxHit,()=>{UI.recall?openCard('box',boxHit):say('DING DONG.<br>LONG TIME NO SEE.')});
+bindPress(boxHit,()=>{SFX.play('box');UI.recall?openCard('box',boxHit):say('DING DONG.<br>LONG TIME NO SEE.')});
 const boxPopup=document.getElementById('box-popup');
 const boxClose=boxPopup.querySelector('.alert-dialog__close');
 const boxTitle=document.getElementById('box-title');
@@ -2342,7 +2413,10 @@ function openCard(id,src){
 {const CQ=new URLSearchParams(location.search).get('card');if(CQ&&CARDS[CQ])openCard(CQ,null)}
 /* 热区出口：召回开着先翻卡，关着才跑原本的动作 */
 function wireObject(id,el,act){
-  bindPress(el,()=>{if(UI.tour)return;UI.recall?openCard(id,el):act()});
+  bindPress(el,()=>{if(UI.tour)return;
+    if(id==='win')SFX.play('curtain');
+    else if(id==='lamp'||id==='desk')SFX.play(el.getAttribute('aria-pressed')==='true'?'lampOff':'lampOn');
+    UI.recall?openCard(id,el):act()});
 }
 /* 猫与植物没画进 base，热区得盖在舞台层（scene 是 canvas，子节点不渲染）。
    猫沿 56–116 走，热区包整条走动带，不能钉在出生点。 */
@@ -2372,7 +2446,7 @@ bindPress(infoBtn,()=>{
   infoBtn.title=label;
 });
 function toggleMode(){setMode(document.documentElement.dataset.mode==='day'?'night':'day');syncSheetTools()}
-bindPress(modeBtn,toggleMode);
+bindPress(modeBtn,()=>{SFX.play('mode',document.documentElement.dataset.mode!=='day');toggleMode()});
 stMode.addEventListener('change',()=>{setMode(stMode.checked?'night':'day');syncSheetTools()});
 
 /* 窗帘：点窗开关。热区盖住玻璃 wx..wx+ww / wy..wy+wh 外扩 6 格 */
@@ -2437,6 +2511,48 @@ const air=document.getElementById('air');
 const actx=air.getContext('2d');
 /* 空气层只有四类：灯晕、暗角、尘埃、呼吸。一个光点 = 1 逻辑像素，
    落点由 Bayer 阈值决定，alpha 只控点的浓度——这一层不许有任何平滑渐变。 */
+/* 点屏幕反馈：4 粒 2×2 像素碎屑向外抛、轻微下坠，420ms 内淡出；只在 Home 的舞台空白处触发。
+   画在 #air 像素层上（drawAir 末尾），节奏跟着主循环 10fps，与全站帧率一致。 */
+const TAPS=[];
+const sceneEl=document.getElementById('scene');
+function drawTaps(t){
+  if(!TAPS.length)return;
+  for(let i=TAPS.length-1;i>=0;i--){
+    const p=TAPS[i];
+    const k=(t-p.t0)/360;
+    if(k>=1){TAPS.splice(i,1);continue}
+    const kk=k<0?0:k;   /* 定格（?shot=1 的 ATT=0）时按起点画，否则粒子会被静默清掉 */
+    /* 1×1 画布像素 = 屏上 2×2 块；整数坐标放大 2 倍仍是整像素，边缘干净 */
+    const x=Math.round(p.x+p.vx*kk*11), y=Math.round(p.y+p.vy*kk*11+kk*kk*9);
+    actx.globalAlpha=kk<.35?1:(kk<.7?.62:.32);
+    actx.fillStyle=p.c;
+    actx.fillRect(x,y,1,1);
+  }
+  actx.globalAlpha=1;
+}
+function tapBurst(cx,cy){
+  const day=isDay(), cs=getComputedStyle(document.documentElement);
+  const ink=(day?cs.getPropertyValue('--color-violet-700'):cs.getPropertyValue('--color-violet-100')).trim();
+  const x0=Math.round(cx/2)*2, y0=Math.round(cy/2)*2;
+  for(let i=0;i<4;i++){                       /* 四向对称，比 6 粒乱撒更像像素爆点 */
+    const a=Math.PI/4+i*Math.PI/2;
+    TAPS.push({x:x0,y:y0,vx:Math.cos(a)*(1+Math.random()*.15),vy:Math.sin(a)*(.6+Math.random()*.1)-.25,t0:performance.now(),c:ink});
+  }
+}
+if(stageEl){
+  stageEl.addEventListener('pointerdown',e=>{
+    if(stageEl.dataset.tab!=='home')return;
+    const tgt=e.target;
+    if(!(tgt===stageEl||tgt===sceneEl||tgt===air))return;
+    const r=stageEl.getBoundingClientRect();
+    if(!r.width)return;
+    tapBurst(Math.round((e.clientX-r.left)*(W/r.width)),Math.round((e.clientY-r.top)*(H/r.height)));
+    SFX.play('tap');
+    /* 立即补画一帧，让碎屑当场出现；任何异常都吞掉，绝不打断主循环的后续重绘 */
+    try{drawAir(performance.now())}catch(_){}
+  });
+}
+
 const AIR=actx.createImageData(W,H);
 const AIRD=AIR.data;
 /* 光源中心与半径写死（§AIR），中心必须等于灯体像素中心 */
@@ -2507,6 +2623,7 @@ function drawAir(t){
     airDot(dx,dy,255,236,198,p.a*tw);
   }
   actx.putImageData(AIR,0,0);
+  drawTaps(t);
 }
 /* 调试钩子：?curtain=shut 直接给合帘态，用来出图 */
 const CQ=new URLSearchParams(location.search).get('curtain');
